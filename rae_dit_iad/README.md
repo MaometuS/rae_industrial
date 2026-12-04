@@ -797,7 +797,7 @@ is shown on those 4 for a like-for-like comparison:
 * Transistor: the J5 lr (2e-5, no QK-norm) is at the edge of stability once the loss runs
   through the decoder and a jointly trained U-Net.
 
-**`PLAN=draemdec`: the same two arms with the decoder fine-tuned** (not run yet):
+**`PLAN=draemdec`: the same two arms with the decoder fine-tuned** (job 185537, results below):
 `DR_draem_dec` and `DR_draem_lat_dec`, which differ from their `PLAN=draem` pairs only in
 `decoder_finetune: true` (decoder lr = 0.1 × DiT lr = 2e-6, as in C, E, G). Together with
 job 184325 this is a 2×2: latent term on/off × decoder frozen/fine-tuned.
@@ -817,7 +817,39 @@ job 184325 this is a 2×2: latent term on/off × decoder frozen/fine-tuned.
 * Cost: as `PLAN=draem` plus the decoder's gradients and AdamW state; `MEM=low` if a
   card runs out.
 
-**`PLAN=ad2`: MVTec AD 2** (the default plan now; not run yet). The question: does the best
+**Job 185537 (`PLAN=draemdec`, seed 0).** Image AUROC / pixel AUROC / AUPRO, blur σ = 4
+unless noted, with the `PLAN=draem` arms for the 2×2. Both new arms trained all 5
+categories with 0 skipped steps, transistor included:
+
+| Arm · score | 4 categories (no transistor) | all 5 |
+|---|---|---|
+| DR_draem · draem | 0.963 / 0.930 / **0.913** | (transistor diverged) |
+| DR_draem_dec · draem | 0.954 / 0.909 / 0.910 | 0.942 / 0.882 / 0.858 |
+| DR_draem_lat · draem | 0.943 / 0.887 / 0.887 | 0.931 / 0.846 / 0.831 |
+| DR_draem_lat_dec · draem | 0.956 / 0.911 / 0.902 | 0.954 / 0.876 / 0.847 |
+| DR_draem_dec · draem+gf, σ = 2 | 0.951 / 0.943 / 0.881 | 0.941 / 0.924 / 0.846 |
+| DR_draem_dec · latent_cos | 0.637 / 0.502 / 0.489 | 0.627 / 0.493 / 0.479 |
+| DR_draem_lat · latent_cos | 0.923 / 0.886 / 0.817 | 0.862 / 0.882 / 0.791 |
+| DR_draem_lat_dec · latent_cos | **0.969** / 0.882 / 0.817 | 0.960 / 0.885 / 0.786 |
+| DR_draem_lat · dec_diff, σ = 8 | 0.643 / 0.650 / 0.424 | 0.564 / 0.565 / 0.344 |
+| DR_draem_lat_dec · dec_diff, σ = 8 | 0.777 / 0.773 / 0.632 | 0.737 / 0.719 / 0.589 |
+| J5_grid32 · disc | 0.974 / 0.950 / **0.916** | 0.970 / 0.906 / 0.867 |
+
+* The decoder was not the bottleneck of the U-Net map: `draem` AUPRO is 0.913 → 0.910
+  without the latent term and 0.887 → 0.902 with it (4 categories). `pixel` stays at
+  0.52–0.55 AUPRO in all four arms.
+* Without the latent term the decoder does not take over the drift: DR_draem_dec's
+  `latent_cos` stays near chance (0.637; tile 0.13, inverted).
+* With the latent term, the fine-tuned decoder makes the latent and decoded scores
+  useful: `latent_cos` image AUROC 0.862 → 0.960 on 5 (J5: 0.974), and `dec_diff` AUPRO
+  0.344 → 0.589 (σ = 8).
+* Transistor no longer diverged (DR_draem_dec `draem` 0.890 / AUPRO 0.649,
+  DR_draem_lat_dec 0.946 / 0.626; J5_grid32 `disc` 0.955 / 0.674). With one seed this may
+  be luck rather than the decoder.
+* Verdict: DR_draem_lat_dec is the most balanced pixel-space DRAEM arm, but no DRAEM arm
+  beats J5_grid32 `disc`, which stays the localization choice.
+
+**`PLAN=ad2`: MVTec AD 2** (the default plan; job 184312, results below). The question: does the best
 configuration so far transfer to a harder benchmark (small, low-contrast defects, high
 resolution, transparent and reflective objects) with no tuning? It is the localization
 winner from above, run on all 8 categories, seed 0, the same hyperparameters (lr 2e-5,
@@ -851,3 +883,83 @@ winner from above, run on all 8 categories, seed 0, the same hyperparameters (lr
 * Expected, if the recipe transfers: J5 latent_cos above kNN on image AUROC, grid32
   disc / fuse_disc ahead of J5 on AUPRO@0.05, and both well below the MVTec AD numbers.
   Run `PLAN=ad2 sbatch slurm_dit_iad.sh` (or plain `sbatch slurm_dit_iad.sh`).
+
+**Job 184312 (`PLAN=ad2`, seed 0).** J5_grid32 diverged on fruit_jelly (non-finite DiT
+gradients from step 749, latent loss 10³–10⁴; stopped at 201 skipped steps of 954), so the
+means are over the 7 categories every arm finished. Each score at its best blur;
+image AUROC / pixel AUROC / AUPRO / AUPRO@0.05 / pixel F1-max:
+
+| Arm · score | Image | Pixel | AUPRO | AUPRO@0.05 | F1-max |
+|---|---|---|---|---|---|
+| kNN, frozen tokens | 0.631 | 0.842 | 0.375 | 0.165 | 0.212 |
+| J5 · latent_cos, σ = 4 | 0.631 | 0.837 | 0.307 | 0.142 | 0.202 |
+| J5 · fuse_disc+gf, σ = 0 | 0.624 | 0.876 | 0.360 | 0.162 | 0.268 |
+| J5_grid32 · latent_cos, σ = 0 | 0.676 | 0.866 | 0.456 | **0.245** | 0.286 |
+| **J5_grid32 · fuse_disc, σ = 4** | **0.695** | 0.897 | 0.476 | 0.242 | 0.382 |
+| J5_grid32 · fuse_disc+gf, σ = 2 | 0.675 | **0.900** | **0.485** | 0.229 | **0.388** |
+| oracle16 | — | 0.998 | 0.941 | 0.768 | 0.682 |
+| oracle32 | — | 0.999 | 0.986 | 0.914 | 0.786 |
+
+* The recipe does not transfer: nothing passes 0.70 image AUROC, and J5 only ties kNN
+  (0.631). Can and wallplugs are near chance for every score (can F1-max ≈ 0); vial is the
+  best category (grid32 fuse_disc AUPRO@0.05 0.630).
+* Resolution is a real bottleneck on AD 2, unlike MVTec AD: a perfect 16×16 map reaches
+  only 0.768 AUPRO@0.05 (sheet_metal 0.403, fruit_jelly 0.527, walnuts 0.590), a perfect
+  32×32 map 0.914.
+* So grid32 wins on every metric: AUPRO 0.360 → 0.485, F1-max 0.268 → 0.388, image AUROC
+  0.631 → 0.695. Unlike on MVTec AD, its `latent_cos` gains too (AUPRO 0.307 → 0.456).
+* Everything is scored at 256 px, far below AD 2's native resolution, so small defects are
+  partly lost before any model sees them; the oracles include that loss.
+* With DR_draem's transistor this is the second run to diverge near step 750 at lr 2e-5
+  (no QK-norm); `PLAN=stab` reruns fruit_jelly with a loss-spike guard and with lr 1e-5.
+
+**`PLAN=stab`: training stability** (not run yet). Two runs diverged near step 750 at
+lr 2e-5: J5_grid32 on AD 2 fruit_jelly (job 184312) and DR_draem on MVTec transistor
+(job 184325). Before scaling up, this plan checks two fixes on exactly those runs:
+
+| Arm | Change from its base | Runs on |
+|---|---|---|
+| `J5_grid32_guard` | + loss-spike guard | AD 2 fruit_jelly |
+| `DR_draem_guard` | + loss-spike guard | MVTec transistor |
+| `J5_grid32_lr1e5` | lr 1e-5 → 1e-6 (half), no guard | AD 2 fruit_jelly; MVTec transistor, cable |
+
+* What fruit_jelly's log shows: loss 0.037 and grad norm about 0.1 at step 700, then
+  10³–10⁴ on most micro-batches from step 749 (fp32, so not an overflow). The weights had
+  stepped off a cliff, and the non-finite guard could only skip the inf gradients: it kept
+  the broken weights, and the finite-but-huge steps that got through made it worse.
+* The guard (`training.spike_guard`, `iad/train.py SpikeGuard`, off by default):
+  * every step's mean loss is compared with the median of the last 50 accepted steps;
+    above 10× (or a non-finite DiT gradient) the whole update is skipped, EMA included;
+  * 3 such steps in a row mean the weights are broken: the DiT, the head (and a
+    fine-tuned decoder) and the AdamW moments are restored from a CPU snapshot taken
+    every 100 accepted steps, and the lr is halved for the rest of the run;
+  * the step counter, schedule and batch RNG keep going, so the retried steps see new
+    batches and the run still ends at 4,000 steps; more than 5 rollbacks stop the run;
+  * with no spike it never changes anything (snapshots are copies), so results are
+    identical to the unguarded arm; logs and `summary.json` report `spike_steps`,
+    `rollbacks` and the final `lr_scale`;
+  * cost: one CPU copy of the trainable state (about 10 GB host RAM for the DiT-XL plus
+    its AdamW moments) and a few seconds per snapshot. The EMA is not snapshotted.
+* `J5_grid32_lr1e5` is the simple alternative. Its transistor and cable runs price the
+  lower lr where 2e-5 was stable (J5_grid32 `disc` 0.955 / 0.954 image AUROC).
+* Results join the runs they fix: AD 2 rows in `results_dit_iad_ad2/`, MVTec rows in
+  `results_dit_iad_loc/` (per-queue `QENV` in `slurm_dit_iad.sh`). Same scores and blurs
+  as `PLAN=ad2` and `PLAN=loc` / `PLAN=draem`.
+* Reading it: the guard passes if fruit_jelly and transistor finish with a few
+  rollbacks at most and their scores sit in the range of the other categories. If the
+  guard keeps rolling back, or lr 1e-5 matches 2e-5 on transistor and cable, the lower
+  lr becomes the default instead.
+
+**`PLAN=full15`: J5_grid32 on all 15 MVTec AD categories** (after `PLAN=stab`). The
+localization winner has only run on the 5 hardest categories. This gives the headline
+numbers on the full benchmark:
+
+* Arm: `FULL15_ARM`, default `J5_grid32_guard` (set `FULL15_ARM=J5_grid32_lr1e5` if
+  `PLAN=stab` favours the lower lr), plus the frozen-token kNN control.
+* Scores `FULL15_SCORES` (the AD 2 set: `latent_cos`, `disc`, `dec_diff`, `fuse_disc`,
+  `disc+gf`, `fuse_disc+gf`, oracles) at blurs 0, 2, 4, 8. Mean image AUROC, pixel AUROC
+  and AUPRO over 15 categories.
+* Seeds: seed 0 first (4 GPUs, about 17 h), then `SEEDS="1 2" PLAN=full15` (about 34 h,
+  no kNN) for mean ± std.
+* Results in `results_dit_iad_full15/`, checkpoints under
+  `/po1/rakhimov/training/rae_dit_iad_full15` (deleted after evaluation).

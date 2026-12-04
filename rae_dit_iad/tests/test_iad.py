@@ -1772,7 +1772,8 @@ def test_u_score_maps_draem():
         I.score_maps(rae, dit, x, [I.parse_score_spec("disc")], t=1.0, disc=head)
 
 
-@pytest.mark.parametrize("name", ["DR_draem", "DR_draem_lat", "DR_draem_dec", "DR_draem_lat_dec"])
+@pytest.mark.parametrize("name", ["DR_draem", "DR_draem_lat", "DR_draem_dec", "DR_draem_lat_dec",
+                                  "DR_draem_guard"])
 def test_u_draem_configs_parse(name):
     from iad import disc as DS
     omegaconf = pytest.importorskip("omegaconf")
@@ -1787,3 +1788,115 @@ def test_u_draem_configs_parse(name):
     lat = name.startswith("DR_draem_lat")
     assert float(cfg["experiment"]["lambda_latent"]) == (1.0 if lat else 0.0)
     assert bool(cfg["experiment"]["decoder_finetune"]) == name.endswith("_dec")
+
+
+# ---------------------------------------------------------------------------
+# loss-spike guard (PLAN=stab)
+# ---------------------------------------------------------------------------
+
+def test_spike_guard_cfg_defaults_and_validation():
+    from iad import train as T
+    g = T.spike_guard_cfg(None)
+    assert g == T.SPIKE_GUARD_DEFAULTS and not g["enabled"]
+    g = T.spike_guard_cfg({"enabled": True, "factor": 5, "window": "20"})
+    assert g["enabled"] and g["factor"] == 5.0 and g["window"] == 20
+    for bad in ({"factor": 1.0}, {"lr_drop": 0.0}, {"patience": 0}, {"nope": 1}):
+        with pytest.raises(ValueError):
+            T.spike_guard_cfg(bad)
+
+
+def _guard_setup(**over):
+    from iad import train as T
+    torch.manual_seed(0)
+    net = nn.Linear(4, 3)
+    head = nn.Linear(3, 1)
+    opt = torch.optim.AdamW([{"params": net.parameters()}, {"params": head.parameters(),
+                                                            "lr": 1e-4}], lr=1e-3)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 1.0 / (1 + s))
+    cfg = T.spike_guard_cfg({"enabled": True, "window": 4, "snapshot_every": 2,
+                             "patience": 2, **over})
+    guard = T.SpikeGuard(cfg, [net, None, head], opt, sched)
+    return T, net, head, opt, sched, guard
+
+
+def _sgd_step(net, head, opt):
+    x = torch.randn(8, 4)
+    loss = head(net(x)).pow(2).mean()
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+    return float(loss)
+
+
+def test_spike_guard_detects_spikes_only_after_window():
+    _, net, head, opt, sched, guard = _guard_setup()
+    assert not guard.is_spike(1e6, True)          # history not full: no spike test yet
+    assert guard.is_spike(0.1, False)             # non-finite gradient: always bad
+    assert guard.is_spike(float("nan"), True)
+    for s in range(4):
+        guard.accept(1.0, s + 1)
+    assert not guard.is_spike(9.9, True) and guard.is_spike(10.1, True)
+
+
+def test_spike_guard_rollback_restores_state_and_drops_lr():
+    _, net, head, opt, sched, guard = _guard_setup()
+    guard.take_snapshot(0)
+    for s in range(2):                            # 2 accepted steps -> new snapshot at step 2
+        _sgd_step(net, head, opt)
+        sched.step()
+        guard.accept(1.0, s + 1)
+    assert guard.snapshot_step == 2
+    w_net = net.weight.detach().clone()
+    w_head = head.weight.detach().clone()
+    exp_avg = opt.state[net.weight]["exp_avg"].clone()
+    base = list(sched.base_lrs)
+    live = [g["lr"] for g in opt.param_groups]
+    for _ in range(3):                            # the weights "break" after the snapshot
+        _sgd_step(net, head, opt)
+    with torch.no_grad():
+        net.weight.mul_(1e3)
+    assert not guard.reject()                     # 1st bad step: skip only
+    assert guard.reject()                         # 2nd in a row: patience reached
+    guard.rollback()
+    assert torch.equal(net.weight, w_net) and torch.equal(head.weight, w_head)
+    assert torch.equal(opt.state[net.weight]["exp_avg"], exp_avg)
+    assert sched.base_lrs == pytest.approx([b * 0.5 for b in base])
+    assert [g["lr"] for g in opt.param_groups] == pytest.approx([l * 0.5 for l in live])
+    sched.step()                                  # the schedule keeps the halved lr
+    assert opt.param_groups[0]["lr"] == pytest.approx(base[0] * 0.5 / (1 + sched.last_epoch))
+    assert guard.n_rollbacks == 1 and guard.lr_scale == 0.5 and guard.consecutive == 0
+    # snapshots are copies: training on does not change the stored state
+    _sgd_step(net, head, opt)
+    assert torch.equal(guard.snapshot["modules"][0]["weight"], w_net)
+
+
+def test_spike_guard_stops_after_max_rollbacks():
+    _, net, head, opt, sched, guard = _guard_setup(max_rollbacks=1)
+    guard.take_snapshot(0)
+    guard.rollback()
+    with pytest.raises(RuntimeError, match="rollbacks"):
+        guard.rollback()
+
+
+def test_stab_configs_differ_only_where_intended():
+    omegaconf = pytest.importorskip("omegaconf")
+    root = Path(__file__).resolve().parents[1] / "configs"
+    load = lambda n: omegaconf.OmegaConf.to_container(omegaconf.OmegaConf.load(str(root / f"{n}.yaml")))
+    from iad import train as T
+    for base, arm in (("J5_grid32", "J5_grid32_guard"), ("DR_draem", "DR_draem_guard")):
+        a, b = load(base), load(arm)
+        assert b["experiment"]["id"] == arm
+        g = T.spike_guard_cfg(b["training"].pop("spike_guard"))
+        assert g["enabled"] and "spike_guard" not in a["training"]
+        b["experiment"]["id"] = a["experiment"]["id"]
+        assert a == b
+    a, b = load("J5_grid32"), load("J5_grid32_lr1e5")
+    assert float(b["training"]["optimizer"]["lr"]) == 1e-5
+    assert float(b["training"]["scheduler"]["base_lr"]) == 1e-5
+    assert float(b["training"]["scheduler"]["final_lr"]) == 1e-6
+    for k in ("lr",):
+        b["training"]["optimizer"][k] = a["training"]["optimizer"][k]
+    for k in ("base_lr", "final_lr"):
+        b["training"]["scheduler"][k] = a["training"]["scheduler"][k]
+    b["experiment"]["id"] = a["experiment"]["id"]
+    assert a == b

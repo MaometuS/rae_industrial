@@ -314,6 +314,152 @@ def ema_step(em: nn.Module, mod: nn.Module, decay: float) -> None:
         eb.copy_(b.detach().to(eb.device))
 
 
+# ---------------------------------------------------------------------------
+# loss-spike guard (skip outlier steps, roll back when the weights broke)
+# ---------------------------------------------------------------------------
+
+SPIKE_GUARD_DEFAULTS: Dict[str, Any] = {
+    "enabled": False,
+    "factor": 10.0,        # spike: step loss > factor x median of the last `window` accepted
+    "window": 50,          # accepted-step losses kept; no spike test until it is full
+    "snapshot_every": 100,  # CPU snapshot of the trainable state every N accepted steps
+    "patience": 3,         # consecutive spikes (or non-finite DiT gradients) -> roll back
+    "lr_drop": 0.5,        # lr multiplier after each rollback (compounds)
+    "max_rollbacks": 5,    # more than this: stop the run (not a rare event any more)
+}
+
+
+def spike_guard_cfg(cfg: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Validated ``training.spike_guard`` block (defaults: off)."""
+    out = dict(SPIKE_GUARD_DEFAULTS)
+    unknown = set(cfg or {}) - set(out)
+    if unknown:
+        raise ValueError(f"training.spike_guard: unknown keys {sorted(unknown)}")
+    out.update(cfg or {})
+    out["enabled"] = bool(out["enabled"])
+    out["factor"] = float(out["factor"])
+    for k in ("window", "snapshot_every", "patience", "max_rollbacks"):
+        out[k] = int(out[k])
+    out["lr_drop"] = float(out["lr_drop"])
+    if out["factor"] <= 1.0:
+        raise ValueError("training.spike_guard.factor must be > 1")
+    if min(out["window"], out["snapshot_every"], out["patience"]) < 1:
+        raise ValueError("training.spike_guard: window, snapshot_every, patience must be >= 1")
+    if not 0.0 < out["lr_drop"] <= 1.0:
+        raise ValueError("training.spike_guard.lr_drop must be in (0, 1]")
+    return out
+
+
+def _to_cpu(obj: Any) -> Any:
+    """Deep copy of a (nested) state dict with every tensor cloned to the CPU."""
+    if torch.is_tensor(obj):
+        return obj.detach().to("cpu", copy=True)
+    if isinstance(obj, dict):
+        return {k: _to_cpu(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(_to_cpu(v) for v in obj)
+    return copy.deepcopy(obj)
+
+
+class SpikeGuard:
+    """Skip loss-spike steps and roll back to a recent snapshot when they persist.
+
+    Why: without QK-norm the fine-tuned DiT can step off a cliff (AD 2 fruit_jelly,
+    job 184312: loss 0.037 at step 700, then 10^3-10^4 on most micro-batches from step
+    749, with grad norm ~0.1 just before). The non-finite guard alone skipped the inf
+    gradients but kept the broken weights, and the finite-but-huge steps that slipped
+    through made it worse. Here:
+
+    * every step's mean total loss is compared with the median of the last ``window``
+      accepted steps; above ``factor`` x that (or a non-finite DiT gradient) the whole
+      update is skipped (no optimizer step, no EMA update);
+    * ``patience`` such steps in a row mean the weights themselves are broken: the
+      trainable state (modules + optimizer moments + scaler) is restored from the last
+      CPU snapshot (taken every ``snapshot_every`` accepted steps) and the lr is
+      multiplied by ``lr_drop`` for the rest of the run (scheduler base lrs included);
+    * the step counter, scheduler position and batch RNG keep going, so the retried
+      steps see new batches and the run still ends at ``steps``.
+
+    The EMA copies are not snapshotted (would add ~3.4 GB host RAM per DiT): they only
+    absorbed the accepted steps since the snapshot, at weight (1 - 0.9995) each.
+    With no spike the guard never touches the run: snapshots are copies, and the
+    results are identical to a run without it.
+    """
+
+    def __init__(self, cfg: Dict[str, Any], modules: Sequence[Optional[nn.Module]],
+                 optimizer: torch.optim.Optimizer, scheduler=None, scaler=None):
+        self.cfg = cfg
+        self.modules = [m for m in modules if m is not None]
+        self.optimizer = optimizer
+        self.scheduler = scheduler
+        self.scaler = scaler
+        self.history: List[float] = []
+        self.consecutive = 0
+        self.n_spikes = 0
+        self.n_rollbacks = 0
+        self.lr_scale = 1.0
+        self.accepted_since_snapshot = 0
+        self.snapshot: Optional[Dict[str, Any]] = None
+        self.snapshot_step: Optional[int] = None
+
+    def take_snapshot(self, step: int) -> None:
+        self.snapshot = {
+            "modules": [_to_cpu(m.state_dict()) for m in self.modules],
+            "optimizer": _to_cpu(self.optimizer.state_dict()),
+            "scaler": (_to_cpu(self.scaler.state_dict())
+                       if self.scaler is not None and self.scaler.is_enabled() else None),
+        }
+        self.snapshot_step = step
+        self.accepted_since_snapshot = 0
+
+    def is_spike(self, loss: float, dit_ok: bool) -> bool:
+        if not dit_ok or not math.isfinite(loss):
+            return True
+        if len(self.history) < self.cfg["window"]:
+            return False
+        return loss > self.cfg["factor"] * float(np.median(self.history))
+
+    def accept(self, loss: float, step: int) -> None:
+        """An accepted (applied) step: track its loss, snapshot when due."""
+        self.consecutive = 0
+        self.history.append(loss)
+        if len(self.history) > self.cfg["window"]:
+            self.history.pop(0)
+        self.accepted_since_snapshot += 1
+        if self.accepted_since_snapshot >= self.cfg["snapshot_every"]:
+            self.take_snapshot(step)
+
+    def reject(self) -> bool:
+        """A skipped step. True when it is time to roll back."""
+        self.n_spikes += 1
+        self.consecutive += 1
+        return self.consecutive >= self.cfg["patience"]
+
+    def rollback(self) -> None:
+        if self.snapshot is None:
+            raise RuntimeError("spike guard: no snapshot to roll back to")
+        self.n_rollbacks += 1
+        if self.n_rollbacks > self.cfg["max_rollbacks"]:
+            raise RuntimeError(
+                f"spike guard: {self.n_rollbacks} rollbacks (limit "
+                f"{self.cfg['max_rollbacks']}): training keeps diverging, stopping")
+        live_lrs = [g["lr"] for g in self.optimizer.param_groups]
+        for m, sd in zip(self.modules, self.snapshot["modules"]):
+            m.load_state_dict(sd)
+        # optimizer.load_state_dict moves the moments back onto each parameter's device
+        self.optimizer.load_state_dict(self.snapshot["optimizer"])
+        if self.snapshot["scaler"] is not None:
+            self.scaler.load_state_dict(self.snapshot["scaler"])
+        drop = self.cfg["lr_drop"]
+        self.lr_scale *= drop
+        for g, lr in zip(self.optimizer.param_groups, live_lrs):
+            g["lr"] = lr * drop
+        if self.scheduler is not None:  # LambdaLR: lr = base_lr * lambda(step)
+            self.scheduler.base_lrs = [b * drop for b in self.scheduler.base_lrs]
+        self.optimizer.zero_grad(set_to_none=True)
+        self.consecutive = 0
+
+
 @torch.no_grad()
 def modules_to_move(modules: Sequence[nn.Module], device: torch.device) -> List[nn.Module]:
     """Modules validation must bring onto ``device`` and send back to the CPU.
@@ -719,6 +865,14 @@ def _train_scope(
     ema_warmup_aux = bool(tcfg.get("ema_warmup_aux", True))
     n_skip_dit = n_skip_head = 0              # non-finite-gradient guard
     max_skips = max(10, int(0.05 * n_steps))  # abort when it stops being rare
+    gcfg = spike_guard_cfg(tcfg.get("spike_guard"))
+    guard = None
+    if gcfg["enabled"]:
+        guard = SpikeGuard(gcfg, [dit, adaptor, disc,
+                                  rae.decoder if exp.get("decoder_finetune") else None],
+                           optimizer, scheduler, scaler)
+        guard.take_snapshot(start_step)
+        print(f"[iad/{tag}] spike guard on: {gcfg}", flush=True)
     step = start_step
     while step < n_steps:
         dit.train()
@@ -775,7 +929,17 @@ def _train_scope(
         if not head_ok:  # skip only the head's update (AdamW leaves grad=None params alone)
             for p in disc.parameters():
                 p.grad = None
-        if dit_ok:
+        step_loss = float(np.mean(micro_terms["total"])) if "total" in micro_terms \
+            else float("nan")
+        spike = guard is not None and guard.is_spike(step_loss, dit_ok)
+        if spike and dit_ok:
+            # finite but an outlier: drop the whole update (DiT, head, decoder)
+            optimizer.zero_grad(set_to_none=True)
+            if guard.n_spikes < 20:
+                print(f"[iad/{tag}] step {step + 1}: loss spike {step_loss:.4g} > "
+                      f"{gcfg['factor']:g} x median {float(np.median(guard.history)):.4g}"
+                      f"; update skipped", flush=True)
+        if dit_ok and not spike:
             if use_scaler:
                 scaler.step(optimizer)
                 scaler.update()
@@ -796,13 +960,24 @@ def _train_scope(
                       f" (dit_norm={float(grad_norm):.4g}, head_norm="
                       f"{'n/a' if disc_norm is None else f'{float(disc_norm):.4g}'}); "
                       f"loss terms this step={step_terms}; update skipped", flush=True)
-            if n_skip_dit > max_skips:
+            if n_skip_dit > max_skips and guard is None:  # the guard has its own limit
                 raise RuntimeError(
                     f"{n_skip_dit} of {step + 1} steps had non-finite DiT gradients "
                     f"(limit {max_skips}): not a rare event any more, stopping")
+        if guard is not None:
+            if spike:
+                if guard.reject():
+                    guard.rollback()
+                    print(f"[iad/{tag}] step {step + 1}: {gcfg['patience']} bad steps in a "
+                          f"row -> rolled back to the step-{guard.snapshot_step} snapshot, "
+                          f"lr x{guard.lr_scale:g} from now on "
+                          f"(rollback {guard.n_rollbacks}/{gcfg['max_rollbacks']})",
+                          flush=True)
+            else:
+                guard.accept(step_loss, step + 1)
         if scheduler is not None:
             scheduler.step()
-        if dit_ok and (ema is not None or ema_ad is not None or ema_ds is not None):
+        if dit_ok and not spike and (ema is not None or ema_ad is not None or ema_ds is not None):
             n_ema += 1
             # The DiT starts from the released weights, so the plain official EMA
             # is a fine anchor.  The adaptor and the DRAEM head start from
@@ -833,6 +1008,8 @@ def _train_scope(
                 "grad_norm": float(grad_norm),
                 "skipped_dit": n_skip_dit,
                 "skipped_head": n_skip_head,
+                "spikes": guard.n_spikes if guard is not None else None,
+                "rollbacks": guard.n_rollbacks if guard is not None else None,
                 "batch_eff": effective_bs,
                 "step_time_s": dt / max(n, 1),
                 "peak_mem_gb": (torch.cuda.max_memory_allocated() / 1e9
@@ -903,6 +1080,9 @@ def _train_scope(
     if n_skip_dit or n_skip_head:
         print(f"[iad/{tag}] non-finite gradients: {n_skip_dit} DiT updates and "
               f"{n_skip_head} head updates skipped of {step} steps", flush=True)
+    if guard is not None:
+        print(f"[iad/{tag}] spike guard: {guard.n_spikes} steps skipped, "
+              f"{guard.n_rollbacks} rollbacks, final lr scale {guard.lr_scale:g}", flush=True)
     del images, latents
     return {
         "scope": tag,
@@ -910,6 +1090,9 @@ def _train_scope(
         "best_val": None if best_val == math.inf else best_val,
         "skipped_dit_steps": n_skip_dit,
         "skipped_head_steps": n_skip_head,
+        "spike_steps": guard.n_spikes if guard is not None else None,
+        "rollbacks": guard.n_rollbacks if guard is not None else None,
+        "lr_scale": guard.lr_scale if guard is not None else None,
         "encoder_frozen": enc_frozen,
         "last_ckpt": str(last_path),
         "best_ckpt": str(best_path) if best_path.exists() else None,

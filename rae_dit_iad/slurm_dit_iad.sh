@@ -21,6 +21,9 @@
 # (train + eval, both pixel and latent_cos scores). Submit from rae_dit_iad/:
 #
 #   sbatch slurm_dit_iad.sh                           # PLAN=ad2: MVTec AD 2, J5 J5_grid32 kNN
+#   PLAN=stab sbatch slurm_dit_iad.sh                 # spike guard / lr 1e-5 on the diverged runs
+#   PLAN=full15 sbatch slurm_dit_iad.sh               # J5_grid32_guard + kNN, 15 MVTec AD cats
+#   SEEDS="1 2" PLAN=full15 sbatch slurm_dit_iad.sh   # the same at seeds 1 and 2 (no kNN)
 #   PLAN=draem sbatch slurm_dit_iad.sh                # exact DRAEM on the 5 loc categories
 #   PLAN=draemdec sbatch slurm_dit_iad.sh             # the same with the decoder fine-tuned
 #   PLAN=locpx sbatch slurm_dit_iad.sh                # J5_pixel_head rerun
@@ -71,6 +74,17 @@ export STEPS=${STEPS:-""}                        # empty = config default (4000)
 #               AD2_SCORES at AD2_BLURS before it is deleted. Rows add AUPRO@0.05 and pixel
 #               F1-max (MVTec AD 2's AU-PRO_0.05 / SegF1 counterparts). Results in
 #               results_dit_iad_ad2/, checkpoints in CKPT_ROOT/../rae_dit_iad_ad2.
+#   PLAN=stab   training stability on the two runs that diverged around step 750: AD 2
+#               fruit_jelly (J5_grid32, job 184312) and MVTec transistor (DR_draem, job
+#               184325). Arms: J5_grid32_guard and DR_draem_guard (loss-spike guard:
+#               skip outliers, roll back + halve the lr when they persist) and
+#               J5_grid32_lr1e5 (half the lr, no guard), the latter also on transistor
+#               and cable to price the lower lr. AD 2 rows join results_dit_iad_ad2/,
+#               MVTec rows results_dit_iad_loc/ (per-queue QENV), next to the runs they fix.
+#   PLAN=full15 J5_grid32 (FULL15_ARM, default J5_grid32_guard) on all 15 MVTec AD
+#               categories + the frozen-token kNN control (seed 0 only), scored with
+#               FULL15_SCORES at FULL15_BLURS. Results in results_dit_iad_full15/,
+#               checkpoints in CKPT_ROOT/../rae_dit_iad_full15. SEEDS="1 2" for the seeds.
 #   PLAN=draem  exact DRAEM with the RAE DiT as restorer (DR_draem; DR_draem_lat adds
 #               the latent term) on the 5 localization categories, scored with DRAEM_SCORES
 #               at LOC_BLURS; results join results_dit_iad_loc/ next to J5 and J5_grid32.
@@ -122,7 +136,34 @@ AD2_SCORES=${AD2_SCORES:-"latent_cos,disc,dec_diff,fuse_disc,disc+gf,fuse_disc+g
 AD2_BLURS=${AD2_BLURS:-"0,2,4,8"}
 # exact DRAEM (PLAN=draem): the U-Net's map, and the restoration read the usual ways
 DRAEM_SCORES=${DRAEM_SCORES:-"draem,draem+gf,latent_cos,pixel,dec_diff,oracle16"}
+# full MVTec AD (PLAN=full15): the AD 2 set (the PLAN=loc winners + oracles)
+FULL15_SCORES=${FULL15_SCORES:-$AD2_SCORES}
+FULL15_BLURS=${FULL15_BLURS:-"0,2,4,8"}
+AD2_ROOT=${AD2_ROOT:-/po1/rakhimov/datasets/mvtec_ad_2/mvtec_ad_2}
+# QENV[i] (optional): "VAR=value ..." exported in worker i only, so one job can mix
+# datasets / result folders (PLAN=stab). Values must not contain spaces.
+QENV=()
 case "$PLAN" in
+  stab)       QUEUES=("J5_grid32_guard:fruit_jelly" "J5_grid32_lr1e5:fruit_jelly"
+                      "DR_draem_guard:transistor" "J5_grid32_lr1e5:transistor,cable")
+              AD2ENV="MVTEC_ROOT=$AD2_ROOT OUT=${OUT_AD2:-$HERE/results_dit_iad_ad2}"
+              AD2ENV="$AD2ENV CKPT_ROOT=${CKPT_ROOT_AD2:-/po1/rakhimov/training/rae_dit_iad_ad2}"
+              AD2ENV="$AD2ENV SCORES=$AD2_SCORES BLUR_SWEEP=$AD2_BLURS"
+              QENV=("$AD2ENV" "$AD2ENV"
+                    "SCORES=$DRAEM_SCORES BLUR_SWEEP=$LOC_BLURS"
+                    "SCORES=$AD2_SCORES BLUR_SWEEP=$LOC_BLURS")
+              export OUT=${OUT_LOC:-$HERE/results_dit_iad_loc}
+              CATS="transistor cable"
+              export KEEP_RESULTS=1 ;;
+  full15)     ARM=${FULL15_ARM:-J5_grid32_guard}
+              KNN=""; [[ " $SEEDS " == *" 0 "* ]] && KNN=" knn"  # kNN has no seed
+              QUEUES=("$ARM:bottle,cable,capsule,carpet" "$ARM:grid,hazelnut,leather,metal_nut"
+                      "$ARM:pill,screw,tile,toothbrush" "$ARM:transistor,wood,zipper$KNN")
+              export OUT=${OUT_FULL15:-$HERE/results_dit_iad_full15}
+              export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_full15}
+              CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
+              export SCORES=$FULL15_SCORES BLUR_SWEEP=$FULL15_BLURS
+              export KEEP_RESULTS=1 ;;
   draem)      QUEUES=("DR_draem:metal_nut,tile,transistor" "DR_draem:wood,cable"
                       "DR_draem_lat:metal_nut,tile,transistor" "DR_draem_lat:wood,cable")
               export OUT=${OUT_LOC:-$HERE/results_dit_iad_loc}
@@ -137,7 +178,7 @@ case "$PLAN" in
               export KEEP_RESULTS=1 ;;
   ad2)        QUEUES=("J5" "J5_grid32:can,fabric,fruit_jelly" "J5_grid32:rice,sheet_metal,vial"
                       "J5_grid32:wallplugs,walnuts knn")
-              export MVTEC_ROOT=${AD2_ROOT:-/po1/rakhimov/datasets/mvtec_ad_2/mvtec_ad_2}
+              export MVTEC_ROOT=$AD2_ROOT
               export OUT=${OUT_AD2:-$HERE/results_dit_iad_ad2}
               export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_ad2}
               CATS="can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts"
@@ -172,7 +213,7 @@ case "$PLAN" in
   structured) QUEUES=("J3 A" "J4 J2" "J5" "K5") ;;
   next)       QUEUES=("J2" "K2" "A@1" "A@2") ;;
   matrix)     QUEUES=("A B noise_sigma005" "C D noise_sigma02" "E F noise_mask_all" "G J K") ;;
-  *) echo "unknown PLAN '$PLAN' (ad2 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
+  *) echo "unknown PLAN '$PLAN' (ad2 | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
 esac
 
 # ---- conda env: use it if complete, otherwise create / complete it -----------
@@ -364,9 +405,17 @@ if [ "${1:-}" = "--setup-env" ]; then
   echo "RAE code, weights and env '$ENV_NAME' are ready. Submit with:  sbatch slurm_dit_iad.sh"; exit 0
 fi
 cd "$HERE"
-for c in $CATS; do
-  [ -d "$MVTEC_ROOT/$c/train/good" ] || {
-    echo "MVTec category '$c' not found under $MVTEC_ROOT (set MVTEC_ROOT)"; exit 1; }
+for i in "${!QUEUES[@]}"; do  # every queue's categories under that queue's dataset root
+  root=$MVTEC_ROOT
+  for kv in ${QENV[$i]:-}; do [[ "$kv" == MVTEC_ROOT=* ]] && root=${kv#MVTEC_ROOT=}; done
+  for item in ${QUEUES[$i]}; do
+    cats=$CATS
+    [[ "$item" == *:* ]] && cats=${item#*:} && cats=${cats//,/ }
+    for c in $cats; do
+      [ -d "$root/$c/train/good" ] || {
+        echo "category '$c' ($item) not found under $root (set MVTEC_ROOT / AD2_ROOT)"; exit 1; }
+    done
+  done
 done
 if [ "$PLAN" = ad2 ]; then  # layout + masks check before any GPU time is spent
   python - "$MVTEC_ROOT" $CATS <<'PYAD2' || { echo "MVTec AD 2 layout check failed; nothing was run"; exit 1; }
@@ -409,6 +458,8 @@ PIDS=()
 for i in "${!QUEUES[@]}"; do
   (
     export CUDA_VISIBLE_DEVICES="${GPUS[$i]}"
+    # shellcheck disable=SC2163,SC2086
+    [ -n "${QENV[$i]:-}" ] && export ${QENV[$i]} && mkdir -p "$OUT"
     for item in ${QUEUES[$i]}; do  # one exp at a time, so one failure doesn't stop the queue
       spec=${item%%:*}                  # EXP[@SEED]
       cats=$CATS
