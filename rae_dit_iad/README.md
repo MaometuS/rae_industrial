@@ -913,7 +913,7 @@ image AUROC / pixel AUROC / AUPRO / AUPRO@0.05 / pixel F1-max:
 * With DR_draem's transistor this is the second run to diverge near step 750 at lr 2e-5
   (no QK-norm); `PLAN=stab` reruns fruit_jelly with a loss-spike guard and with lr 1e-5.
 
-**`PLAN=stab`: training stability** (not run yet). Two runs diverged near step 750 at
+**`PLAN=stab`: training stability** (job 200463, results below). Two runs diverged near step 750 at
 lr 2e-5: J5_grid32 on AD 2 fruit_jelly (job 184312) and DR_draem on MVTec transistor
 (job 184325). Before scaling up, this plan checks two fixes on exactly those runs:
 
@@ -950,7 +950,49 @@ lr 2e-5: J5_grid32 on AD 2 fruit_jelly (job 184312) and DR_draem on MVTec transi
   guard keeps rolling back, or lr 1e-5 matches 2e-5 on transistor and cable, the lower
   lr becomes the default instead.
 
-**`PLAN=full15`: J5_grid32 on all 15 MVTec AD categories** (after `PLAN=stab`). The
+**Job 200463 (`PLAN=stab`, seed 0).** All four runs finished 4,000 steps (job 198541
+never started: node yagi39 had lost a GPU and CUDA failed to initialise).
+
+| Run | Guard activity | Outcome |
+|---|---|---|
+| DR_draem_guard · transistor | non-finite DiT gradients from step 714 (losses normal); 11 steps skipped, 2 rollbacks to the step-700 snapshot, lr × 0.25 | finished; `draem` 0.850 / 0.717 / 0.600 (DR_draem_dec 0.890 / 0.773 / 0.649) |
+| J5_grid32_guard · AD 2 fruit_jelly | none: 0 spikes, 0 rollbacks | finished; no divergence this time |
+| J5_grid32_lr1e5 · AD 2 fruit_jelly | (no guard) | finished |
+| J5_grid32_lr1e5 · transistor, cable | (no guard) | finished |
+
+AD 2 fruit_jelly, image AUROC / pixel AUROC / AUPRO / AUPRO@0.05 / F1-max:
+
+| Arm · score | fruit_jelly |
+|---|---|
+| J5_grid32_guard · latent_cos, σ = 0 | 0.820 / 0.948 / 0.677 / **0.463** / **0.361** |
+| J5_grid32_guard · fuse_disc, σ = 4 | 0.627 / **0.955** / 0.588 / 0.182 / 0.350 |
+| J5_grid32_lr1e5 · latent_cos, σ = 0 | **0.857** / 0.941 / **0.696** / 0.448 / 0.299 |
+| J5_grid32_lr1e5 · fuse_disc, σ = 4 | 0.450 / 0.941 / 0.478 / 0.106 / 0.334 |
+
+MVTec AD, image AUROC / pixel AUROC / AUPRO, lr 2e-5 (J5_grid32, job 181990) vs 1e-5:
+
+| Score | transistor 2e-5 | transistor 1e-5 | cable 2e-5 | cable 1e-5 |
+|---|---|---|---|---|
+| latent_cos, σ = 4 | 0.953 / 0.887 / 0.679 | 0.940 / 0.884 / 0.695 | 0.924 / 0.926 / 0.836 | 0.918 / 0.926 / 0.859 |
+| disc, σ = 4 | 0.955 / 0.729 / 0.674 | 0.972 / 0.788 / 0.648 | 0.954 / 0.936 / 0.878 | 0.951 / 0.931 / 0.843 |
+| fuse_disc, σ = 8 | 0.984 / 0.812 / 0.711 | 0.977 / 0.862 / 0.700 | 0.923 / 0.876 / 0.804 | 0.895 / 0.870 / 0.793 |
+| disc+gf, σ = 2 | 0.972 / 0.752 / 0.702 | 0.975 / 0.808 / 0.674 | 0.954 / 0.942 / 0.885 | 0.949 / 0.935 / 0.852 |
+
+* The guard works where it was needed: DR_draem's transistor run hit non-finite gradients
+  at step 714, close to where job 184325 died (765), and was carried through by two
+  rollbacks. The losses were normal on those steps, so the failure is in the backward
+  pass, not a loss spike. It rescues the run, not its quality: `draem` stays below the
+  decoder fine-tuned arm.
+* The fruit_jelly divergence did not come back with the same seed and code (GPU
+  nondeterminism), so the guard was never triggered there; it also cost nothing (3.57 s
+  per step vs 3.56 unguarded). fruit_jelly is one of the easier AD 2 categories:
+  `latent_cos` 0.82 image AUROC vs a 7-category mean of 0.676.
+* lr 1e-5 is not free: on fruit_jelly the head-based maps drop (fuse_disc AUPRO@0.05
+  0.182 → 0.106), and on cable `disc` / `disc+gf` AUPRO lose 0.03. `latent_cos` is about
+  unchanged.
+* Decision: keep lr 2e-5 with the guard. `J5_grid32_guard` is the `PLAN=full15` arm.
+
+**`PLAN=full15`: J5_grid32 on all 15 MVTec AD categories** (next; arm `J5_grid32_guard`). The
 localization winner has only run on the 5 hardest categories. This gives the headline
 numbers on the full benchmark:
 
