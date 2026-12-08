@@ -1,0 +1,147 @@
+[iad] DTD texture bank: 1000 crops from /po1/rakhimov/training/dtd
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[iad] discriminator (DRAEM segmentation head, token grid): 5315841 params, cfg={'enabled': True, 'd': 256, 'blocks': 4, 'w_seg': 1.0, 'gamma': 2.0, 'detach': True, 'pixel': False, 'pixel_ch': 32, 'w_pix': 1.0, 'type': 'token', 'unet_base': 64}
+[iad/fruit_jelly] 263 train / 37 val normal images (cats: fruit_jelly)
+[iad/fruit_jelly] batch 2 x 4 accumulation = effective 8
+[iad/fruit_jelly] decoder offloaded to CPU (loss=latent never decodes)
+[iad/fruit_jelly] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=2e-06, base_lr=2e-05, warmup_from_zero=True
+[iad/fruit_jelly] Optimizer: AdamW with lr=2e-05, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08 + discriminator(5315841 params)
+[iad/fruit_jelly] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/fruit_jelly] step 50/4000 loss_lat=0.2780 loss_total=0.2780 loss_seg=0.0554 lr_dit=0.0000 (3.55s/step)
+[iad/fruit_jelly] step 100/4000 loss_lat=0.1446 loss_total=0.1446 loss_seg=0.0378 lr_dit=0.0000 (3.69s/step)
+[iad/fruit_jelly] step 150/4000 loss_lat=0.1103 loss_total=0.1103 loss_seg=0.0346 lr_dit=0.0000 (3.55s/step)
+[iad/fruit_jelly] step 200/4000 loss_lat=0.0729 loss_total=0.0729 loss_seg=0.0287 lr_dit=0.0000 (3.70s/step)
+[iad/fruit_jelly] step 250/4000 loss_lat=0.0669 loss_total=0.0669 loss_seg=0.0234 lr_dit=0.0000 (3.57s/step)
+[iad/fruit_jelly] step 250 val_lat=0.4661 val_total=0.4661 val_seg=0.0309
+[iad/fruit_jelly] new best val_lat=0.4661 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 300/4000 loss_lat=0.0573 loss_total=0.0573 loss_seg=0.0232 lr_dit=0.0000 (4.07s/step)
+[iad/fruit_jelly] step 350/4000 loss_lat=0.0497 loss_total=0.0497 loss_seg=0.0201 lr_dit=0.0000 (3.64s/step)
+[iad/fruit_jelly] step 400/4000 loss_lat=0.0516 loss_total=0.0516 loss_seg=0.0185 lr_dit=0.0000 (3.77s/step)
+[iad/fruit_jelly] step 450/4000 loss_lat=0.0468 loss_total=0.0468 loss_seg=0.0167 lr_dit=0.0000 (3.59s/step)
+[iad/fruit_jelly] step 500/4000 loss_lat=0.0455 loss_total=0.0455 loss_seg=0.0173 lr_dit=0.0000 (3.66s/step)
+[iad/fruit_jelly] step 500 val_lat=0.4039 val_total=0.4039 val_seg=0.0237
+[iad/fruit_jelly] new best val_lat=0.4039 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 550/4000 loss_lat=0.0416 loss_total=0.0416 loss_seg=0.0150 lr_dit=0.0000 (3.94s/step)
+[iad/fruit_jelly] step 600/4000 loss_lat=0.0401 loss_total=0.0401 loss_seg=0.0156 lr_dit=0.0000 (3.63s/step)
+[iad/fruit_jelly] step 650/4000 loss_lat=0.0380 loss_total=0.0380 loss_seg=0.0135 lr_dit=0.0000 (3.56s/step)
+[iad/fruit_jelly] step 700/4000 loss_lat=0.0379 loss_total=0.0379 loss_seg=0.0143 lr_dit=0.0000 (3.81s/step)
+[iad/fruit_jelly] step 750/4000 loss_lat=0.0344 loss_total=0.0344 loss_seg=0.0133 lr_dit=0.0000 (3.65s/step)
+[iad/fruit_jelly] step 750 val_lat=0.3462 val_total=0.3462 val_seg=0.0205
+[iad/fruit_jelly] new best val_lat=0.3462 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 800/4000 loss_lat=0.0334 loss_total=0.0334 loss_seg=0.0128 lr_dit=0.0000 (4.01s/step)
+[iad/fruit_jelly] step 850/4000 loss_lat=0.0327 loss_total=0.0327 loss_seg=0.0124 lr_dit=0.0000 (3.57s/step)
+[iad/fruit_jelly] step 900/4000 loss_lat=0.0310 loss_total=0.0310 loss_seg=0.0119 lr_dit=0.0000 (3.62s/step)
+[iad/fruit_jelly] step 950/4000 loss_lat=0.0306 loss_total=0.0306 loss_seg=0.0125 lr_dit=0.0000 (3.62s/step)
+[iad/fruit_jelly] step 1000/4000 loss_lat=0.0275 loss_total=0.0275 loss_seg=0.0120 lr_dit=0.0000 (3.80s/step)
+[iad/fruit_jelly] step 1000 val_lat=0.2911 val_total=0.2911 val_seg=0.0201
+[iad/fruit_jelly] new best val_lat=0.2911 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 1050/4000 loss_lat=0.0293 loss_total=0.0293 loss_seg=0.0113 lr_dit=0.0000 (4.06s/step)
+[iad/fruit_jelly] step 1100/4000 loss_lat=0.0318 loss_total=0.0318 loss_seg=0.0122 lr_dit=0.0000 (3.79s/step)
+[iad/fruit_jelly] step 1150/4000 loss_lat=0.0306 loss_total=0.0306 loss_seg=0.0111 lr_dit=0.0000 (3.66s/step)
+[iad/fruit_jelly] step 1200/4000 loss_lat=0.0289 loss_total=0.0289 loss_seg=0.0117 lr_dit=0.0000 (3.80s/step)
+[iad/fruit_jelly] step 1250/4000 loss_lat=0.0272 loss_total=0.0272 loss_seg=0.0104 lr_dit=0.0000 (3.67s/step)
+[iad/fruit_jelly] step 1250 val_lat=0.2384 val_total=0.2384 val_seg=0.0166
+[iad/fruit_jelly] new best val_lat=0.2384 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 1300/4000 loss_lat=0.0322 loss_total=0.0322 loss_seg=0.0108 lr_dit=0.0000 (4.21s/step)
+[iad/fruit_jelly] step 1350/4000 loss_lat=0.0282 loss_total=0.0282 loss_seg=0.0103 lr_dit=0.0000 (3.69s/step)
+[iad/fruit_jelly] step 1400/4000 loss_lat=0.0280 loss_total=0.0280 loss_seg=0.0106 lr_dit=0.0000 (3.80s/step)
+[iad/fruit_jelly] step 1450/4000 loss_lat=0.0311 loss_total=0.0311 loss_seg=0.0113 lr_dit=0.0000 (3.70s/step)
+[iad/fruit_jelly] step 1500/4000 loss_lat=0.0330 loss_total=0.0330 loss_seg=0.0114 lr_dit=0.0000 (3.81s/step)
+[iad/fruit_jelly] step 1500 val_lat=0.1885 val_total=0.1885 val_seg=0.0148
+[iad/fruit_jelly] new best val_lat=0.1885 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 1550/4000 loss_lat=0.0287 loss_total=0.0287 loss_seg=0.0099 lr_dit=0.0000 (3.96s/step)
+[iad/fruit_jelly] step 1600/4000 loss_lat=0.0270 loss_total=0.0270 loss_seg=0.0098 lr_dit=0.0000 (3.69s/step)
+[iad/fruit_jelly] step 1650/4000 loss_lat=0.0285 loss_total=0.0285 loss_seg=0.0102 lr_dit=0.0000 (3.59s/step)
+[iad/fruit_jelly] step 1700/4000 loss_lat=0.0291 loss_total=0.0291 loss_seg=0.0105 lr_dit=0.0000 (3.63s/step)
+[iad/fruit_jelly] step 1750/4000 loss_lat=0.0248 loss_total=0.0248 loss_seg=0.0100 lr_dit=0.0000 (3.56s/step)
+[iad/fruit_jelly] step 1750 val_lat=0.1448 val_total=0.1448 val_seg=0.0135
+[iad/fruit_jelly] new best val_lat=0.1448 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 1800/4000 loss_lat=0.0260 loss_total=0.0260 loss_seg=0.0105 lr_dit=0.0000 (3.98s/step)
+[iad/fruit_jelly] step 1850/4000 loss_lat=0.0231 loss_total=0.0231 loss_seg=0.0097 lr_dit=0.0000 (3.55s/step)
+[iad/fruit_jelly] step 1900/4000 loss_lat=0.0257 loss_total=0.0257 loss_seg=0.0098 lr_dit=0.0000 (3.60s/step)
+[iad/fruit_jelly] step 1950/4000 loss_lat=0.0248 loss_total=0.0248 loss_seg=0.0098 lr_dit=0.0000 (3.54s/step)
+[iad/fruit_jelly] step 2000/4000 loss_lat=0.0253 loss_total=0.0253 loss_seg=0.0104 lr_dit=0.0000 (3.56s/step)
+[iad/fruit_jelly] step 2000 val_lat=0.1119 val_total=0.1119 val_seg=0.0121
+[iad/fruit_jelly] new best val_lat=0.1119 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 2050/4000 loss_lat=0.0235 loss_total=0.0235 loss_seg=0.0091 lr_dit=0.0000 (3.77s/step)
+[iad/fruit_jelly] step 2100/4000 loss_lat=0.0221 loss_total=0.0221 loss_seg=0.0101 lr_dit=0.0000 (3.50s/step)
+[iad/fruit_jelly] step 2150/4000 loss_lat=0.0295 loss_total=0.0295 loss_seg=0.0097 lr_dit=0.0000 (3.53s/step)
+[iad/fruit_jelly] step 2200/4000 loss_lat=0.0268 loss_total=0.0268 loss_seg=0.0105 lr_dit=0.0000 (3.57s/step)
+[iad/fruit_jelly] step 2250/4000 loss_lat=0.0227 loss_total=0.0227 loss_seg=0.0095 lr_dit=0.0000 (3.44s/step)
+[iad/fruit_jelly] step 2250 val_lat=0.0907 val_total=0.0907 val_seg=0.0112
+[iad/fruit_jelly] new best val_lat=0.0907 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 2300/4000 loss_lat=0.0280 loss_total=0.0280 loss_seg=0.0095 lr_dit=0.0000 (3.86s/step)
+[iad/fruit_jelly] step 2350/4000 loss_lat=0.0220 loss_total=0.0220 loss_seg=0.0093 lr_dit=0.0000 (3.46s/step)
+[iad/fruit_jelly] step 2400/4000 loss_lat=0.0248 loss_total=0.0248 loss_seg=0.0100 lr_dit=0.0000 (3.52s/step)
+[iad/fruit_jelly] step 2450/4000 loss_lat=0.0241 loss_total=0.0241 loss_seg=0.0092 lr_dit=0.0000 (3.49s/step)
+[iad/fruit_jelly] step 2500/4000 loss_lat=0.0240 loss_total=0.0240 loss_seg=0.0100 lr_dit=0.0000 (3.51s/step)
+[iad/fruit_jelly] step 2500 val_lat=0.0763 val_total=0.0763 val_seg=0.0106
+[iad/fruit_jelly] new best val_lat=0.0763 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 2550/4000 loss_lat=0.0268 loss_total=0.0268 loss_seg=0.0096 lr_dit=0.0000 (3.76s/step)
+[iad/fruit_jelly] step 2600/4000 loss_lat=0.0258 loss_total=0.0258 loss_seg=0.0098 lr_dit=0.0000 (3.50s/step)
+[iad/fruit_jelly] step 2650/4000 loss_lat=0.0218 loss_total=0.0218 loss_seg=0.0091 lr_dit=0.0000 (3.43s/step)
+[iad/fruit_jelly] step 2700/4000 loss_lat=0.0230 loss_total=0.0230 loss_seg=0.0095 lr_dit=0.0000 (3.52s/step)
+[iad/fruit_jelly] step 2750/4000 loss_lat=0.0247 loss_total=0.0247 loss_seg=0.0096 lr_dit=0.0000 (3.43s/step)
+[iad/fruit_jelly] step 2750 val_lat=0.0659 val_total=0.0659 val_seg=0.0103
+[iad/fruit_jelly] new best val_lat=0.0659 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 2800/4000 loss_lat=0.0264 loss_total=0.0264 loss_seg=0.0091 lr_dit=0.0000 (3.85s/step)
+[iad/fruit_jelly] step 2850/4000 loss_lat=0.0278 loss_total=0.0278 loss_seg=0.0095 lr_dit=0.0000 (3.48s/step)
+[iad/fruit_jelly] step 2900/4000 loss_lat=0.0225 loss_total=0.0225 loss_seg=0.0095 lr_dit=0.0000 (3.50s/step)
+[iad/fruit_jelly] step 2950/4000 loss_lat=0.0267 loss_total=0.0267 loss_seg=0.0090 lr_dit=0.0000 (3.48s/step)
+[iad/fruit_jelly] step 3000/4000 loss_lat=0.0238 loss_total=0.0238 loss_seg=0.0093 lr_dit=0.0000 (3.54s/step)
+[iad/fruit_jelly] step 3000 val_lat=0.0580 val_total=0.0580 val_seg=0.0099
+[iad/fruit_jelly] new best val_lat=0.0580 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 3050/4000 loss_lat=0.0227 loss_total=0.0227 loss_seg=0.0088 lr_dit=0.0000 (3.75s/step)
+[iad/fruit_jelly] step 3100/4000 loss_lat=0.0253 loss_total=0.0253 loss_seg=0.0096 lr_dit=0.0000 (3.51s/step)
+[iad/fruit_jelly] step 3150/4000 loss_lat=0.0242 loss_total=0.0242 loss_seg=0.0091 lr_dit=0.0000 (3.46s/step)
+[iad/fruit_jelly] step 3200/4000 loss_lat=0.0228 loss_total=0.0228 loss_seg=0.0087 lr_dit=0.0000 (3.53s/step)
+[iad/fruit_jelly] step 3250/4000 loss_lat=0.0232 loss_total=0.0232 loss_seg=0.0094 lr_dit=0.0000 (3.43s/step)
+[iad/fruit_jelly] step 3250 val_lat=0.0523 val_total=0.0523 val_seg=0.0098
+[iad/fruit_jelly] new best val_lat=0.0523 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 3300/4000 loss_lat=0.0226 loss_total=0.0226 loss_seg=0.0089 lr_dit=0.0000 (3.92s/step)
+[iad/fruit_jelly] step 3350/4000 loss_lat=0.0245 loss_total=0.0245 loss_seg=0.0093 lr_dit=0.0000 (3.46s/step)
+[iad/fruit_jelly] step 3400/4000 loss_lat=0.0231 loss_total=0.0231 loss_seg=0.0090 lr_dit=0.0000 (3.53s/step)
+[iad/fruit_jelly] step 3450/4000 loss_lat=0.0233 loss_total=0.0233 loss_seg=0.0092 lr_dit=0.0000 (3.45s/step)
+[iad/fruit_jelly] step 3500/4000 loss_lat=0.0229 loss_total=0.0229 loss_seg=0.0091 lr_dit=0.0000 (3.50s/step)
+[iad/fruit_jelly] step 3500 val_lat=0.0483 val_total=0.0483 val_seg=0.0096
+[iad/fruit_jelly] new best val_lat=0.0483 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 3550/4000 loss_lat=0.0256 loss_total=0.0256 loss_seg=0.0095 lr_dit=0.0000 (3.77s/step)
+[iad/fruit_jelly] step 3600/4000 loss_lat=0.0223 loss_total=0.0223 loss_seg=0.0088 lr_dit=0.0000 (3.50s/step)
+[iad/fruit_jelly] step 3650/4000 loss_lat=0.0230 loss_total=0.0230 loss_seg=0.0087 lr_dit=0.0000 (3.49s/step)
+[iad/fruit_jelly] step 3700/4000 loss_lat=0.0235 loss_total=0.0235 loss_seg=0.0090 lr_dit=0.0000 (3.50s/step)
+[iad/fruit_jelly] step 3750/4000 loss_lat=0.0244 loss_total=0.0244 loss_seg=0.0092 lr_dit=0.0000 (3.46s/step)
+[iad/fruit_jelly] step 3750 val_lat=0.0452 val_total=0.0452 val_seg=0.0095
+[iad/fruit_jelly] new best val_lat=0.0452 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] step 3800/4000 loss_lat=0.0254 loss_total=0.0254 loss_seg=0.0095 lr_dit=0.0000 (3.84s/step)
+[iad/fruit_jelly] step 3850/4000 loss_lat=0.0249 loss_total=0.0249 loss_seg=0.0099 lr_dit=0.0000 (3.44s/step)
+[iad/fruit_jelly] step 3900/4000 loss_lat=0.0214 loss_total=0.0214 loss_seg=0.0095 lr_dit=0.0000 (3.52s/step)
+[iad/fruit_jelly] step 3950/4000 loss_lat=0.0213 loss_total=0.0213 loss_seg=0.0094 lr_dit=0.0000 (3.40s/step)
+[iad/fruit_jelly] step 4000/4000 loss_lat=0.0216 loss_total=0.0216 loss_seg=0.0083 lr_dit=0.0000 (3.47s/step)
+[iad/fruit_jelly] step 4000 val_lat=0.0428 val_total=0.0428 val_seg=0.0094
+[iad/fruit_jelly] new best val_lat=0.0428 -> /po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt
+[iad/fruit_jelly] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04283392176914372
+[iad/fruit_jelly] eval-only checkpoint fruit_jelly_best.pt: 3.4 GB (not resumable)
+[iad/fruit_jelly] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "fruit_jelly",
+      "steps": 4000,
+      "best_val": 0.04283392176914372,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_guard/fruit_jelly_best.pt"
+    }
+  ]
+}

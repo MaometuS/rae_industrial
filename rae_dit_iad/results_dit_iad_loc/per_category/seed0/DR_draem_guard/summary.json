@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "scope": "transistor",
+      "steps": 4000,
+      "best_val": 0.10297030061483384,
+      "skipped_dit_steps": 11,
+      "skipped_head_steps": 0,
+      "spike_steps": 11,
+      "rollbacks": 2,
+      "lr_scale": 0.25,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad/per_category/seed0/DR_draem_guard/transistor_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad/per_category/seed0/DR_draem_guard/transistor_best.pt"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "scope": "fruit_jelly",
+      "steps": 4000,
+      "best_val": 0.051048644524263706,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": null,
+      "rollbacks": null,
+      "lr_scale": null,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_lr1e5/fruit_jelly_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_ad2/per_category/seed0/J5_grid32_lr1e5/fruit_jelly_best.pt"
+    }
+  ]
+}

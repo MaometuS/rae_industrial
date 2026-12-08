@@ -1,0 +1,33 @@
+[iad] SDPA: math backend only (flash / memory-efficient attention off)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[iad] discriminator (DRAEM segmentation head, token grid): 5315841 params, cfg={'enabled': True, 'd': 256, 'blocks': 4, 'w_seg': 1.0, 'gamma': 2.0, 'detach': True}
+[iad/joint] 1368 train / 100 val normal images (cats: carpet,grid,hazelnut,screw,transistor)
+[iad/joint] batch 2 x 4 accumulation = effective 8
+[iad/joint] encoder offloaded to CPU (latents cached)
+[iad/joint] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=2e-05, base_lr=0.0002, warmup_from_zero=False
+[iad/joint] Optimizer: AdamW with lr=0.0002, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08 + discriminator(5315841 params)
+[iad/joint] step 50/200 loss_img=0.2090 loss_total=0.2090 loss_seg=0.1820 lr_dit=0.0002 (1.32s/step)
+[iad/joint] step 100/200 loss_img=0.1322 loss_total=0.1322 loss_seg=0.1558 lr_dit=0.0002 (1.30s/step)
+[iad/joint] step 150/200 loss_img=0.0721 loss_total=0.0721 loss_seg=0.1345 lr_dit=0.0002 (1.29s/step)
+[iad/joint] step 200/200 loss_img=0.0651 loss_total=0.0651 loss_seg=0.1280 lr_dit=0.0002 (1.35s/step)
+[iad/joint] step 200 val_img=0.0920 val_total=0.0920 val_seg=0.1228
+[iad/joint] new best val_img=0.0920 -> results_sdpa_math/seed0/ab_noise_mask_all/joint_best.pt
+[iad/joint] done at step 200; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_img=0.09204158406704664
+{
+  "runs": [
+    {
+      "scope": "joint",
+      "steps": 200,
+      "best_val": 0.09204158406704664,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "encoder_frozen": true,
+      "last_ckpt": "results_sdpa_math/seed0/ab_noise_mask_all/joint_last.pt",
+      "best_ckpt": "results_sdpa_math/seed0/ab_noise_mask_all/joint_best.pt"
+    }
+  ]
+}

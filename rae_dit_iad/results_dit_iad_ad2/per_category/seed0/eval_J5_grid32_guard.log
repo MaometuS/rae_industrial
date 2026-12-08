@@ -1,0 +1,39 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/fruit_jelly] latent_cos             blur=0    I-AUROC(max)=0.8200 P-AUROC=0.9477 AUPRO=0.6769 AUPRO@0.05=0.4634 F1max=0.3615
+[eval/fruit_jelly] latent_cos             blur=2    I-AUROC(max)=0.8292 P-AUROC=0.9511 AUPRO=0.6706 AUPRO@0.05=0.4567 F1max=0.3663
+[eval/fruit_jelly] latent_cos             blur=4    I-AUROC(max)=0.8433 P-AUROC=0.9556 AUPRO=0.6523 AUPRO@0.05=0.4416 F1max=0.3657
+[eval/fruit_jelly] latent_cos             blur=8    I-AUROC(max)=0.8558 P-AUROC=0.9580 AUPRO=0.6084 AUPRO@0.05=0.4055 F1max=0.3507
+[eval/fruit_jelly] disc                   blur=0    I-AUROC(max)=0.6383 P-AUROC=0.8421 AUPRO=0.4782 AUPRO@0.05=0.1911 F1max=0.2225
+[eval/fruit_jelly] disc                   blur=2    I-AUROC(max)=0.6325 P-AUROC=0.8492 AUPRO=0.4763 AUPRO@0.05=0.1849 F1max=0.2243
+[eval/fruit_jelly] disc                   blur=4    I-AUROC(max)=0.6283 P-AUROC=0.8616 AUPRO=0.4733 AUPRO@0.05=0.1710 F1max=0.2259
+[eval/fruit_jelly] disc                   blur=8    I-AUROC(max)=0.6208 P-AUROC=0.8784 AUPRO=0.4659 AUPRO@0.05=0.1369 F1max=0.2369
+[eval/fruit_jelly] dec_diff               blur=0    I-AUROC(max)=0.6608 P-AUROC=0.9242 AUPRO=0.4831 AUPRO@0.05=0.1206 F1max=0.3024
+[eval/fruit_jelly] dec_diff               blur=2    I-AUROC(max)=0.5533 P-AUROC=0.9356 AUPRO=0.5072 AUPRO@0.05=0.1287 F1max=0.3437
+[eval/fruit_jelly] dec_diff               blur=4    I-AUROC(max)=0.5608 P-AUROC=0.9426 AUPRO=0.5147 AUPRO@0.05=0.1343 F1max=0.3546
+[eval/fruit_jelly] dec_diff               blur=8    I-AUROC(max)=0.5875 P-AUROC=0.9479 AUPRO=0.5139 AUPRO@0.05=0.1202 F1max=0.3528
+[eval/fruit_jelly] fuse_disc              blur=0    I-AUROC(max)=0.6925 P-AUROC=0.9403 AUPRO=0.4735 AUPRO@0.05=0.1728 F1max=0.3383
+[eval/fruit_jelly] fuse_disc              blur=2    I-AUROC(max)=0.6683 P-AUROC=0.9500 AUPRO=0.5821 AUPRO@0.05=0.1900 F1max=0.3500
+[eval/fruit_jelly] fuse_disc              blur=4    I-AUROC(max)=0.6267 P-AUROC=0.9552 AUPRO=0.5884 AUPRO@0.05=0.1817 F1max=0.3505
+[eval/fruit_jelly] fuse_disc              blur=8    I-AUROC(max)=0.5700 P-AUROC=0.9561 AUPRO=0.5690 AUPRO@0.05=0.1422 F1max=0.3452
+[eval/fruit_jelly] disc+gf                blur=0    I-AUROC(max)=0.6417 P-AUROC=0.8802 AUPRO=0.4921 AUPRO@0.05=0.1742 F1max=0.2452
+[eval/fruit_jelly] disc+gf                blur=2    I-AUROC(max)=0.6400 P-AUROC=0.8801 AUPRO=0.4753 AUPRO@0.05=0.1540 F1max=0.2423
+[eval/fruit_jelly] disc+gf                blur=4    I-AUROC(max)=0.6383 P-AUROC=0.8819 AUPRO=0.4686 AUPRO@0.05=0.1429 F1max=0.2409
+[eval/fruit_jelly] disc+gf                blur=8    I-AUROC(max)=0.6092 P-AUROC=0.8868 AUPRO=0.4541 AUPRO@0.05=0.1091 F1max=0.2441
+[eval/fruit_jelly] fuse_disc+gf           blur=0    I-AUROC(max)=0.6000 P-AUROC=0.9585 AUPRO=0.5840 AUPRO@0.05=0.1706 F1max=0.3716
+[eval/fruit_jelly] fuse_disc+gf           blur=2    I-AUROC(max)=0.6042 P-AUROC=0.9582 AUPRO=0.5766 AUPRO@0.05=0.1623 F1max=0.3639
+[eval/fruit_jelly] fuse_disc+gf           blur=4    I-AUROC(max)=0.5842 P-AUROC=0.9578 AUPRO=0.5659 AUPRO@0.05=0.1527 F1max=0.3578
+[eval/fruit_jelly] fuse_disc+gf           blur=8    I-AUROC(max)=0.5617 P-AUROC=0.9564 AUPRO=0.5526 AUPRO@0.05=0.1316 F1max=0.3486
+[eval/fruit_jelly] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9985 AUPRO=0.8408 AUPRO@0.05=0.4814 F1max=0.8409
+[eval/fruit_jelly] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9984 AUPRO=0.8374 AUPRO@0.05=0.4624 F1max=0.8406
+[eval/fruit_jelly] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9983 AUPRO=0.8256 AUPRO@0.05=0.4120 F1max=0.8401
+[eval/fruit_jelly] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9976 AUPRO=0.7699 AUPRO@0.05=0.2561 F1max=0.8287
+[eval/fruit_jelly] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9562 AUPRO@0.05=0.7729 F1max=0.8956
+[eval/fruit_jelly] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9511 AUPRO@0.05=0.7422 F1max=0.8919
+[eval/fruit_jelly] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9992 AUPRO=0.9245 AUPRO@0.05=0.6550 F1max=0.8772
+[eval/fruit_jelly] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9984 AUPRO=0.8270 AUPRO@0.05=0.4034 F1max=0.8480
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_ad2/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_ad2/per_category/seed0/J5_grid32_guard/report.md

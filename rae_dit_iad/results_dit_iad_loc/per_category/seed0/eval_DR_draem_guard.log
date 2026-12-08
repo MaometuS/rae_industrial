@@ -1,0 +1,35 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/transistor] draem                  blur=0    I-AUROC(max)=0.8692 P-AUROC=0.6736 AUPRO=0.5538
+[eval/transistor] draem                  blur=1    I-AUROC(max)=0.8667 P-AUROC=0.6781 AUPRO=0.5630
+[eval/transistor] draem                  blur=2    I-AUROC(max)=0.8633 P-AUROC=0.6887 AUPRO=0.5769
+[eval/transistor] draem                  blur=4    I-AUROC(max)=0.8504 P-AUROC=0.7168 AUPRO=0.6003
+[eval/transistor] draem                  blur=8    I-AUROC(max)=0.8429 P-AUROC=0.7718 AUPRO=0.6346
+[eval/transistor] draem+gf               blur=0    I-AUROC(max)=0.8763 P-AUROC=0.7784 AUPRO=0.6436
+[eval/transistor] draem+gf               blur=1    I-AUROC(max)=0.8796 P-AUROC=0.7829 AUPRO=0.6464
+[eval/transistor] draem+gf               blur=2    I-AUROC(max)=0.8675 P-AUROC=0.7896 AUPRO=0.6492
+[eval/transistor] draem+gf               blur=4    I-AUROC(max)=0.8558 P-AUROC=0.8044 AUPRO=0.6546
+[eval/transistor] draem+gf               blur=8    I-AUROC(max)=0.8458 P-AUROC=0.8289 AUPRO=0.6637
+[eval/transistor] latent_cos             blur=0    I-AUROC(max)=0.5863 P-AUROC=0.3345 AUPRO=0.3163
+[eval/transistor] latent_cos             blur=1    I-AUROC(max)=0.5900 P-AUROC=0.3340 AUPRO=0.3167
+[eval/transistor] latent_cos             blur=2    I-AUROC(max)=0.5900 P-AUROC=0.3324 AUPRO=0.3179
+[eval/transistor] latent_cos             blur=4    I-AUROC(max)=0.5925 P-AUROC=0.3268 AUPRO=0.3212
+[eval/transistor] latent_cos             blur=8    I-AUROC(max)=0.5850 P-AUROC=0.3135 AUPRO=0.3219
+[eval/transistor] pixel                  blur=0    I-AUROC(max)=0.6629 P-AUROC=0.6535 AUPRO=0.4370
+[eval/transistor] pixel                  blur=1    I-AUROC(max)=0.6275 P-AUROC=0.6732 AUPRO=0.4816
+[eval/transistor] pixel                  blur=2    I-AUROC(max)=0.6304 P-AUROC=0.6918 AUPRO=0.5156
+[eval/transistor] pixel                  blur=4    I-AUROC(max)=0.7000 P-AUROC=0.7253 AUPRO=0.5537
+[eval/transistor] pixel                  blur=8    I-AUROC(max)=0.6833 P-AUROC=0.7630 AUPRO=0.5659
+[eval/transistor] dec_diff               blur=0    I-AUROC(max)=0.4996 P-AUROC=0.2964 AUPRO=0.0823
+[eval/transistor] dec_diff               blur=1    I-AUROC(max)=0.4396 P-AUROC=0.2891 AUPRO=0.0722
+[eval/transistor] dec_diff               blur=2    I-AUROC(max)=0.3929 P-AUROC=0.2824 AUPRO=0.0637
+[eval/transistor] dec_diff               blur=4    I-AUROC(max)=0.4017 P-AUROC=0.2691 AUPRO=0.0499
+[eval/transistor] dec_diff               blur=8    I-AUROC(max)=0.4183 P-AUROC=0.2473 AUPRO=0.0308
+[eval/transistor] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9906
+[eval/transistor] oracle16               blur=1    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9906
+[eval/transistor] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9903
+[eval/transistor] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9889
+[eval/transistor] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9992 AUPRO=0.9820
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_loc/per_category/seed0/DR_draem_guard/results.csv (30 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_loc/per_category/seed0/DR_draem_guard/report.md
