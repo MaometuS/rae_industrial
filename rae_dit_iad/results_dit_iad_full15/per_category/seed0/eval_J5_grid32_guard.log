@@ -1,0 +1,585 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/transistor] latent_cos             blur=0    I-AUROC(max)=0.9321 P-AUROC=0.8724 AUPRO=0.6573
+[eval/transistor] latent_cos             blur=2    I-AUROC(max)=0.9354 P-AUROC=0.8783 AUPRO=0.6671
+[eval/transistor] latent_cos             blur=4    I-AUROC(max)=0.9508 P-AUROC=0.8887 AUPRO=0.6821
+[eval/transistor] latent_cos             blur=8    I-AUROC(max)=0.9663 P-AUROC=0.9064 AUPRO=0.7137
+[eval/transistor] disc                   blur=0    I-AUROC(max)=0.9421 P-AUROC=0.7025 AUPRO=0.6365
+[eval/transistor] disc                   blur=2    I-AUROC(max)=0.9492 P-AUROC=0.7101 AUPRO=0.6475
+[eval/transistor] disc                   blur=4    I-AUROC(max)=0.9567 P-AUROC=0.7274 AUPRO=0.6694
+[eval/transistor] disc                   blur=8    I-AUROC(max)=0.9633 P-AUROC=0.7690 AUPRO=0.7104
+[eval/transistor] dec_diff               blur=0    I-AUROC(max)=0.7783 P-AUROC=0.6535 AUPRO=0.4548
+[eval/transistor] dec_diff               blur=2    I-AUROC(max)=0.8000 P-AUROC=0.6857 AUPRO=0.5232
+[eval/transistor] dec_diff               blur=4    I-AUROC(max)=0.8204 P-AUROC=0.7084 AUPRO=0.5517
+[eval/transistor] dec_diff               blur=8    I-AUROC(max)=0.8688 P-AUROC=0.7374 AUPRO=0.5583
+[eval/transistor] fuse_disc              blur=0    I-AUROC(max)=0.9504 P-AUROC=0.7402 AUPRO=0.5067
+[eval/transistor] fuse_disc              blur=2    I-AUROC(max)=0.9671 P-AUROC=0.7618 AUPRO=0.6138
+[eval/transistor] fuse_disc              blur=4    I-AUROC(max)=0.9725 P-AUROC=0.7826 AUPRO=0.6642
+[eval/transistor] fuse_disc              blur=8    I-AUROC(max)=0.9846 P-AUROC=0.8169 AUPRO=0.7083
+[eval/transistor] disc+gf                blur=0    I-AUROC(max)=0.9754 P-AUROC=0.7451 AUPRO=0.6939
+[eval/transistor] disc+gf                blur=2    I-AUROC(max)=0.9725 P-AUROC=0.7498 AUPRO=0.6977
+[eval/transistor] disc+gf                blur=4    I-AUROC(max)=0.9650 P-AUROC=0.7599 AUPRO=0.7057
+[eval/transistor] disc+gf                blur=8    I-AUROC(max)=0.9592 P-AUROC=0.7878 AUPRO=0.7290
+[eval/transistor] fuse_disc+gf           blur=0    I-AUROC(max)=0.9496 P-AUROC=0.7935 AUPRO=0.6612
+[eval/transistor] fuse_disc+gf           blur=2    I-AUROC(max)=0.9671 P-AUROC=0.7984 AUPRO=0.7025
+[eval/transistor] fuse_disc+gf           blur=4    I-AUROC(max)=0.9838 P-AUROC=0.8073 AUPRO=0.7092
+[eval/transistor] fuse_disc+gf           blur=8    I-AUROC(max)=0.9863 P-AUROC=0.8270 AUPRO=0.7194
+[eval/transistor] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9906
+[eval/transistor] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9902
+[eval/transistor] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9888
+[eval/transistor] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9992 AUPRO=0.9819
+[eval/transistor] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9986
+[eval/transistor] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9983
+[eval/transistor] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9971
+[eval/transistor] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9901
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/bottle] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9674 AUPRO=0.8967
+[eval/bottle] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9677 AUPRO=0.8965
+[eval/bottle] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9674 AUPRO=0.8935
+[eval/bottle] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9646 AUPRO=0.8772
+[eval/bottle] disc                   blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9837 AUPRO=0.9467
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[eval/bottle] disc                   blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9854 AUPRO=0.9485
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/bottle] disc                   blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9876 AUPRO=0.9498
+[eval/bottle] disc                   blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9892 AUPRO=0.9436
+[eval/bottle] dec_diff               blur=0    I-AUROC(max)=0.9929 P-AUROC=0.9165 AUPRO=0.7590
+[eval/bottle] dec_diff               blur=2    I-AUROC(max)=0.9960 P-AUROC=0.9396 AUPRO=0.8277
+[eval/bottle] dec_diff               blur=4    I-AUROC(max)=0.9968 P-AUROC=0.9519 AUPRO=0.8577
+[eval/bottle] dec_diff               blur=8    I-AUROC(max)=0.9976 P-AUROC=0.9598 AUPRO=0.8695
+[eval/bottle] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9845 AUPRO=0.8405
+[eval/bottle] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9885 AUPRO=0.8913
+[eval/bottle] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9897 AUPRO=0.9149
+[eval/pill] latent_cos             blur=0    I-AUROC(max)=0.9684 P-AUROC=0.9540 AUPRO=0.9425
+[eval/bottle] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9874 AUPRO=0.9212
+[eval/bottle] disc+gf                blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9893 AUPRO=0.9489
+[eval/bottle] disc+gf                blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9895 AUPRO=0.9478
+[eval/pill] latent_cos             blur=2    I-AUROC(max)=0.9656 P-AUROC=0.9586 AUPRO=0.9471
+[eval/bottle] disc+gf                blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9895 AUPRO=0.9457
+[eval/bottle] disc+gf                blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9890 AUPRO=0.9377
+[eval/pill] latent_cos             blur=4    I-AUROC(max)=0.9659 P-AUROC=0.9640 AUPRO=0.9485
+[eval/bottle] fuse_disc+gf           blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9889 AUPRO=0.9382
+[eval/bottle] fuse_disc+gf           blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9892 AUPRO=0.9264
+[eval/pill] latent_cos             blur=8    I-AUROC(max)=0.9684 P-AUROC=0.9667 AUPRO=0.9370
+[eval/bottle] fuse_disc+gf           blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9885 AUPRO=0.9368
+[eval/bottle] fuse_disc+gf           blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9853 AUPRO=0.9189
+[eval/bottle] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9856
+[eval/pill] disc                   blur=0    I-AUROC(max)=0.9444 P-AUROC=0.9014 AUPRO=0.9067
+[eval/bottle] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9851
+[eval/bottle] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9834
+[eval/pill] disc                   blur=2    I-AUROC(max)=0.9479 P-AUROC=0.9121 AUPRO=0.9108
+[eval/bottle] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9755
+[eval/bottle] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9970
+[eval/bottle] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9963
+[eval/pill] disc                   blur=4    I-AUROC(max)=0.9512 P-AUROC=0.9300 AUPRO=0.9145
+[eval/bottle] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9940
+[eval/bottle] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9850
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+[eval/pill] disc                   blur=8    I-AUROC(max)=0.9553 P-AUROC=0.9590 AUPRO=0.9046
+[eval/pill] dec_diff               blur=0    I-AUROC(max)=0.8287 P-AUROC=0.8738 AUPRO=0.6840
+[eval/pill] dec_diff               blur=2    I-AUROC(max)=0.8314 P-AUROC=0.9083 AUPRO=0.7970
+[eval/pill] dec_diff               blur=4    I-AUROC(max)=0.8579 P-AUROC=0.9218 AUPRO=0.8302
+[eval/pill] dec_diff               blur=8    I-AUROC(max)=0.8584 P-AUROC=0.9333 AUPRO=0.8090
+[eval/pill] fuse_disc              blur=0    I-AUROC(max)=0.9787 P-AUROC=0.9439 AUPRO=0.7647
+[eval/pill] fuse_disc              blur=2    I-AUROC(max)=0.9711 P-AUROC=0.9605 AUPRO=0.8968
+[eval/pill] fuse_disc              blur=4    I-AUROC(max)=0.9711 P-AUROC=0.9683 AUPRO=0.9257
+[eval/pill] fuse_disc              blur=8    I-AUROC(max)=0.9659 P-AUROC=0.9767 AUPRO=0.9227
+[eval/pill] disc+gf                blur=0    I-AUROC(max)=0.9645 P-AUROC=0.9491 AUPRO=0.9263
+[eval/pill] disc+gf                blur=2    I-AUROC(max)=0.9640 P-AUROC=0.9527 AUPRO=0.9210
+[eval/pill] disc+gf                blur=4    I-AUROC(max)=0.9618 P-AUROC=0.9578 AUPRO=0.9130
+[eval/pill] disc+gf                blur=8    I-AUROC(max)=0.9583 P-AUROC=0.9695 AUPRO=0.8932
+[eval/pill] fuse_disc+gf           blur=0    I-AUROC(max)=0.9738 P-AUROC=0.9737 AUPRO=0.9083
+[eval/pill] fuse_disc+gf           blur=2    I-AUROC(max)=0.9703 P-AUROC=0.9756 AUPRO=0.9186
+[eval/pill] fuse_disc+gf           blur=4    I-AUROC(max)=0.9692 P-AUROC=0.9769 AUPRO=0.9279
+[eval/pill] fuse_disc+gf           blur=8    I-AUROC(max)=0.9648 P-AUROC=0.9789 AUPRO=0.9107
+[eval/pill] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9694
+[eval/pill] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9683
+[eval/pill] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9643
+[eval/pill] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9468
+[eval/pill] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9916
+[eval/pill] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9902
+[eval/pill] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9854
+[eval/pill] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9663
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/grid] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9900 AUPRO=0.9512
+[eval/grid] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9900 AUPRO=0.9506
+[eval/grid] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9895 AUPRO=0.9482
+[eval/grid] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9867 AUPRO=0.9343
+[eval/grid] disc                   blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9944 AUPRO=0.9716
+[eval/grid] disc                   blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9947 AUPRO=0.9716
+[eval/grid] disc                   blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9942 AUPRO=0.9697
+[eval/grid] disc                   blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9916 AUPRO=0.9610
+[eval/grid] dec_diff               blur=0    I-AUROC(max)=0.9875 P-AUROC=0.8521 AUPRO=0.6167
+[eval/grid] dec_diff               blur=2    I-AUROC(max)=0.9883 P-AUROC=0.9381 AUPRO=0.8004
+[eval/grid] dec_diff               blur=4    I-AUROC(max)=0.9908 P-AUROC=0.9539 AUPRO=0.8422
+[eval/grid] dec_diff               blur=8    I-AUROC(max)=0.9900 P-AUROC=0.9540 AUPRO=0.8354
+[eval/grid] fuse_disc              blur=0    I-AUROC(max)=0.9992 P-AUROC=0.9902 AUPRO=0.9474
+[eval/grid] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9944 AUPRO=0.9735
+[eval/grid] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9939 AUPRO=0.9740
+[eval/grid] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9910 AUPRO=0.9618
+[eval/grid] disc+gf                blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9932 AUPRO=0.9672
+[eval/grid] disc+gf                blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9929 AUPRO=0.9661
+[eval/grid] disc+gf                blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9922 AUPRO=0.9634
+[eval/grid] disc+gf                blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9895 AUPRO=0.9525
+[eval/grid] fuse_disc+gf           blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9927 AUPRO=0.9688
+[eval/grid] fuse_disc+gf           blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9924 AUPRO=0.9674
+[eval/grid] fuse_disc+gf           blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9916 AUPRO=0.9641
+[eval/grid] fuse_disc+gf           blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9888 AUPRO=0.9523
+[eval/grid] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9961 AUPRO=0.9735
+[eval/grid] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9960 AUPRO=0.9731
+[eval/grid] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9958 AUPRO=0.9712
+[eval/grid] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9945 AUPRO=0.9619
+[eval/grid] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9990 AUPRO=0.9919
+[eval/grid] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9909
+[eval/grid] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9985 AUPRO=0.9874
+[eval/grid] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9966 AUPRO=0.9745
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/wood] latent_cos             blur=0    I-AUROC(max)=0.9982 P-AUROC=0.8709 AUPRO=0.8677
+[eval/wood] latent_cos             blur=2    I-AUROC(max)=0.9982 P-AUROC=0.8711 AUPRO=0.8671
+[eval/wood] latent_cos             blur=4    I-AUROC(max)=0.9982 P-AUROC=0.8705 AUPRO=0.8628
+[eval/wood] latent_cos             blur=8    I-AUROC(max)=0.9982 P-AUROC=0.8659 AUPRO=0.8401
+[eval/wood] disc                   blur=0    I-AUROC(max)=0.9623 P-AUROC=0.9296 AUPRO=0.8884
+[eval/wood] disc                   blur=2    I-AUROC(max)=0.9596 P-AUROC=0.9329 AUPRO=0.8909
+[eval/wood] disc                   blur=4    I-AUROC(max)=0.9500 P-AUROC=0.9375 AUPRO=0.8899
+[eval/wood] disc                   blur=8    I-AUROC(max)=0.9228 P-AUROC=0.9406 AUPRO=0.8606
+[eval/wood] dec_diff               blur=0    I-AUROC(max)=0.9982 P-AUROC=0.8048 AUPRO=0.5916
+[eval/wood] dec_diff               blur=2    I-AUROC(max)=0.9982 P-AUROC=0.8497 AUPRO=0.7232
+[eval/wood] dec_diff               blur=4    I-AUROC(max)=0.9974 P-AUROC=0.8575 AUPRO=0.7415
+[eval/wood] dec_diff               blur=8    I-AUROC(max)=0.9974 P-AUROC=0.8550 AUPRO=0.6930
+[eval/wood] fuse_disc              blur=0    I-AUROC(max)=0.9965 P-AUROC=0.9251 AUPRO=0.8604
+[eval/wood] fuse_disc              blur=2    I-AUROC(max)=0.9974 P-AUROC=0.9355 AUPRO=0.9125
+[eval/wood] fuse_disc              blur=4    I-AUROC(max)=0.9991 P-AUROC=0.9383 AUPRO=0.9137
+[eval/wood] fuse_disc              blur=8    I-AUROC(max)=0.9982 P-AUROC=0.9353 AUPRO=0.8890
+[eval/wood] disc+gf                blur=0    I-AUROC(max)=0.9570 P-AUROC=0.9404 AUPRO=0.8764
+[eval/wood] disc+gf                blur=2    I-AUROC(max)=0.9404 P-AUROC=0.9412 AUPRO=0.8759
+[eval/wood] disc+gf                blur=4    I-AUROC(max)=0.9281 P-AUROC=0.9414 AUPRO=0.8669
+[eval/wood] disc+gf                blur=8    I-AUROC(max)=0.8930 P-AUROC=0.9398 AUPRO=0.8293
+[eval/wood] fuse_disc+gf           blur=0    I-AUROC(max)=0.9947 P-AUROC=0.9358 AUPRO=0.8897
+[eval/wood] fuse_disc+gf           blur=2    I-AUROC(max)=0.9939 P-AUROC=0.9375 AUPRO=0.8986
+[eval/wood] fuse_disc+gf           blur=4    I-AUROC(max)=0.9947 P-AUROC=0.9369 AUPRO=0.8947
+[eval/wood] fuse_disc+gf           blur=8    I-AUROC(max)=0.9956 P-AUROC=0.9321 AUPRO=0.8672
+[eval/wood] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9968 AUPRO=0.9510
+[eval/wood] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9967 AUPRO=0.9495
+[eval/wood] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9964 AUPRO=0.9438
+[eval/wood] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9948 AUPRO=0.9177
+[eval/wood] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9900
+[eval/wood] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9883
+[eval/wood] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9812
+[eval/wood] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9970 AUPRO=0.9501
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/cable] latent_cos             blur=0    I-AUROC(max)=0.9127 P-AUROC=0.9245 AUPRO=0.8228
+[eval/cable] latent_cos             blur=2    I-AUROC(max)=0.9213 P-AUROC=0.9259 AUPRO=0.8363
+[eval/cable] latent_cos             blur=4    I-AUROC(max)=0.9292 P-AUROC=0.9276 AUPRO=0.8412
+[eval/cable] latent_cos             blur=8    I-AUROC(max)=0.9382 P-AUROC=0.9274 AUPRO=0.8460
+[eval/cable] disc                   blur=0    I-AUROC(max)=0.9614 P-AUROC=0.9270 AUPRO=0.8643
+[eval/cable] disc                   blur=2    I-AUROC(max)=0.9620 P-AUROC=0.9303 AUPRO=0.8689
+[eval/cable] disc                   blur=4    I-AUROC(max)=0.9567 P-AUROC=0.9358 AUPRO=0.8769
+[eval/cable] disc                   blur=8    I-AUROC(max)=0.9595 P-AUROC=0.9439 AUPRO=0.8851
+[eval/cable] dec_diff               blur=0    I-AUROC(max)=0.6093 P-AUROC=0.4940 AUPRO=0.4426
+[eval/cable] dec_diff               blur=2    I-AUROC(max)=0.6552 P-AUROC=0.5308 AUPRO=0.5328
+[eval/cable] dec_diff               blur=4    I-AUROC(max)=0.6587 P-AUROC=0.5606 AUPRO=0.5787
+[eval/cable] dec_diff               blur=8    I-AUROC(max)=0.6698 P-AUROC=0.5979 AUPRO=0.6133
+[eval/cable] fuse_disc              blur=0    I-AUROC(max)=0.8932 P-AUROC=0.7977 AUPRO=0.5160
+[eval/cable] fuse_disc              blur=2    I-AUROC(max)=0.9123 P-AUROC=0.8223 AUPRO=0.6584
+[eval/cable] fuse_disc              blur=4    I-AUROC(max)=0.9194 P-AUROC=0.8429 AUPRO=0.7564
+[eval/cable] fuse_disc              blur=8    I-AUROC(max)=0.9252 P-AUROC=0.8751 AUPRO=0.8069
+[eval/cable] disc+gf                blur=0    I-AUROC(max)=0.9545 P-AUROC=0.9409 AUPRO=0.8824
+[eval/cable] disc+gf                blur=2    I-AUROC(max)=0.9569 P-AUROC=0.9418 AUPRO=0.8843
+[eval/cable] disc+gf                blur=4    I-AUROC(max)=0.9571 P-AUROC=0.9433 AUPRO=0.8858
+[eval/cable] disc+gf                blur=8    I-AUROC(max)=0.9586 P-AUROC=0.9464 AUPRO=0.8862
+[eval/cable] fuse_disc+gf           blur=0    I-AUROC(max)=0.9269 P-AUROC=0.8434 AUPRO=0.7674
+[eval/cable] fuse_disc+gf           blur=2    I-AUROC(max)=0.9316 P-AUROC=0.8491 AUPRO=0.7691
+[eval/cable] fuse_disc+gf           blur=4    I-AUROC(max)=0.9308 P-AUROC=0.8588 AUPRO=0.7925
+[eval/cable] fuse_disc+gf           blur=8    I-AUROC(max)=0.9318 P-AUROC=0.8810 AUPRO=0.8106
+[eval/cable] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9988 AUPRO=0.9773
+[eval/cable] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9767
+[eval/cable] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9986 AUPRO=0.9745
+[eval/cable] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9981 AUPRO=0.9654
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[eval/cable] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9940
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/cable] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9929
+[eval/cable] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9892
+[eval/cable] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9988 AUPRO=0.9766
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+[eval/screw] latent_cos             blur=0    I-AUROC(max)=0.9180 P-AUROC=0.9915 AUPRO=0.9570
+[eval/screw] latent_cos             blur=2    I-AUROC(max)=0.9221 P-AUROC=0.9918 AUPRO=0.9577
+[eval/screw] latent_cos             blur=4    I-AUROC(max)=0.9219 P-AUROC=0.9917 AUPRO=0.9561
+[eval/screw] latent_cos             blur=8    I-AUROC(max)=0.9035 P-AUROC=0.9893 AUPRO=0.9445
+[eval/screw] disc                   blur=0    I-AUROC(max)=0.7981 P-AUROC=0.9112 AUPRO=0.7333
+[eval/screw] disc                   blur=2    I-AUROC(max)=0.7895 P-AUROC=0.9135 AUPRO=0.7361
+[eval/screw] disc                   blur=4    I-AUROC(max)=0.7911 P-AUROC=0.9154 AUPRO=0.7355
+[eval/screw] disc                   blur=8    I-AUROC(max)=0.8043 P-AUROC=0.9083 AUPRO=0.7100
+[eval/screw] dec_diff               blur=0    I-AUROC(max)=0.6175 P-AUROC=0.8396 AUPRO=0.6212
+[eval/screw] dec_diff               blur=2    I-AUROC(max)=0.6249 P-AUROC=0.9113 AUPRO=0.7356
+[eval/screw] dec_diff               blur=4    I-AUROC(max)=0.6194 P-AUROC=0.9345 AUPRO=0.7659
+[eval/screw] dec_diff               blur=8    I-AUROC(max)=0.6268 P-AUROC=0.9462 AUPRO=0.7758
+[eval/screw] fuse_disc              blur=0    I-AUROC(max)=0.8323 P-AUROC=0.9238 AUPRO=0.6630
+[eval/screw] fuse_disc              blur=2    I-AUROC(max)=0.8332 P-AUROC=0.9583 AUPRO=0.7917
+[eval/screw] fuse_disc              blur=4    I-AUROC(max)=0.8317 P-AUROC=0.9700 AUPRO=0.8428
+[eval/screw] fuse_disc              blur=8    I-AUROC(max)=0.8338 P-AUROC=0.9761 AUPRO=0.8685
+[eval/screw] disc+gf                blur=0    I-AUROC(max)=0.8008 P-AUROC=0.9145 AUPRO=0.7356
+[eval/screw] disc+gf                blur=2    I-AUROC(max)=0.7965 P-AUROC=0.9140 AUPRO=0.7315
+[eval/screw] disc+gf                blur=4    I-AUROC(max)=0.7995 P-AUROC=0.9115 AUPRO=0.7223
+[eval/screw] disc+gf                blur=8    I-AUROC(max)=0.8088 P-AUROC=0.9009 AUPRO=0.6920
+[eval/screw] fuse_disc+gf           blur=0    I-AUROC(max)=0.8262 P-AUROC=0.9696 AUPRO=0.8478
+[eval/screw] fuse_disc+gf           blur=2    I-AUROC(max)=0.8321 P-AUROC=0.9723 AUPRO=0.8566
+[eval/screw] fuse_disc+gf           blur=4    I-AUROC(max)=0.8414 P-AUROC=0.9750 AUPRO=0.8647
+[eval/screw] fuse_disc+gf           blur=8    I-AUROC(max)=0.8389 P-AUROC=0.9749 AUPRO=0.8647
+[eval/screw] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9925
+[eval/screw] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9924
+[eval/screw] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9919
+[eval/screw] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9983 AUPRO=0.9889
+[eval/screw] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9984
+[eval/screw] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9982
+[eval/screw] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9974
+[eval/screw] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9991 AUPRO=0.9937
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/hazelnut] latent_cos             blur=0    I-AUROC(max)=0.9996 P-AUROC=0.9894 AUPRO=0.9587
+[eval/hazelnut] latent_cos             blur=2    I-AUROC(max)=0.9993 P-AUROC=0.9893 AUPRO=0.9574
+[eval/hazelnut] latent_cos             blur=4    I-AUROC(max)=0.9993 P-AUROC=0.9887 AUPRO=0.9541
+[eval/hazelnut] latent_cos             blur=8    I-AUROC(max)=0.9996 P-AUROC=0.9866 AUPRO=0.9441
+[eval/hazelnut] disc                   blur=0    I-AUROC(max)=0.9771 P-AUROC=0.9896 AUPRO=0.9159
+[eval/hazelnut] disc                   blur=2    I-AUROC(max)=0.9736 P-AUROC=0.9905 AUPRO=0.9191
+[eval/hazelnut] disc                   blur=4    I-AUROC(max)=0.9664 P-AUROC=0.9915 AUPRO=0.9261
+[eval/hazelnut] disc                   blur=8    I-AUROC(max)=0.9479 P-AUROC=0.9917 AUPRO=0.9365
+[eval/hazelnut] dec_diff               blur=0    I-AUROC(max)=0.9807 P-AUROC=0.9143 AUPRO=0.8497
+[eval/hazelnut] dec_diff               blur=2    I-AUROC(max)=0.9900 P-AUROC=0.9511 AUPRO=0.9098
+[eval/hazelnut] dec_diff               blur=4    I-AUROC(max)=0.9850 P-AUROC=0.9649 AUPRO=0.9252
+[eval/hazelnut] dec_diff               blur=8    I-AUROC(max)=0.9829 P-AUROC=0.9709 AUPRO=0.9288
+[eval/hazelnut] fuse_disc              blur=0    I-AUROC(max)=0.9982 P-AUROC=0.9855 AUPRO=0.7803
+[eval/hazelnut] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9917 AUPRO=0.8373
+[eval/hazelnut] fuse_disc              blur=4    I-AUROC(max)=0.9996 P-AUROC=0.9931 AUPRO=0.8780
+[eval/hazelnut] fuse_disc              blur=8    I-AUROC(max)=0.9993 P-AUROC=0.9917 AUPRO=0.9275
+[eval/hazelnut] disc+gf                blur=0    I-AUROC(max)=0.9729 P-AUROC=0.9926 AUPRO=0.9401
+[eval/hazelnut] disc+gf                blur=2    I-AUROC(max)=0.9664 P-AUROC=0.9925 AUPRO=0.9408
+[eval/hazelnut] disc+gf                blur=4    I-AUROC(max)=0.9561 P-AUROC=0.9923 AUPRO=0.9395
+[eval/hazelnut] disc+gf                blur=8    I-AUROC(max)=0.9425 P-AUROC=0.9914 AUPRO=0.9344
+[eval/hazelnut] fuse_disc+gf           blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9917 AUPRO=0.9513
+[eval/hazelnut] fuse_disc+gf           blur=2    I-AUROC(max)=0.9993 P-AUROC=0.9930 AUPRO=0.9488
+[eval/hazelnut] fuse_disc+gf           blur=4    I-AUROC(max)=0.9993 P-AUROC=0.9925 AUPRO=0.9351
+[eval/hazelnut] fuse_disc+gf           blur=8    I-AUROC(max)=0.9989 P-AUROC=0.9908 AUPRO=0.9300
+[eval/hazelnut] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9986 AUPRO=0.9720
+[eval/hazelnut] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9986 AUPRO=0.9716
+[eval/hazelnut] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9985 AUPRO=0.9701
+[eval/hazelnut] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9979 AUPRO=0.9631
+[eval/hazelnut] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9875
+[eval/hazelnut] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9863
+[eval/hazelnut] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9825
+[eval/hazelnut] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9986 AUPRO=0.9715
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/zipper] latent_cos             blur=0    I-AUROC(max)=0.9961 P-AUROC=0.9763 AUPRO=0.9183
+[eval/zipper] latent_cos             blur=2    I-AUROC(max)=0.9971 P-AUROC=0.9771 AUPRO=0.9221
+[eval/zipper] latent_cos             blur=4    I-AUROC(max)=0.9979 P-AUROC=0.9774 AUPRO=0.9234
+[eval/zipper] latent_cos             blur=8    I-AUROC(max)=0.9984 P-AUROC=0.9745 AUPRO=0.9141
+[eval/zipper] disc                   blur=0    I-AUROC(max)=0.9903 P-AUROC=0.9623 AUPRO=0.9135
+[eval/zipper] disc                   blur=2    I-AUROC(max)=0.9895 P-AUROC=0.9664 AUPRO=0.9206
+[eval/zipper] disc                   blur=4    I-AUROC(max)=0.9884 P-AUROC=0.9722 AUPRO=0.9308
+[eval/zipper] disc                   blur=8    I-AUROC(max)=0.9895 P-AUROC=0.9781 AUPRO=0.9382
+[eval/zipper] dec_diff               blur=0    I-AUROC(max)=0.9580 P-AUROC=0.8973 AUPRO=0.6880
+[eval/zipper] dec_diff               blur=2    I-AUROC(max)=0.9648 P-AUROC=0.9575 AUPRO=0.8498
+[eval/zipper] dec_diff               blur=4    I-AUROC(max)=0.9730 P-AUROC=0.9720 AUPRO=0.8982
+[eval/zipper] dec_diff               blur=8    I-AUROC(max)=0.9811 P-AUROC=0.9806 AUPRO=0.9239
+[eval/zipper] fuse_disc              blur=0    I-AUROC(max)=0.9963 P-AUROC=0.9682 AUPRO=0.6545
+[eval/zipper] fuse_disc              blur=2    I-AUROC(max)=0.9961 P-AUROC=0.9865 AUPRO=0.7891
+[eval/zipper] fuse_disc              blur=4    I-AUROC(max)=0.9971 P-AUROC=0.9900 AUPRO=0.8891
+[eval/zipper] fuse_disc              blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9900 AUPRO=0.9496
+[eval/zipper] disc+gf                blur=0    I-AUROC(max)=0.9879 P-AUROC=0.9771 AUPRO=0.9371
+[eval/zipper] disc+gf                blur=2    I-AUROC(max)=0.9887 P-AUROC=0.9775 AUPRO=0.9377
+[eval/zipper] disc+gf                blur=4    I-AUROC(max)=0.9890 P-AUROC=0.9781 AUPRO=0.9379
+[eval/zipper] disc+gf                blur=8    I-AUROC(max)=0.9898 P-AUROC=0.9784 AUPRO=0.9346
+[eval/zipper] fuse_disc+gf           blur=0    I-AUROC(max)=0.9924 P-AUROC=0.9894 AUPRO=0.9404
+[eval/zipper] fuse_disc+gf           blur=2    I-AUROC(max)=0.9971 P-AUROC=0.9907 AUPRO=0.9292
+[eval/zipper] fuse_disc+gf           blur=4    I-AUROC(max)=0.9989 P-AUROC=0.9903 AUPRO=0.9539
+[eval/zipper] fuse_disc+gf           blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9883 AUPRO=0.9483
+[eval/zipper] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9962
+[eval/zipper] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9961
+[eval/zipper] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9956
+[eval/zipper] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9990 AUPRO=0.9925
+[eval/zipper] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9994
+[eval/zipper] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9993
+[eval/zipper] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9990
+[eval/zipper] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9995 AUPRO=0.9965
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/capsule] latent_cos             blur=0    I-AUROC(max)=0.9230 P-AUROC=0.9841 AUPRO=0.9401
+[eval/capsule] latent_cos             blur=2    I-AUROC(max)=0.9242 P-AUROC=0.9845 AUPRO=0.9456
+[eval/capsule] latent_cos             blur=4    I-AUROC(max)=0.9298 P-AUROC=0.9847 AUPRO=0.9453
+[eval/capsule] latent_cos             blur=8    I-AUROC(max)=0.9402 P-AUROC=0.9833 AUPRO=0.9284
+[eval/capsule] disc                   blur=0    I-AUROC(max)=0.8193 P-AUROC=0.9631 AUPRO=0.8562
+[eval/capsule] disc                   blur=2    I-AUROC(max)=0.8249 P-AUROC=0.9663 AUPRO=0.8600
+[eval/capsule] disc                   blur=4    I-AUROC(max)=0.8341 P-AUROC=0.9714 AUPRO=0.8651
+[eval/capsule] disc                   blur=8    I-AUROC(max)=0.8424 P-AUROC=0.9772 AUPRO=0.8646
+[eval/capsule] dec_diff               blur=0    I-AUROC(max)=0.7495 P-AUROC=0.8997 AUPRO=0.6752
+[eval/capsule] dec_diff               blur=2    I-AUROC(max)=0.8085 P-AUROC=0.9295 AUPRO=0.7547
+[eval/capsule] dec_diff               blur=4    I-AUROC(max)=0.8205 P-AUROC=0.9408 AUPRO=0.7715
+[eval/capsule] dec_diff               blur=8    I-AUROC(max)=0.8285 P-AUROC=0.9454 AUPRO=0.7539
+[eval/capsule] fuse_disc              blur=0    I-AUROC(max)=0.8684 P-AUROC=0.9686 AUPRO=0.5597
+[eval/capsule] fuse_disc              blur=2    I-AUROC(max)=0.8815 P-AUROC=0.9757 AUPRO=0.6274
+[eval/capsule] fuse_disc              blur=4    I-AUROC(max)=0.9035 P-AUROC=0.9791 AUPRO=0.6771
+[eval/capsule] fuse_disc              blur=8    I-AUROC(max)=0.9222 P-AUROC=0.9798 AUPRO=0.7025
+[eval/capsule] disc+gf                blur=0    I-AUROC(max)=0.8508 P-AUROC=0.9761 AUPRO=0.8698
+[eval/capsule] disc+gf                blur=2    I-AUROC(max)=0.8500 P-AUROC=0.9767 AUPRO=0.8709
+[eval/capsule] disc+gf                blur=4    I-AUROC(max)=0.8448 P-AUROC=0.9775 AUPRO=0.8700
+[eval/capsule] disc+gf                blur=8    I-AUROC(max)=0.8404 P-AUROC=0.9782 AUPRO=0.8623
+[eval/capsule] fuse_disc+gf           blur=0    I-AUROC(max)=0.8947 P-AUROC=0.9796 AUPRO=0.6709
+[eval/capsule] fuse_disc+gf           blur=2    I-AUROC(max)=0.9107 P-AUROC=0.9803 AUPRO=0.7488
+[eval/capsule] fuse_disc+gf           blur=4    I-AUROC(max)=0.9210 P-AUROC=0.9804 AUPRO=0.7002
+[eval/capsule] fuse_disc+gf           blur=8    I-AUROC(max)=0.9226 P-AUROC=0.9794 AUPRO=0.7141
+[eval/capsule] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9984 AUPRO=0.9788
+[eval/capsule] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9984 AUPRO=0.9781
+[eval/capsule] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9982 AUPRO=0.9757
+[eval/capsule] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9974 AUPRO=0.9657
+[eval/capsule] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9940
+[eval/capsule] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9931
+[eval/capsule] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9902
+[eval/capsule] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9984 AUPRO=0.9782
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/tile] latent_cos             blur=0    I-AUROC(max)=0.9957 P-AUROC=0.8495 AUPRO=0.6294
+[eval/tile] latent_cos             blur=2    I-AUROC(max)=0.9968 P-AUROC=0.8496 AUPRO=0.6304
+[eval/tile] latent_cos             blur=4    I-AUROC(max)=0.9986 P-AUROC=0.8495 AUPRO=0.6306
+[eval/tile] latent_cos             blur=8    I-AUROC(max)=0.9996 P-AUROC=0.8483 AUPRO=0.6246
+[eval/tile] disc                   blur=0    I-AUROC(max)=0.9863 P-AUROC=0.9751 AUPRO=0.9253
+[eval/tile] disc                   blur=2    I-AUROC(max)=0.9881 P-AUROC=0.9763 AUPRO=0.9269
+[eval/tile] disc                   blur=4    I-AUROC(max)=0.9888 P-AUROC=0.9783 AUPRO=0.9279
+[eval/tile] disc                   blur=8    I-AUROC(max)=0.9899 P-AUROC=0.9808 AUPRO=0.9206
+[eval/tile] dec_diff               blur=0    I-AUROC(max)=0.9325 P-AUROC=0.7796 AUPRO=0.4800
+[eval/tile] dec_diff               blur=2    I-AUROC(max)=0.9192 P-AUROC=0.8316 AUPRO=0.5895
+[eval/tile] dec_diff               blur=4    I-AUROC(max)=0.9300 P-AUROC=0.8494 AUPRO=0.6232
+[eval/tile] dec_diff               blur=8    I-AUROC(max)=0.9405 P-AUROC=0.8586 AUPRO=0.6313
+[eval/tile] fuse_disc              blur=0    I-AUROC(max)=0.9910 P-AUROC=0.9417 AUPRO=0.8088
+[eval/tile] fuse_disc              blur=2    I-AUROC(max)=0.9899 P-AUROC=0.9604 AUPRO=0.8654
+[eval/tile] fuse_disc              blur=4    I-AUROC(max)=0.9888 P-AUROC=0.9649 AUPRO=0.8746
+[eval/tile] fuse_disc              blur=8    I-AUROC(max)=0.9899 P-AUROC=0.9661 AUPRO=0.8636
+[eval/tile] disc+gf                blur=0    I-AUROC(max)=0.9852 P-AUROC=0.9806 AUPRO=0.9277
+[eval/tile] disc+gf                blur=2    I-AUROC(max)=0.9859 P-AUROC=0.9807 AUPRO=0.9262
+[eval/tile] disc+gf                blur=4    I-AUROC(max)=0.9885 P-AUROC=0.9810 AUPRO=0.9234
+[eval/tile] disc+gf                blur=8    I-AUROC(max)=0.9903 P-AUROC=0.9813 AUPRO=0.9131
+[eval/tile] fuse_disc+gf           blur=0    I-AUROC(max)=0.9892 P-AUROC=0.9667 AUPRO=0.8671
+[eval/tile] fuse_disc+gf           blur=2    I-AUROC(max)=0.9892 P-AUROC=0.9668 AUPRO=0.8706
+[eval/tile] fuse_disc+gf           blur=4    I-AUROC(max)=0.9895 P-AUROC=0.9665 AUPRO=0.8668
+[eval/tile] fuse_disc+gf           blur=8    I-AUROC(max)=0.9906 P-AUROC=0.9649 AUPRO=0.8519
+[eval/tile] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9629
+[eval/tile] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9618
+[eval/tile] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9985 AUPRO=0.9581
+[eval/tile] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9979 AUPRO=0.9437
+[eval/tile] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9874
+[eval/tile] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9855
+[eval/tile] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9994 AUPRO=0.9795
+[eval/tile] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9599
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/leather] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9370 AUPRO=0.8851
+[eval/leather] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9367 AUPRO=0.8836
+[eval/leather] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9356 AUPRO=0.8790
+[eval/leather] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9303 AUPRO=0.8613
+[eval/leather] disc                   blur=0    I-AUROC(max)=0.8485 P-AUROC=0.9123 AUPRO=0.7560
+[eval/leather] disc                   blur=2    I-AUROC(max)=0.8393 P-AUROC=0.9160 AUPRO=0.7623
+[eval/leather] disc                   blur=4    I-AUROC(max)=0.8315 P-AUROC=0.9231 AUPRO=0.7729
+[eval/leather] disc                   blur=8    I-AUROC(max)=0.8179 P-AUROC=0.9338 AUPRO=0.7771
+[eval/leather] dec_diff               blur=0    I-AUROC(max)=0.9980 P-AUROC=0.7851 AUPRO=0.5959
+[eval/leather] dec_diff               blur=2    I-AUROC(max)=0.9983 P-AUROC=0.8541 AUPRO=0.7384
+[eval/leather] dec_diff               blur=4    I-AUROC(max)=0.9986 P-AUROC=0.8715 AUPRO=0.7434
+[eval/leather] dec_diff               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.8790 AUPRO=0.6722
+[eval/leather] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9323 AUPRO=0.7035
+[eval/leather] fuse_disc              blur=2    I-AUROC(max)=0.9990 P-AUROC=0.9572 AUPRO=0.8321
+[eval/leather] fuse_disc              blur=4    I-AUROC(max)=0.9969 P-AUROC=0.9636 AUPRO=0.8741
+[eval/leather] fuse_disc              blur=8    I-AUROC(max)=0.9956 P-AUROC=0.9660 AUPRO=0.8735
+[eval/leather] disc+gf                blur=0    I-AUROC(max)=0.8526 P-AUROC=0.9296 AUPRO=0.7835
+[eval/leather] disc+gf                blur=2    I-AUROC(max)=0.8393 P-AUROC=0.9311 AUPRO=0.7832
+[eval/leather] disc+gf                blur=4    I-AUROC(max)=0.8305 P-AUROC=0.9334 AUPRO=0.7815
+[eval/leather] disc+gf                blur=8    I-AUROC(max)=0.7979 P-AUROC=0.9366 AUPRO=0.7723
+[eval/leather] fuse_disc+gf           blur=0    I-AUROC(max)=0.9976 P-AUROC=0.9629 AUPRO=0.8628
+[eval/leather] fuse_disc+gf           blur=2    I-AUROC(max)=0.9969 P-AUROC=0.9645 AUPRO=0.8783
+[eval/leather] fuse_disc+gf           blur=4    I-AUROC(max)=0.9969 P-AUROC=0.9652 AUPRO=0.8754
+[eval/leather] fuse_disc+gf           blur=8    I-AUROC(max)=0.9969 P-AUROC=0.9641 AUPRO=0.8604
+[eval/leather] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9887
+[eval/leather] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9884
+[eval/leather] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9870
+[eval/leather] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9981 AUPRO=0.9803
+[eval/leather] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9980
+[eval/leather] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9977
+[eval/leather] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9962
+[eval/leather] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9989 AUPRO=0.9887
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/carpet] latent_cos             blur=0    I-AUROC(max)=0.9972 P-AUROC=0.9668 AUPRO=0.8991
+[eval/carpet] latent_cos             blur=2    I-AUROC(max)=0.9968 P-AUROC=0.9671 AUPRO=0.8992
+[eval/carpet] latent_cos             blur=4    I-AUROC(max)=0.9964 P-AUROC=0.9669 AUPRO=0.8970
+[eval/carpet] latent_cos             blur=8    I-AUROC(max)=0.9968 P-AUROC=0.9637 AUPRO=0.8853
+[eval/carpet] disc                   blur=0    I-AUROC(max)=0.9611 P-AUROC=0.9759 AUPRO=0.9406
+[eval/carpet] disc                   blur=2    I-AUROC(max)=0.9643 P-AUROC=0.9790 AUPRO=0.9451
+[eval/carpet] disc                   blur=4    I-AUROC(max)=0.9671 P-AUROC=0.9836 AUPRO=0.9506
+[eval/carpet] disc                   blur=8    I-AUROC(max)=0.9667 P-AUROC=0.9881 AUPRO=0.9497
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[eval/carpet] dec_diff               blur=0    I-AUROC(max)=0.9852 P-AUROC=0.8846 AUPRO=0.6993
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/carpet] dec_diff               blur=2    I-AUROC(max)=0.9868 P-AUROC=0.9522 AUPRO=0.8641
+[eval/carpet] dec_diff               blur=4    I-AUROC(max)=0.9912 P-AUROC=0.9641 AUPRO=0.8893
+[eval/toothbrush] latent_cos             blur=0    I-AUROC(max)=0.9444 P-AUROC=0.9747 AUPRO=0.9285
+[eval/toothbrush] latent_cos             blur=2    I-AUROC(max)=0.9417 P-AUROC=0.9743 AUPRO=0.9258
+[eval/toothbrush] latent_cos             blur=4    I-AUROC(max)=0.9472 P-AUROC=0.9731 AUPRO=0.9149
+[eval/carpet] dec_diff               blur=8    I-AUROC(max)=0.9948 P-AUROC=0.9691 AUPRO=0.8916
+[eval/toothbrush] latent_cos             blur=8    I-AUROC(max)=0.9472 P-AUROC=0.9692 AUPRO=0.8973
+[eval/toothbrush] disc                   blur=0    I-AUROC(max)=0.9778 P-AUROC=0.9733 AUPRO=0.8452
+[eval/carpet] fuse_disc              blur=0    I-AUROC(max)=0.9992 P-AUROC=0.9766 AUPRO=0.8831
+[eval/toothbrush] disc                   blur=2    I-AUROC(max)=0.9861 P-AUROC=0.9754 AUPRO=0.8469
+[eval/toothbrush] disc                   blur=4    I-AUROC(max)=0.9889 P-AUROC=0.9786 AUPRO=0.8467
+[eval/toothbrush] disc                   blur=8    I-AUROC(max)=0.9889 P-AUROC=0.9830 AUPRO=0.8375
+[eval/carpet] fuse_disc              blur=2    I-AUROC(max)=0.9972 P-AUROC=0.9886 AUPRO=0.9496
+[eval/toothbrush] dec_diff               blur=0    I-AUROC(max)=0.9278 P-AUROC=0.9108 AUPRO=0.7536
+[eval/toothbrush] dec_diff               blur=2    I-AUROC(max)=0.9083 P-AUROC=0.9329 AUPRO=0.8211
+[eval/toothbrush] dec_diff               blur=4    I-AUROC(max)=0.9444 P-AUROC=0.9432 AUPRO=0.8469
+[eval/carpet] fuse_disc              blur=4    I-AUROC(max)=0.9976 P-AUROC=0.9907 AUPRO=0.9599
+[eval/toothbrush] dec_diff               blur=8    I-AUROC(max)=0.9556 P-AUROC=0.9497 AUPRO=0.8529
+[eval/toothbrush] fuse_disc              blur=0    I-AUROC(max)=0.9972 P-AUROC=0.9747 AUPRO=0.7679
+[eval/carpet] fuse_disc              blur=8    I-AUROC(max)=0.9984 P-AUROC=0.9906 AUPRO=0.9545
+[eval/toothbrush] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9828 AUPRO=0.8575
+[eval/toothbrush] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9850 AUPRO=0.8752
+[eval/toothbrush] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9848 AUPRO=0.8843
+[eval/carpet] disc+gf                blur=0    I-AUROC(max)=0.9691 P-AUROC=0.9876 AUPRO=0.9524
+[eval/toothbrush] disc+gf                blur=0    I-AUROC(max)=0.9889 P-AUROC=0.9816 AUPRO=0.8450
+[eval/toothbrush] disc+gf                blur=2    I-AUROC(max)=0.9917 P-AUROC=0.9820 AUPRO=0.8449
+[eval/toothbrush] disc+gf                blur=4    I-AUROC(max)=0.9917 P-AUROC=0.9827 AUPRO=0.8415
+[eval/carpet] disc+gf                blur=2    I-AUROC(max)=0.9675 P-AUROC=0.9878 AUPRO=0.9521
+[eval/toothbrush] disc+gf                blur=8    I-AUROC(max)=0.9917 P-AUROC=0.9841 AUPRO=0.8299
+[eval/toothbrush] fuse_disc+gf           blur=0    I-AUROC(max)=0.9972 P-AUROC=0.9859 AUPRO=0.8896
+[eval/carpet] disc+gf                blur=4    I-AUROC(max)=0.9655 P-AUROC=0.9882 AUPRO=0.9507
+[eval/toothbrush] fuse_disc+gf           blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9856 AUPRO=0.8917
+[eval/toothbrush] fuse_disc+gf           blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9854 AUPRO=0.8859
+[eval/toothbrush] fuse_disc+gf           blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9842 AUPRO=0.8836
+[eval/carpet] disc+gf                blur=8    I-AUROC(max)=0.9603 P-AUROC=0.9884 AUPRO=0.9439
+[eval/toothbrush] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9979 AUPRO=0.9609
+[eval/toothbrush] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9978 AUPRO=0.9599
+[eval/toothbrush] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9977 AUPRO=0.9562
+[eval/carpet] fuse_disc+gf           blur=0    I-AUROC(max)=0.9984 P-AUROC=0.9910 AUPRO=0.9570
+[eval/toothbrush] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9968 AUPRO=0.9409
+[eval/toothbrush] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9992 AUPRO=0.9862
+[eval/carpet] fuse_disc+gf           blur=2    I-AUROC(max)=0.9984 P-AUROC=0.9911 AUPRO=0.9572
+[eval/toothbrush] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9991 AUPRO=0.9844
+[eval/toothbrush] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9988 AUPRO=0.9786
+[eval/toothbrush] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9978 AUPRO=0.9587
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+[eval/carpet] fuse_disc+gf           blur=4    I-AUROC(max)=0.9984 P-AUROC=0.9908 AUPRO=0.9550
+[eval/carpet] fuse_disc+gf           blur=8    I-AUROC(max)=0.9984 P-AUROC=0.9895 AUPRO=0.9462
+[eval/carpet] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9988 AUPRO=0.9873
+[eval/carpet] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9988 AUPRO=0.9869
+[eval/carpet] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9987 AUPRO=0.9853
+[eval/carpet] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9980 AUPRO=0.9776
+[eval/carpet] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9973
+[eval/carpet] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9997 AUPRO=0.9969
+[eval/carpet] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9996 AUPRO=0.9950
+[eval/carpet] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9988 AUPRO=0.9865
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad] encoder input 448 px -> 32x32 latent grid (decoder stays 16x16)
+[iad] DiT re-gridded 16x16 -> 32x32 (pos_embed resized, RoPE interpolated)
+[eval/metal_nut] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.8680 AUPRO=0.8534
+[eval/metal_nut] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.8703 AUPRO=0.8593
+[eval/metal_nut] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.8727 AUPRO=0.8667
+[eval/metal_nut] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.8693 AUPRO=0.8648
+[eval/metal_nut] disc                   blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9305 AUPRO=0.9427
+[eval/metal_nut] disc                   blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9340 AUPRO=0.9457
+[eval/metal_nut] disc                   blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9411 AUPRO=0.9493
+[eval/metal_nut] disc                   blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9532 AUPRO=0.9494
+[eval/metal_nut] dec_diff               blur=0    I-AUROC(max)=0.8099 P-AUROC=0.8367 AUPRO=0.7251
+[eval/metal_nut] dec_diff               blur=2    I-AUROC(max)=0.9179 P-AUROC=0.8707 AUPRO=0.8044
+[eval/metal_nut] dec_diff               blur=4    I-AUROC(max)=0.9081 P-AUROC=0.8851 AUPRO=0.8388
+[eval/metal_nut] dec_diff               blur=8    I-AUROC(max)=0.9321 P-AUROC=0.8929 AUPRO=0.8559
+[eval/metal_nut] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9324 AUPRO=0.8206
+[eval/metal_nut] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9487 AUPRO=0.8845
+[eval/metal_nut] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9557 AUPRO=0.9109
+[eval/metal_nut] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9559 AUPRO=0.9252
+[eval/metal_nut] disc+gf                blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9498 AUPRO=0.9548
+[eval/metal_nut] disc+gf                blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9513 AUPRO=0.9542
+[eval/metal_nut] disc+gf                blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9534 AUPRO=0.9529
+[eval/metal_nut] disc+gf                blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9581 AUPRO=0.9475
+[eval/metal_nut] fuse_disc+gf           blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9582 AUPRO=0.9296
+[eval/metal_nut] fuse_disc+gf           blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9597 AUPRO=0.9289
+[eval/metal_nut] fuse_disc+gf           blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9591 AUPRO=0.9341
+[eval/metal_nut] fuse_disc+gf           blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9558 AUPRO=0.9245
+[eval/metal_nut] oracle16               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9704
+[eval/metal_nut] oracle16               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9695
+[eval/metal_nut] oracle16               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9992 AUPRO=0.9659
+[eval/metal_nut] oracle16               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9986 AUPRO=0.9482
+[eval/metal_nut] oracle32               blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9917
+[eval/metal_nut] oracle32               blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9999 AUPRO=0.9903
+[eval/metal_nut] oracle32               blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9998 AUPRO=0.9855
+[eval/metal_nut] oracle32               blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9993 AUPRO=0.9673
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/seed0/J5_grid32_guard/report.md

@@ -1,0 +1,20 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[knn/bottle] bank 209 images  I-AUROC(max)=1.0000 P-AUROC=0.9858 AUPRO=0.9249
+[knn/cable] bank 224 images  I-AUROC(max)=0.9666 P-AUROC=0.9431 AUPRO=0.8641
+[knn/capsule] bank 219 images  I-AUROC(max)=0.9801 P-AUROC=0.9722 AUPRO=0.8938
+[knn/carpet] bank 280 images  I-AUROC(max)=0.9944 P-AUROC=0.9817 AUPRO=0.9066
+[knn/grid] bank 264 images  I-AUROC(max)=1.0000 P-AUROC=0.9851 AUPRO=0.9453
+[knn/hazelnut] bank 391 images  I-AUROC(max)=0.9907 P-AUROC=0.9940 AUPRO=0.9507
+[knn/leather] bank 245 images  I-AUROC(max)=1.0000 P-AUROC=0.9783 AUPRO=0.9250
+[knn/metal_nut] bank 220 images  I-AUROC(max)=1.0000 P-AUROC=0.9777 AUPRO=0.9310
+[knn/pill] bank 267 images  I-AUROC(max)=0.9812 P-AUROC=0.9497 AUPRO=0.9400
+[knn/screw] bank 320 images  I-AUROC(max)=0.9026 P-AUROC=0.9019 AUPRO=0.7573
+[knn/tile] bank 230 images  I-AUROC(max)=1.0000 P-AUROC=0.9274 AUPRO=0.7640
+[knn/toothbrush] bank 60 images  I-AUROC(max)=0.9250 P-AUROC=0.9884 AUPRO=0.9090
+[knn/transistor] bank 213 images  I-AUROC(max)=0.9587 P-AUROC=0.9180 AUPRO=0.7464
+[knn/wood] bank 247 images  I-AUROC(max)=0.9877 P-AUROC=0.9014 AUPRO=0.8901
+[knn/zipper] bank 240 images  I-AUROC(max)=0.9992 P-AUROC=0.9305 AUPRO=0.8338
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_full15/per_category/knn/knn_frozen/results.csv (15 new rows)
