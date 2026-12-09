@@ -38,6 +38,12 @@ way (SimpleNet arms with a ``discriminator:`` block only).  Seeding: noise for i
 index ``i``, repetition ``r`` is drawn from a generator seeded with
 ``seed -> (i, r)``, so results do not depend on batch size and are identical
 across model variants given the same seed (spec §9.3).
+
+The DiT as a generative model (flow-path checkpoints, arm A): ``reconstruct_scores``
+reads one restoration several ways from shared passes (modes ``single`` = one Euler
+step, ``multi`` = several noise draws, ``ode`` = a sample from the learned ODE), and
+``fm_error_maps`` gives the density scores: the per-token flow-matching error of
+the fine-tuned DiT and of the released ImageNet DiT on the same noisy latents.
 """
 
 from __future__ import annotations
@@ -149,9 +155,56 @@ def reconstruct(
     needed (the decoder is either fine-tuned or an identity-initialized
     residual keeps it in-distribution).
     """
+    recon, maps, meta = reconstruct_scores(
+        rae, dit, x, indices, (score,), mode=mode, t=t, repeats=repeats, ode_steps=ode_steps,
+        num_classes=num_classes, corruption=corruption, seed=seed,
+        time_dist_shift=time_dist_shift, adaptor=adaptor, disc=disc)
+    meta["score"] = score
+    return recon, maps[score], meta
+
+
+# scores `reconstruct_scores` computes without a discriminator: the generative (flow-path)
+# evaluation reads one restoration all four ways
+FLOW_SCORES = ("latent_cos", "latent_l2", "pixel", "dec_diff")
+
+
+@torch.no_grad()
+def reconstruct_scores(
+    rae: nn.Module,
+    dit: nn.Module,
+    x: torch.Tensor,
+    indices: Sequence[int],
+    scores: Sequence[str],
+    *,
+    mode: str = "single",
+    t: float = 0.5,
+    repeats: int = 1,
+    ode_steps: int = 50,
+    num_classes: int = 1000,
+    corruption: str = "flow",
+    seed: int = 0,
+    time_dist_shift: float = 1.0,
+    adaptor: Optional[nn.Module] = None,
+    disc: Optional[nn.Module] = None,
+) -> Tuple[torch.Tensor, Dict[str, torch.Tensor], Dict[str, Any]]:
+    """``reconstruct`` for several scores at once: ``(recon_mean, {score: map}, meta)``.
+
+    Every map is read off the same noise draws, DiT passes and decodes, so scores
+    of one ``(mode, t)`` setting differ only in how the restoration is compared
+    with the input.  ``dec_diff`` = ``|D(z) - D(z^)|`` (decoded restoration vs the
+    decoded input: the decoder's own error cancels).
+
+    On the flow path the three modes are three uses of the generative model:
+    ``single`` = one Euler step from ``z_t`` (the posterior-mean estimate of the
+    clean latent), ``multi`` = that averaged over ``repeats`` noise draws, ``ode``
+    = a sample: the learned ODE integrated from ``z_t`` back to data (SDEdit)."""
+    scores = tuple(scores)
+    assert scores, "no anomaly score requested"
     assert mode in ("single", "multi", "ode"), f"unknown inference mode {mode}"
-    assert score in ("pixel", "disc") + LATENT_SCORES, f"unknown anomaly score {score}"
-    assert score != "disc" or disc is not None, "score='disc' needs a discriminator"
+    for score in scores:
+        assert score in ("pixel", "disc", "dec_diff") + LATENT_SCORES, \
+            f"unknown anomaly score {score}"
+    assert "disc" not in scores or disc is not None, "score='disc' needs a discriminator"
     assert corruption == "flow" or mode != "ode", \
         "ode integration requires corruption='flow' (linear path is the ODE the DiT was trained on)"
     if corruption == "simplenet":
@@ -171,8 +224,19 @@ def reconstruct(
     y = torch.full((x.shape[0],), int(num_classes), device=x.device, dtype=torch.long)
     tc = conditioning_time(torch.tensor([t], device=x.device), corruption).item()
 
+    from iad.models import decode_latent  # any latent grid (32x32 pooled to 16)
+    anchored = getattr(adaptor, "is_anchored", False)
+    xz = None
+    if "dec_diff" in scores:  # D(z0): the decoder's own error, cancelled in the difference
+        xz = decode_latent(rae, adaptor.invert(z0) if anchored else z0)
+        if xz.shape[-2:] != x.shape[-2:]:
+            xz = F.interpolate(xz, size=x.shape[-2:], mode="bilinear", align_corners=False)
+        xz = xz.float().clamp(0.0, 1.0)
+
     recon_sum = torch.zeros_like(x)
-    map_sum = torch.zeros(x.shape[0], *x.shape[-2:], device=x.device, dtype=torch.float32)
+    hw = tuple(x.shape[-2:])
+    map_sum = {s: torch.zeros(x.shape[0], *hw, device=x.device, dtype=torch.float32)
+               for s in scores}
     dit_passes = 0
     for rep in range(reps):
         if corruption == "simplenet":
@@ -190,21 +254,22 @@ def reconstruct(
                                               corruption=corruption)
             dit_passes += 1
         # anchored adaptor (K): map the restoration back to the decoder's space
-        from iad.models import decode_latent  # any latent grid (32x32 pooled to 16)
-        xhat = decode_latent(rae, adaptor.invert(zhat) if getattr(adaptor, "is_anchored", False)
-                             else zhat)
+        xhat = decode_latent(rae, adaptor.invert(zhat) if anchored else zhat)
         if xhat.shape[-2:] != x.shape[-2:]:
             xhat = F.interpolate(xhat, size=x.shape[-2:], mode="bilinear", align_corners=False)
         xhat = xhat.float().clamp(0.0, 1.0)
         recon_sum += xhat
-        if score == "pixel":
-            map_sum += (x - xhat).abs().mean(dim=1)
-        elif score == "disc":  # DRAEM: the learned segmentation map, not the residual
-            prob = torch.sigmoid(disc(zt, zhat)).float()
-            map_sum += F.interpolate(prob, size=tuple(x.shape[-2:]), mode="bilinear",
-                                     align_corners=False)[:, 0]
-        else:  # decoder-free: compare latents before the decoder
-            map_sum += latent_anomaly_map(z0, zhat, score, tuple(x.shape[-2:]))
+        for score in scores:
+            if score == "pixel":
+                map_sum[score] += (x - xhat).abs().mean(dim=1)
+            elif score == "dec_diff":  # decoded restoration vs the decoded input
+                map_sum[score] += (xz - xhat).abs().mean(dim=1)
+            elif score == "disc":  # DRAEM: the learned segmentation map, not the residual
+                prob = torch.sigmoid(disc(zt, zhat)).float()
+                map_sum[score] += F.interpolate(prob, size=hw, mode="bilinear",
+                                                align_corners=False)[:, 0]
+            else:  # decoder-free: compare latents before the decoder
+                map_sum[score] += latent_anomaly_map(z0, zhat, score, hw)
 
     meta = {
         "mode": mode,
@@ -214,9 +279,102 @@ def reconstruct(
         "decode_passes": reps,
         "adaptor": getattr(adaptor, "type", None),
         "corruption": corruption,
-        "score": score,
+        "scores": list(scores),
     }
-    return recon_sum / reps, map_sum / reps, meta
+    return recon_sum / reps, {s: m / reps for s, m in map_sum.items()}, meta
+
+
+# ---------------------------------------------------------------------------
+# density scores: the DiT as a generative model, not as a restorer
+# ---------------------------------------------------------------------------
+#
+# A flow-matching model's training loss on a latent is, up to the time weighting,
+# its negative ELBO: how badly the model explains that latent.  Per token and per
+# noise level t (linear path z_t = (1-t) z0 + t eps, target v* = eps - z0):
+#
+#   fm_err(p, t)   = mean_c (v_theta(z_t, t) - v*)^2          the fine-tuned ("normal") model
+#   fm_ref(p, t)   = the same for the released ImageNet DiT    a generic image prior
+#   fm_ratio(p, t) = fm_err - fm_ref                           an ELBO difference: how much
+#                    worse the normal model explains the token than a generic model does
+#
+# Tokens that are hard for any model (texture phase, pose) have a high fm_err but
+# also a high fm_ref, so they cancel in fm_ratio; a defect is plausible to the
+# generic model and implausible to the normal one.  Both models see the same z_t
+# (common random numbers).  Aggregates over the t grid: "avg" = equal weights,
+# "lw" = the likelihood weighting of the linear path, w(t) = (1 - t) / t.
+
+FM_AGGS = ("lw", "avg")
+
+
+def fm_weights(t_values: Sequence[float], how: str) -> List[float]:
+    """Normalized weights over a noise-level grid: ``lw`` (ELBO, ``(1-t)/t``) or ``avg``."""
+    if how not in FM_AGGS:
+        raise ValueError(f"unknown fm aggregate '{how}'; expected one of {FM_AGGS}")
+    ts = [float(t) for t in t_values]
+    if not ts or any(not 0.0 < t < 1.0 for t in ts):
+        raise ValueError(f"fm scores need noise levels in (0, 1), got {ts}")
+    w = [(1.0 - t) / t for t in ts] if how == "lw" else [1.0] * len(ts)
+    tot = float(sum(w))
+    return [wi / tot for wi in w]
+
+
+def fm_aggregate(per_t: Dict[float, Any], how: str):
+    """Weighted mean over the t grid of per-t maps (tensors or arrays)."""
+    ts = sorted(per_t)
+    out = None
+    for wi, t in zip(fm_weights(ts, how), ts):
+        out = wi * per_t[t] if out is None else out + wi * per_t[t]
+    return out
+
+
+@torch.no_grad()
+def fm_error_maps(
+    rae: nn.Module,
+    dit: nn.Module,
+    ref_dit: nn.Module,
+    x: torch.Tensor,
+    indices: Sequence[int],
+    *,
+    t_values: Sequence[float],
+    repeats: int = 1,
+    num_classes: int = 1000,
+    seed: int = 0,
+    adaptor: Optional[nn.Module] = None,
+) -> Dict[float, Tuple[torch.Tensor, torch.Tensor]]:
+    """Per-token flow-matching error of ``dit`` and of ``ref_dit`` on the flow path.
+
+    Returns ``{t: (fm_err, fm_ref)}``, maps ``(B, H, W)`` at the input resolution
+    (bilinear from the token grid, like every latent score), each the mean over
+    ``repeats`` index-seeded noise draws shared by both models.
+    Cost: ``2 * len(t_values) * repeats`` DiT passes, no decode."""
+    fm_weights(t_values, "avg")  # validates the grid
+    reps = max(int(repeats), 1)
+    dit.eval()
+    ref_dit.eval()
+    rae.eval()
+    z0 = rae.encode(x)
+    if adaptor is not None:
+        adaptor.eval()
+        z0 = adaptor(z0)
+    y = torch.full((x.shape[0],), int(num_classes), device=x.device, dtype=torch.long)
+    hw = tuple(x.shape[-2:])
+
+    def up(e: torch.Tensor) -> torch.Tensor:
+        return F.interpolate(e.float().unsqueeze(1), size=hw, mode="bilinear",
+                             align_corners=False)[:, 0]
+
+    out: Dict[float, Tuple[torch.Tensor, torch.Tensor]] = {}
+    for t in t_values:
+        tb = torch.full((z0.shape[0],), float(t), device=x.device, dtype=z0.dtype)
+        e_sum, r_sum = 0.0, 0.0
+        for rep in range(reps):
+            eps = _stack_eps(indices, tuple(z0.shape[1:]), x.device, seed, rep).to(z0.dtype)
+            zt = corrupt_latent(z0, eps, tb, mode="flow")
+            target = eps - z0
+            e_sum = e_sum + (dit(zt, tb, y=y).float() - target.float()).pow(2).mean(dim=1)
+            r_sum = r_sum + (ref_dit(zt, tb, y=y).float() - target.float()).pow(2).mean(dim=1)
+        out[float(t)] = (up(e_sum / reps), up(r_sum / reps))
+    return out
 
 
 # ---------------------------------------------------------------------------

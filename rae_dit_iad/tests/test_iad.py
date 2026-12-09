@@ -48,6 +48,10 @@ checkpoints are not needed.  What they cover:
     S. EMA correctness      — the EMA copy mirrors BatchNorm running statistics
                               (buffers), so it computes the trained function in
                               eval mode; CPU-resident EMAs too
+    V. generative use       — several restoration scores from shared passes in
+                              every mode, density scores (flow-matching error,
+                              minus the released DiT's), their eval rows and the
+                              eval routing of a flow-path checkpoint
 
 Run:  pytest rae_dit_iad/tests/test_iad.py -v   (cluster env `rae` for torch)
 """
@@ -1900,3 +1904,321 @@ def test_stab_configs_differ_only_where_intended():
         b["training"]["scheduler"][k] = a["training"]["scheduler"][k]
     b["experiment"]["id"] = a["experiment"]["id"]
     assert a == b
+
+
+# ---------------------------------------------------------------------------
+# V. the DiT as a generative model (flow path): shared-pass restoration scores,
+#    density scores (flow-matching error, minus the released DiT's), their eval rows
+# ---------------------------------------------------------------------------
+
+def _load_cli():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "rae_dit_iad_cli", Path(__file__).resolve().parent.parent / "rae_dit_iad.py")
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    return R
+
+
+def _synthetic_category(root: Path, name: str = "carpet") -> None:
+    from PIL import Image
+    c = root / name
+    rng = np.random.default_rng(0)
+
+    def png(p, a):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(a.astype(np.uint8)).save(p)
+    for i in range(2):
+        png(c / "train" / "good" / f"{i:03d}.png", rng.integers(0, 255, (48, 48, 3)))
+    for i in range(3):
+        png(c / "test" / "good" / f"{i:03d}.png", rng.integers(0, 255, (48, 48, 3)))
+    for i in range(2):
+        png(c / "test" / "hole" / f"{i:03d}.png", rng.integers(0, 255, (48, 48, 3)))
+        m = np.zeros((48, 48)); m[10:20, 10:30] = 255
+        png(c / "ground_truth" / "hole" / f"{i:03d}_mask.png", m)
+
+
+class _ZeroDiT(nn.Module):
+    def forward(self, zt, t, y=None):
+        return torch.zeros_like(zt)
+
+
+class _OffsetDiT(nn.Module):
+    """Zero velocity except a constant offset on one token block."""
+
+    def forward(self, zt, t, y=None):
+        v = torch.zeros_like(zt)
+        v[:, :, 4:8, 4:8] = 10.0
+        return v
+
+
+@pytest.mark.parametrize("mode", ["single", "multi", "ode"])
+def test_v_reconstruct_scores_matches_single_score_calls(mode):
+    """Several scores from one set of passes == each score computed on its own."""
+    seed_all(71)
+    rae, dit = TinyRAE(), TinyDiT()
+    x = _batch(3, 16, seed=21)
+    kw = dict(mode=mode, t=0.4, repeats=3, ode_steps=4, seed=5)
+    xh, maps, meta = I.reconstruct_scores(rae, dit, x, [0, 1, 2], I.FLOW_SCORES, **kw)
+    assert set(maps) == set(I.FLOW_SCORES) and meta["scores"] == list(I.FLOW_SCORES)
+    assert meta["dit_passes"] == {"single": 1, "multi": 3, "ode": 4}[mode]
+    assert meta["reps"] == (3 if mode == "multi" else 1)
+    for sc in I.FLOW_SCORES:
+        xh1, m1, meta1 = I.reconstruct(rae, dit, x, [0, 1, 2], score=sc, **kw)
+        assert torch.allclose(maps[sc], m1, atol=1e-6) and torch.allclose(xh, xh1, atol=1e-6)
+        assert meta1["score"] == sc and meta1["dit_passes"] == meta["dit_passes"]
+    # TinyRAE decodes exactly (D(E(x)) = x), so the decoded-input reference is x itself
+    assert torch.allclose(maps["dec_diff"], maps["pixel"], atol=1e-6)
+    with pytest.raises(AssertionError):
+        I.reconstruct_scores(rae, dit, x, [0, 1, 2], (), **kw)
+    with pytest.raises(AssertionError):
+        I.reconstruct_scores(rae, dit, x, [0, 1, 2], ("disc",), **kw)   # no head
+
+
+def test_v_fm_weights_and_aggregate():
+    ts = [0.1, 0.5, 0.9]
+    lw = I.fm_weights(ts, "lw")
+    raw = [(1 - t) / t for t in ts]
+    assert lw == pytest.approx([r / sum(raw) for r in raw]) and sum(lw) == pytest.approx(1.0)
+    assert I.fm_weights(ts, "avg") == pytest.approx([1 / 3] * 3)
+    for bad in ([], [0.0, 0.5], [0.5, 1.0]):
+        with pytest.raises(ValueError):
+            I.fm_weights(bad, "avg")
+    with pytest.raises(ValueError):
+        I.fm_weights(ts, "median")
+    per_t = {0.9: np.full((2, 4, 4), 3.0), 0.1: np.full((2, 4, 4), 1.0),
+             0.5: np.full((2, 4, 4), 2.0)}                   # any key order
+    assert np.allclose(I.fm_aggregate(per_t, "avg"), 2.0)
+    assert np.allclose(I.fm_aggregate(per_t, "lw"), lw[0] * 1 + lw[1] * 2 + lw[2] * 3)
+
+
+def test_v_fm_error_maps_values_seeding_and_ratio():
+    seed_all(72)
+    rae = TinyRAE()
+    x = _batch(4, 16, seed=22)
+    idx = [0, 1, 2, 3]
+    ts = [0.2, 0.7]
+    out = I.fm_error_maps(rae, _ZeroDiT(), _ZeroDiT(), x, idx, t_values=ts, repeats=2,
+                          seed=9)
+    assert sorted(out) == ts
+    # v = 0: the error is the target's energy, mean_c (eps - z0)^2, whatever t is
+    z0 = rae.encode(x)
+    want = sum((I._stack_eps(idx, tuple(z0.shape[1:]), x.device, 9, r) - z0).pow(2).mean(1)
+               for r in range(2)) / 2
+    for t in ts:
+        err, ref = out[t]
+        assert err.shape == (4, 16, 16) and torch.equal(err, ref)   # same model, same noise
+        assert torch.allclose(err, want, atol=1e-6) and (err >= 0).all()
+    # batch-size invariant: image 2 alone sees the noise it saw inside the batch
+    solo = I.fm_error_maps(rae, _ZeroDiT(), _ZeroDiT(), x[2:3], [2], t_values=ts,
+                           repeats=2, seed=9)
+    assert torch.allclose(solo[0.2][0][0], out[0.2][0][2], atol=1e-6)
+    # a trained model: its error depends on the noise level and differs from the reference's
+    dit = TinyDiT()
+    o2 = I.fm_error_maps(rae, dit, _ZeroDiT(), x, idx, t_values=ts, seed=9)
+    assert not torch.allclose(o2[0.2][0], o2[0.7][0])
+    assert torch.allclose(o2[0.2][1], I.fm_error_maps(
+        rae, _ZeroDiT(), _ZeroDiT(), x, idx, t_values=[0.2], seed=9)[0.2][0], atol=1e-6)
+    # the difference is zero where both models agree and positive where only the
+    # scored model is wrong (offset 10: 100 - 20 * mean_c(target) > 0)
+    o3 = I.fm_error_maps(rae, _OffsetDiT(), _ZeroDiT(), x, idx, t_values=[0.5], seed=9)
+    ratio = o3[0.5][0] - o3[0.5][1]
+    inside = torch.zeros(16, 16, dtype=torch.bool)
+    inside[4:8, 4:8] = True
+    assert (ratio[:, inside] > 0).all() and (ratio[:, ~inside] == 0).all()
+    with pytest.raises(ValueError):
+        I.fm_error_maps(rae, dit, dit, x, idx, t_values=[1.0])
+
+
+def test_v_quantile_maps_keep_ranking_and_fix_heavy_tailed_aupro():
+    R = _load_cli()
+    from latent_draem import aupro
+    rng = np.random.default_rng(3)
+    maps = rng.random((6, 32, 32)).astype(np.float32)
+    masks = np.zeros((6, 32, 32), bool)
+    masks[3:, 8:20, 8:20] = True
+    maps[masks] += 0.6                                   # defects mostly above normal pixels
+    q = R._quantile_maps(maps)
+    assert q.shape == maps.shape and 0.0 < q.min() and q.max() == pytest.approx(1.0)
+    assert (np.argsort(maps.ravel(), kind="stable") == np.argsort(q.ravel(), kind="stable")).all()
+    good = aupro(masks, maps)
+    assert aupro(masks, q) == pytest.approx(good, abs=0.03)   # well-behaved map: same curve
+    heavy = maps.copy()
+    heavy[3, 10, 10] = 1e6                               # one outlier stretches the range
+    assert aupro(masks, heavy) < good - 0.2              # linear thresholds: curve lost
+    assert aupro(masks, R._quantile_maps(heavy)) == pytest.approx(good, abs=0.03)
+    labels = np.array([0, 0, 0, 1, 1, 1])
+    row = R._score_setting(heavy, masks, labels, 32, 0.0, quantile_pro=True)
+    plain = R._score_setting(heavy, masks, labels, 32, 0.0)
+    assert row["aupro_lin"] == pytest.approx(plain["aupro"]) and row["aupro"] > plain["aupro"] + 0.2
+    assert row["px_auroc"] == plain["px_auroc"] and "aupro_lin" not in plain
+    assert row["img_auroc_max"] == plain["img_auroc_max"]
+
+
+def test_v_eval_flow_rows_on_a_synthetic_category(tmp_path):
+    """Generative eval of a flow-path checkpoint: one row per (mode, t, score, blur),
+    multi-draw rows carry their repetitions, resumable."""
+    import argparse
+    R = _load_cli()
+    _synthetic_category(tmp_path)
+    seed_all(73)
+    args = argparse.Namespace(mvtec_root=str(tmp_path), batch_size=3, blur_sweep="0,2",
+                              save_maps=None, viz=0)
+    cfg = {"size": 32, "eval_size": 24}
+    done = set()
+    kw = dict(cat="carpet", ckpt_path=Path("carpet_best.pt"), used_ema=True, exp_id="A",
+              seed=0, modes=["single", "multi", "ode"], t_values=[0.3, 0.6], reps=2,
+              ode_steps=3, num_classes=10, shift=1.0, device=torch.device("cpu"),
+              blur_sigma=2.0, done=done, out_dir=tmp_path / "out")
+    scores = ["latent_cos", "dec_diff"]
+    rae, dit = TinyRAE(), TinyDiT()
+    rows, pi = R._eval_flow(rae, dit, None, cfg, args, scores, **kw)
+    assert len(rows) == 3 * 2 * 2 * 2
+    assert {(r["mode"], r["t"], r["score"], r["blur_sigma"]) for r in rows} == {
+        (m, t, s, b) for m in kw["modes"] for t in (0.3, 0.6) for s in scores
+        for b in (0.0, 2.0)}
+    assert {(r["mode"], r["reps"], r["dit_passes_per_img"]) for r in rows} == {
+        ("single", 1, 1), ("multi", 2, 2), ("ode", 1, 3)}
+    assert all(np.isfinite(r["img_auroc_max"]) and np.isfinite(r["px_auroc"]) for r in rows)
+    assert len(pi) == 3 * 2 * 2 * 5 and all(r["score"] in scores for r in pi)
+    assert len({R._row_sig(r) for r in rows}) == len(rows)       # every row is its own key
+    rows2, pi2 = R._eval_flow(rae, dit, None, cfg, args, scores, **kw)
+    assert rows2 == [] and pi2 == []
+    # a new score only adds its own rows
+    rows3, _ = R._eval_flow(rae, dit, None, cfg, args, scores + ["latent_l2"], **kw)
+    assert len(rows3) == 3 * 2 * 2 and {r["score"] for r in rows3} == {"latent_l2"}
+
+
+def test_v_eval_fm_rows_on_a_synthetic_category(tmp_path):
+    """Density rows: per noise level fm_err / fm_ratio, and the aggregates at t = -1."""
+    import argparse
+    R = _load_cli()
+    _synthetic_category(tmp_path)
+    seed_all(74)
+    args = argparse.Namespace(mvtec_root=str(tmp_path), batch_size=3, blur_sweep="0,2",
+                              save_maps=None, viz=0)
+    cfg = {"size": 32, "eval_size": 24}
+    done = set()
+    kw = dict(cat="carpet", ckpt_path=Path("carpet_best.pt"), used_ema=True, exp_id="A",
+              seed=0, t_values=[0.3, 0.7], reps=2, num_classes=10,
+              device=torch.device("cpu"), blur_sigma=2.0, done=done)
+    rae, dit, ref = TinyRAE(), TinyDiT(), TinyDiT()
+    rows, pi = R._eval_fm(rae, dit, ref, None, cfg, args, **kw)
+    names = ({("fm_err", 0.3), ("fm_ratio", 0.3), ("fm_err", 0.7), ("fm_ratio", 0.7)}
+             | {(f"fm_{q}_{a}", -1.0) for q in ("err", "ratio", "ref") for a in I.FM_AGGS})
+    assert {(r["score"], r["t"]) for r in rows} == names and len(rows) == len(names) * 2
+    assert all(r["mode"] == "fm" and r["reps"] == 2 and "aupro_lin" in r for r in rows)
+    assert {r["dit_passes_per_img"] for r in rows if r["t"] < 0} == {2 * 2 * 2}
+    assert {r["dit_passes_per_img"] for r in rows if r["t"] > 0} == {2 * 2}
+    assert len(pi) == len(names) * 5 and len({R._row_sig(r) for r in rows}) == len(rows)
+    assert R._eval_fm(rae, dit, ref, None, cfg, args, **kw) == ([], [])
+    # the ratio row really is error minus reference: with ref = dit it carries no signal
+    done.clear()
+    rows0, _ = R._eval_fm(rae, dit, dit, None, cfg, args, **kw)
+    r0 = [r for r in rows0 if r["score"] == "fm_ratio_avg" and r["blur_sigma"] == 0.0][0]
+    assert r0["img_auroc_max"] == pytest.approx(0.5) and r0["px_auroc"] == pytest.approx(0.5)
+
+
+def test_v_append_rows_widens_the_header(tmp_path):
+    import csv
+    R = _load_cli()
+    p = tmp_path / "results.csv"
+    R._append_rows(p, [{"exp": "A", "cat": "carpet", "aupro": 0.5}])
+    R._append_rows(p, [{"exp": "A", "cat": "screw", "aupro": 0.6, "aupro_lin": 0.4}])
+    R._append_rows(p, [{"exp": "A", "cat": "tile", "aupro": 0.7}])
+    with p.open() as f:
+        rows = list(csv.DictReader(f))
+    assert [r["cat"] for r in rows] == ["carpet", "screw", "tile"]
+    assert [r["aupro_lin"] for r in rows] == ["", "0.4", ""]
+    assert all(None not in r for r in rows) and not p.with_suffix(".csv.tmp").exists()
+
+
+def test_closing_configs_differ_only_where_intended():
+    omegaconf = pytest.importorskip("omegaconf")
+    root = Path(__file__).resolve().parents[1] / "configs"
+    load = lambda n: omegaconf.OmegaConf.to_container(omegaconf.OmegaConf.load(str(root / f"{n}.yaml")))
+
+    def strip(cfg, base_id, *, guard=False, scratch=False, lr=None):
+        cfg = copy.deepcopy(cfg)
+        cfg["experiment"]["id"] = base_id
+        if guard:
+            assert T.spike_guard_cfg(cfg["training"].pop("spike_guard"))["enabled"]
+        if scratch:
+            assert cfg.pop("init") == {"from_pretrained": False}
+            assert cfg["training"].pop("ema_warmup_dit") is True
+        if lr:
+            o, s = cfg["training"]["optimizer"], cfg["training"]["scheduler"]
+            assert (float(o["lr"]), float(s["base_lr"]), float(s["final_lr"])) == (1e-4, 1e-4, 1e-5)
+            o["lr"], s["base_lr"], s["final_lr"] = lr
+        return cfg
+
+    for base, arm, kw in (
+            ("A_flow_matching", "A_guard", dict(guard=True)),
+            ("A_flow_matching", "A_scratch_lr1e4", dict(guard=True, scratch=True)),
+            ("J5_latent_mix", "J5_scratch", dict(guard=True, scratch=True)),
+            ("J5_latent_mix", "J5_scratch_lr1e4", dict(guard=True, scratch=True))):
+        a, b = load(base), load(arm)
+        assert b["experiment"]["id"] == arm and "init" not in a
+        assert "spike_guard" not in a["training"] and "ema_warmup_dit" not in a["training"]
+        o, s = a["training"]["optimizer"], a["training"]["scheduler"]
+        lr = (o["lr"], s["base_lr"], s["final_lr"]) if arm.endswith("lr1e4") else None
+        assert (float(o["lr"]), float(s["base_lr"]), float(s["final_lr"])) == (2e-5, 2e-5, 2e-6)
+        assert strip(b, a["experiment"]["id"], lr=lr, **kw) == a
+
+
+def test_v_cmd_eval_routes_a_flow_checkpoint_through_the_generative_eval(tmp_path, monkeypatch, capsys):
+    """`eval --score latent_cos,dec_diff,fm` on a flow-path checkpoint: restoration rows
+    for every mode x t, density rows at --fm-t, one results.csv, resumable; a
+    SimpleNet-path checkpoint refuses `fm` instead of failing."""
+    import csv
+    R = _load_cli()
+    _synthetic_category(tmp_path)
+    seed_all(75)
+    cfg = {"experiment": {"id": "A_tiny", "corruption": "flow"}, "size": 32, "eval_size": 24,
+           "rae_config": "unused.yaml", "rae_config_overrides": None}
+    rae, dit, ref = TinyRAE(), TinyDiT(), TinyDiT()
+    built = []
+    monkeypatch.setattr(R.M, "setup_rae_root", lambda p: Path(p))
+    monkeypatch.setattr(R, "_resolve_ckpt", lambda d, spec, cat, which: Path(f"{cat}_best.pt"))
+    monkeypatch.setattr(R, "_build_models_from_ckpt", lambda ck, root, dev: (
+        rae, dit, {"num_classes": 10}, cfg, {}, True, None, None))
+    monkeypatch.setattr(R, "_build_reference_dit",
+                        lambda c, root, dev: built.append(1) or ref)
+    out = tmp_path / "out"
+    argv = ["eval", "--exp-id", "A_tiny", "--rae-root", str(tmp_path), "--mvtec-root",
+            str(tmp_path), "--out", str(out), "--categories", "carpet", "--seed", "0",
+            "--device", "cpu", "--mode", "single,multi,ode", "--t", "0.3,0.6", "--repeats", "2",
+            "--ode-steps", "3", "--score", "latent_cos,dec_diff,fm,disc", "--fm-t", "0.2,0.8",
+            "--blur-sweep", "0,2", "--batch-size", "3", "--viz", "0"]
+    R.main(argv)
+    assert "disc skipped" in capsys.readouterr().out and built == [1]
+    with (out / "results.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    flow = [r for r in rows if r["mode"] != "fm"]
+    fm = [r for r in rows if r["mode"] == "fm"]
+    assert len(flow) == 3 * 2 * 2 * 2 and {r["score"] for r in flow} == {"latent_cos", "dec_diff"}
+    assert len(fm) == (2 * 2 + 3 * len(I.FM_AGGS)) * 2
+    assert {r["t"] for r in fm} == {"0.2", "0.8", "-1.0"}
+    assert all(r["aupro_lin"] != "" for r in fm) and all(r["aupro_lin"] == "" for r in flow)
+    assert all(r["exp"] == "A_tiny" and r["ckpt"] == "carpet_best.pt" for r in rows)
+    assert (out / "report.md").exists() and (out / "per_image.csv").exists()
+    R.main(argv)                                    # every row is already there
+    with (out / "results.csv").open() as f:
+        assert len(list(csv.DictReader(f))) == len(rows)
+    # one score, no sweep: the single-score path as before (one row per mode x t)
+    out1 = tmp_path / "out1"
+    R.main(["eval", "--exp-id", "A_tiny", "--rae-root", str(tmp_path), "--mvtec-root",
+            str(tmp_path), "--out", str(out1), "--categories", "carpet", "--seed", "0",
+            "--device", "cpu", "--mode", "single,ode", "--t", "0.5", "--ode-steps", "2",
+            "--score", "dec_diff", "--batch-size", "3", "--viz", "0"])
+    with (out1 / "results.csv").open() as f:
+        assert [(r["mode"], r["score"]) for r in csv.DictReader(f)] == [
+            ("single", "dec_diff"), ("ode", "dec_diff")]
+    # SimpleNet path: fm is refused with a message, nothing is written
+    cfg["experiment"]["corruption"] = "simplenet"
+    out2 = tmp_path / "out2"
+    R.main(["eval", "--exp-id", "A_tiny", "--rae-root", str(tmp_path), "--mvtec-root",
+            str(tmp_path), "--out", str(out2), "--categories", "carpet", "--seed", "0",
+            "--device", "cpu", "--score", "fm", "--batch-size", "3", "--viz", "0"])
+    assert "needs a flow-path checkpoint" in capsys.readouterr().out
+    assert not (out2 / "results.csv").exists()

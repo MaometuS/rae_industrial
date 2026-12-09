@@ -16,6 +16,8 @@
 #   SIGMA=0.05 EXPT="B J" bash run_dit_iad.sh                             # SimpleNet-style noise level
 #   SIGMA="0.5 1.5" EXPT="J" bash run_dit_iad.sh                          # sigma ~ U(0.5, 1.5) per sample
 #   STAGE=eval EXPT="A B" SCORES="latent_l2" bash run_dit_iad.sh          # extra scoring, no retraining
+#   EXPT="A_guard" SCORES="latent_cos,dec_diff,fm" MODES="single,multi,ode" T_VALUES="0.3,0.5,0.7" \
+#     REPEATS=4 FM_T="0.1,0.3,0.5,0.7,0.9" bash run_dit_iad.sh            # A as a generative model
 #   BATCH=1 GRAD_ACCUM=8 EXPT="A" bash run_dit_iad.sh                     # tighter memory
 #   MEM=low bash run_dit_iad.sh                                           # force 24 GB preset
 #   MEM=full BATCH=4 GRAD_ACCUM=2 bash run_dit_iad.sh                     # big GPU: fastest settings
@@ -69,7 +71,11 @@ SDPA=${SDPA:-""}                  # attention kernels for training: auto | math 
 SCORES=${SCORES:-"pixel latent_cos disc"}  # each arm scored with each: pixel | latent_cos | latent_l2 | disc
 # (a comma list in one item = one eval computing all of them; localization variants
 # such as fuse_dec, disc+s4, latent_cos+gf, oracle16: see iad/infer.py)
-BLUR_SWEEP=${BLUR_SWEEP:-""}      # e.g. "0,2,4,8": one row per blur sigma (SimpleNet arms)
+# Flow-path arms (A*): a comma list of latent_cos, latent_l2, pixel, dec_diff scores every
+# MODES x T_VALUES setting from shared passes; fm adds the density scores (flow-matching
+# error of the fine-tuned DiT, and minus the released DiT's) at the FM_T noise levels.
+BLUR_SWEEP=${BLUR_SWEEP:-""}      # e.g. "0,2,4,8": one row per blur sigma
+FM_T=${FM_T:-""}                  # noise levels of score fm (empty = T_VALUES), REPEATS draws each
 
 # letter -> config file
 config_for() {
@@ -190,7 +196,7 @@ for exp in $EXPT; do
           --out "$RUN_DIR" --ckpt-dir "$CK_DIR" --categories $PCATS --seed "$SEED" \
           --mode "$MODES" $T_ARG --score "$SC" --repeats "$REPEATS" \
           --ode-steps "$ODE_STEPS" --batch-size "$EVAL_BATCH" --viz "$VIZ" \
-          ${BLUR_SWEEP:+--blur-sweep "$BLUR_SWEEP"} \
+          ${BLUR_SWEEP:+--blur-sweep "$BLUR_SWEEP"} ${FM_T:+--fm-t "$FM_T"} \
           2>&1 | tee -a "$RUN_DIR/eval_${exp}.log"
       done
     fi

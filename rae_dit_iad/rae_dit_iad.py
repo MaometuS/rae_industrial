@@ -38,7 +38,7 @@ import math
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
@@ -332,6 +332,7 @@ def cmd_eval(args: argparse.Namespace) -> None:
     per_image_rows: List[Dict[str, Any]] = []
     new_rows: List[Dict[str, Any]] = []
     model_cache: Dict[str, Any] = {}  # joint runs: one checkpoint for every category
+    ref_cache: Dict[str, Any] = {}    # the released DiT (score=fm), built once
     for cat in categories:
         ckpt_path = _resolve_ckpt(ck_dir, args.ckpt, cat, args.ckpt_which)
         if model_cache.get("path") != ckpt_path:  # build once, reuse across categories
@@ -359,7 +360,49 @@ def cmd_eval(args: argparse.Namespace) -> None:
         if args.score is None and "score" not in inf:  # no --config: follow the ckpt
             cat_score = str(cfg.get("inference", {}).get("score", "pixel"))
         specs = _as_list(cat_score)
-        multi = (len(specs) > 1 or any(sp not in LEGACY_SCORES for sp in specs)
+        if "fm" in specs and corruption != "flow":
+            print(f"[eval/{cat}] score=fm needs a flow-path checkpoint (arm A); "
+                  f"{ckpt_path.name} is corruption={corruption}: skipped", flush=True)
+            specs = [sp for sp in specs if sp != "fm"]
+            if not specs:
+                continue
+        if corruption == "flow" and (len(specs) > 1 or "fm" in specs or args.blur_sweep):
+            # generative evaluation of a flow-path checkpoint: restoration scores of
+            # every (mode, t) setting from shared passes, then the density scores
+            flow_specs = [sp for sp in specs if sp in I.FLOW_SCORES]
+            for sp in specs:
+                if sp != "fm" and sp not in I.FLOW_SCORES:
+                    print(f"[eval/{cat}] {sp} skipped: flow-path checkpoints score with "
+                          f"{I.FLOW_SCORES} and fm ({ckpt_path.name})", flush=True)
+            if flow_specs:
+                rows_f, pi_f = _eval_flow(
+                    rae, dit, adaptor, cfg, args, flow_specs, cat=cat, ckpt_path=ckpt_path,
+                    used_ema=used_ema, exp_id=exp_id, seed=seed, modes=cat_modes,
+                    t_values=cat_t_list, reps=cat_reps, ode_steps=ode_steps,
+                    num_classes=num_classes, shift=shift, device=device,
+                    blur_sigma=blur_sigma, done=done, out_dir=out)
+                new_rows.extend(rows_f)
+                per_image_rows.extend(pi_f)
+            if "fm" in specs:
+                ref_key = (str(cfg["rae_config"]), str(cfg.get("rae_config_overrides")),
+                           cfg.get("latent_grid"))
+                if ref_cache.get("key") != ref_key:
+                    ref_cache.clear()
+                    ref_cache["dit"] = _build_reference_dit(cfg, rae_root, device)
+                    ref_cache["key"] = ref_key
+                fm_t = ([float(v) for v in _as_list(args.fm_t)] if args.fm_t else cat_t_list)
+                rows_f, pi_f = _eval_fm(
+                    rae, dit, ref_cache["dit"], adaptor, cfg, args, cat=cat,
+                    ckpt_path=ckpt_path, used_ema=used_ema, exp_id=exp_id, seed=seed,
+                    t_values=fm_t, reps=cat_reps, num_classes=num_classes, device=device,
+                    blur_sigma=blur_sigma, done=done)
+                new_rows.extend(rows_f)
+                per_image_rows.extend(pi_f)
+            continue
+        # dec_diff through `reconstruct` (noise + sampling modes) is a flow-path score;
+        # SimpleNet-path checkpoints get it from the shared-pass path below
+        legacy = LEGACY_SCORES + (("dec_diff",) if corruption == "flow" else ())
+        multi = (len(specs) > 1 or any(sp not in legacy for sp in specs)
                  or bool(args.blur_sweep))
         if multi:
             if corruption != "simplenet":
@@ -558,6 +601,165 @@ def cmd_knn(args: argparse.Namespace) -> None:
 LEGACY_SCORES = ("pixel", "latent_cos", "latent_l2", "disc")
 
 
+def _build_reference_dit(cfg: Dict[str, Any], rae_root: Path, device: torch.device):
+    """The released ImageNet DiT of a checkpoint's ``rae_config`` (same latent grid):
+    the generic image prior that ``fm_ratio`` compares the fine-tuned DiT with."""
+    sections = M.load_official_sections(cfg["rae_config"], rae_root,
+                                        cfg.get("rae_config_overrides"))
+    ref = M.build_dit(M._to_dict(sections[1]), rae_root, device, require_ckpt=True,
+                      grid=cfg.get("latent_grid"))
+    ref.requires_grad_(False)
+    return ref.eval()
+
+
+def _eval_flow(rae, dit, adaptor, cfg, args, scores, *, cat, ckpt_path, used_ema, exp_id,
+               seed, modes, t_values, reps, ode_steps, num_classes, shift, device,
+               blur_sigma, done, out_dir):
+    """Generative evaluation of a flow-path checkpoint (arm A): for every
+    ``(mode, t)`` setting, all of ``scores`` (``I.FLOW_SCORES``) from the same noise
+    draws and DiT passes (``I.reconstruct_scores``); one row per score and blur
+    sigma, and per mode one grid of restorations (middle noise level) under
+    ``out_dir/viz``.  Returns ``(new result rows, per-image rows)``."""
+    size = int(cfg.get("size", 256))
+    esize = int(cfg.get("eval_size", size))
+    blurs = ([float(b) for b in str(args.blur_sweep).split(",") if b.strip()]
+             if args.blur_sweep else [float(blur_sigma)])
+    settings = [(m, float(t), max(int(reps), 1) if m == "multi" else 1)
+                for m in modes for t in t_values]
+    key = lambda m, t, r, sc, b: (exp_id, cat, seed, ckpt_path.name, int(used_ema),  # noqa: E731
+                                  m, float(t), int(r), float(b), sc)
+    if all(key(m, t, r, sc, b) in done
+           for m, t, r in settings for sc in scores for b in blurs):
+        return [], []
+    paths, masks, labels, loco, _entries = _test_set(Path(args.mvtec_root), cat, esize)
+    if not paths:
+        return [], []
+    bs = int(args.batch_size)
+    rows, pi_rows = [], []
+    # one grid of restorations per mode, at the middle noise level (first score's map)
+    t_viz = sorted(float(t) for t in t_values)[len(t_values) // 2]
+    to_u8 = lambda a: (a.cpu().permute(0, 2, 3, 1).numpy() * 255).round().astype(np.uint8)  # noqa: E731
+    for mode, t, r_eff in settings:
+        todo = [sc for sc in scores if any(key(mode, t, r_eff, sc, b) not in done for b in blurs)]
+        if not todo:
+            continue
+        viz = int(args.viz) > 0 and esize == size and t == t_viz
+        acc: Dict[str, List[np.ndarray]] = {sc: [] for sc in todo}
+        ins: List[np.ndarray] = []
+        recs: List[np.ndarray] = []
+        passes = 0
+        t0 = time.time()
+        for start in range(0, len(paths), bs):
+            chunk = paths[start:start + bs]
+            x = torch.stack([load_rgb(p, size) for p in chunk]).to(device)
+            xh, maps, meta = I.reconstruct_scores(
+                rae, dit, x, list(range(start, start + len(chunk))), todo, mode=mode, t=t,
+                repeats=r_eff, ode_steps=ode_steps, num_classes=num_classes,
+                corruption="flow", seed=seed, time_dist_shift=shift, adaptor=adaptor)
+            passes = meta["dit_passes"]
+            for sc in todo:
+                acc[sc].append(maps[sc].cpu().numpy())
+            if viz:
+                ins.append(to_u8(x))
+                recs.append(to_u8(xh))
+        sec = (time.time() - t0) / max(len(paths), 1)
+        if viz:
+            I.save_viz(np.concatenate(ins), np.concatenate(recs),
+                       _resize_maps(np.concatenate(acc[todo[0]], axis=0), esize), masks, labels,
+                       Path(out_dir) / "viz" / f"{cat}_{exp_id}_{mode}_t{t:g}_{todo[0]}.png",
+                       n_normal=max(1, int(args.viz) // 3))
+        for sc in todo:
+            maps_np = _resize_maps(np.concatenate(acc[sc], axis=0), esize)
+            for b in blurs:
+                if key(mode, t, r_eff, sc, b) in done:
+                    continue
+                row = _score_setting(maps_np, masks, labels, esize, b, loco=loco)
+                row.update(exp=exp_id, cat=cat, seed=seed, reps=r_eff, score=sc,
+                           ckpt=ckpt_path.name, ema=int(used_ema), mode=mode, t=t,
+                           n_images=len(paths), infer_s_per_img=round(sec, 4),
+                           dit_passes_per_img=passes)
+                rows.append(row)
+                done.add(key(mode, t, r_eff, sc, b))
+                print(f"[eval/{cat}] {mode:<6} t={t:<4g} reps={r_eff} {sc:<10} blur={b:<4g} "
+                      f"I-AUROC(max)={row['img_auroc_max']:.4f} P-AUROC={row['px_auroc']:.4f} "
+                      f"AUPRO={row['aupro']:.4f} ({sec:.3f}s/img)", flush=True)
+            for r in _per_image_rows(paths, labels, maps_np, exp_id=exp_id, cat=cat, seed=seed,
+                                     mode=mode, t=t):
+                r["score"] = sc
+                pi_rows.append(r)
+    return rows, pi_rows
+
+
+def _eval_fm(rae, dit, ref_dit, adaptor, cfg, args, *, cat, ckpt_path, used_ema, exp_id,
+             seed, t_values, reps, num_classes, device, blur_sigma, done):
+    """Density scores of a flow-path checkpoint (``I.fm_error_maps``): per noise level
+    ``fm_err`` (fine-tuned DiT) and ``fm_ratio`` (minus the released DiT), plus the
+    aggregates over the t grid ``fm_{err,ratio,ref}_{lw,avg}`` (rows with ``t = -1``).
+    Returns ``(new result rows, per-image rows)``."""
+    size = int(cfg.get("size", 256))
+    esize = int(cfg.get("eval_size", size))
+    blurs = ([float(b) for b in str(args.blur_sweep).split(",") if b.strip()]
+             if args.blur_sweep else [float(blur_sigma)])
+    ts = [float(t) for t in t_values]
+    reps = max(int(reps), 1)
+    names = ([(f"fm_{q}", t) for t in ts for q in ("err", "ratio")]
+             + [(f"fm_{q}_{a}", -1.0) for q in ("err", "ratio", "ref") for a in I.FM_AGGS])
+    key = lambda nm, t, b: (exp_id, cat, seed, ckpt_path.name, int(used_ema), "fm",  # noqa: E731
+                            float(t), reps, float(b), nm)
+    if all(key(nm, t, b) in done for nm, t in names for b in blurs):
+        return [], []
+    paths, masks, labels, loco, _entries = _test_set(Path(args.mvtec_root), cat, esize)
+    if not paths:
+        return [], []
+    bs = int(args.batch_size)
+    err: Dict[float, List[np.ndarray]] = {t: [] for t in ts}
+    ref: Dict[float, List[np.ndarray]] = {t: [] for t in ts}
+    t0 = time.time()
+    for start in range(0, len(paths), bs):
+        chunk = paths[start:start + bs]
+        x = torch.stack([load_rgb(p, size) for p in chunk]).to(device)
+        out = I.fm_error_maps(rae, dit, ref_dit, x, list(range(start, start + len(chunk))),
+                              t_values=ts, repeats=reps, num_classes=num_classes, seed=seed,
+                              adaptor=adaptor)
+        for t, (e, r) in out.items():
+            err[t].append(e.cpu().numpy())
+            ref[t].append(r.cpu().numpy())
+    sec = (time.time() - t0) / max(len(paths), 1)
+    e_t = {t: _resize_maps(np.concatenate(err[t], axis=0), esize) for t in ts}
+    r_t = {t: _resize_maps(np.concatenate(ref[t], axis=0), esize) for t in ts}
+    maps: Dict[Tuple[str, float], np.ndarray] = {}
+    for t in ts:
+        maps[("fm_err", t)] = e_t[t]
+        maps[("fm_ratio", t)] = e_t[t] - r_t[t]
+    for a in I.FM_AGGS:
+        maps[(f"fm_err_{a}", -1.0)] = I.fm_aggregate(e_t, a)
+        maps[(f"fm_ref_{a}", -1.0)] = I.fm_aggregate(r_t, a)
+        maps[(f"fm_ratio_{a}", -1.0)] = maps[(f"fm_err_{a}", -1.0)] - maps[(f"fm_ref_{a}", -1.0)]
+    rows, pi_rows = [], []
+    for nm, t in names:
+        maps_np = maps[(nm, t)]
+        for b in blurs:
+            if key(nm, t, b) in done:
+                continue
+            row = _score_setting(maps_np, masks, labels, esize, b, loco=loco,
+                                 quantile_pro=True)  # squared errors are heavy-tailed
+            row.update(exp=exp_id, cat=cat, seed=seed, reps=reps, score=nm,
+                       ckpt=ckpt_path.name, ema=int(used_ema), mode="fm", t=float(t),
+                       n_images=len(paths), infer_s_per_img=round(sec, 4),
+                       dit_passes_per_img=2 * reps * (len(ts) if t < 0 else 1))
+            rows.append(row)
+            done.add(key(nm, t, b))
+            print(f"[eval/{cat}] {nm:<13} t={'all' if t < 0 else f'{t:g}':<4} blur={b:<4g} "
+                  f"I-AUROC(max)={row['img_auroc_max']:.4f} "
+                  f"I-AUROC(mean)={row['img_auroc_mean']:.4f} "
+                  f"P-AUROC={row['px_auroc']:.4f} AUPRO={row['aupro']:.4f}", flush=True)
+        for r in _per_image_rows(paths, labels, maps_np, exp_id=exp_id, cat=cat, seed=seed,
+                                 mode="fm", t=float(t)):
+            r["score"] = nm
+            pi_rows.append(r)
+    return rows, pi_rows
+
+
 def _test_set(root: Path, cat: str, esize: int):
     """``(paths, masks@esize, labels, loco, entries)`` of a category's test split."""
     _train, _val, entries = DSET.split(root, cat)
@@ -715,11 +917,29 @@ def _eval_setting(rae, dit, paths, masks, labels, size, blur_sigma, *, mode, t, 
     return row, maps_np
 
 
+def _quantile_maps(maps: np.ndarray, n_sample: int = 2_000_000) -> np.ndarray:
+    """Maps -> their pixel-quantile in [0, 1] (monotone, so every ranking is kept).
+
+    ``aupro`` places its 200 thresholds evenly between a map's min and max.  For
+    heavy-tailed scores (squared errors: a few defect pixels far above everything)
+    almost all of them land where the false-positive rate is ~0 and the PRO curve up
+    to FPR 0.3 is interpolated from two or three points.  In quantile units the
+    thresholds are evenly spaced in pixel fraction instead."""
+    flat = maps.ravel()
+    if flat.size > n_sample:
+        flat = np.random.default_rng(0).choice(flat, n_sample, replace=False)
+    ref = np.sort(flat)
+    return (np.searchsorted(ref, maps, side="right") / float(ref.size)).astype(np.float32)
+
+
 def _score_setting(maps_np: np.ndarray, masks: np.ndarray, labels: np.ndarray,
                    size: int, blur_sigma: float,
-                   loco: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                   loco: Optional[Dict[str, Any]] = None,
+                   quantile_pro: bool = False) -> Dict[str, Any]:
     """Metrics of one setting. ``loco`` (``_dataset_extras``; MVTec LOCO: ``types``, ``defects``) adds
-    image AUROC per anomaly type (each type vs the good images) and sPRO@0.05."""
+    image AUROC per anomaly type (each type vs the good images) and sPRO@0.05.
+    ``quantile_pro``: AUPRO on quantile-transformed maps (``_quantile_maps``; heavy-tailed
+    scores), the usual estimate kept as ``aupro_lin``; every other metric is unchanged."""
     from sklearn.metrics import average_precision_score, roc_auc_score
 
     if not np.isfinite(maps_np).all():
@@ -731,6 +951,11 @@ def _score_setting(maps_np: np.ndarray, masks: np.ndarray, labels: np.ndarray,
         "px_auroc": px["px_auroc"], "px_ap": px["px_ap"], "aupro": px["aupro"],
         "blur_sigma": float(blur_sigma),
     }
+    pro_maps = blurred
+    if quantile_pro:
+        pro_maps = _quantile_maps(blurred)
+        row["aupro_lin"] = row["aupro"]
+        row["aupro"] = float(aupro(masks, pro_maps))
     two = labels.min() != labels.max()
     for agg in IMAGE_AGGS:
         scores = I.image_score(blurred, agg)
@@ -740,7 +965,7 @@ def _score_setting(maps_np: np.ndarray, masks: np.ndarray, labels: np.ndarray,
         # MVTec AD 2 reports AU-PRO up to FPR 0.05; F1-max is the threshold-free
         # stand-in for its SegF1 (whose threshold comes from the evaluation server)
         from sklearn.metrics import precision_recall_curve
-        row["aupro_005"] = float(aupro(masks, blurred, max_fpr=0.05))
+        row["aupro_005"] = float(aupro(masks, pro_maps, max_fpr=0.05))
         if masks.any():
             pr, rc, _ = precision_recall_curve(masks.ravel(), blurred.ravel())
             row["px_f1max"] = float(np.max(2 * pr * rc / np.maximum(pr + rc, 1e-12)))
@@ -766,7 +991,7 @@ def _score_setting(maps_np: np.ndarray, masks: np.ndarray, labels: np.ndarray,
 RESULT_FIELDS = [
     "exp", "cat", "seed", "ckpt", "ema", "mode", "t", "reps", "score",
     "blur_sigma", "n_images", "img_auroc_mean", "img_auroc_max", "img_auroc_top1",
-    "img_ap_mean", "img_ap_max", "img_ap_top1", "px_auroc", "px_ap", "aupro",
+    "img_ap_mean", "img_ap_max", "img_ap_top1", "px_auroc", "px_ap", "aupro", "aupro_lin",
     "img_auroc_max_logical", "img_auroc_max_structural", "spro", "spro_logical",
     "spro_structural", "aupro_005", "px_f1max",
     "infer_s_per_img", "dit_passes_per_img",
@@ -812,6 +1037,18 @@ def _append_rows(csv_path: Path, rows: List[Dict[str, Any]]) -> None:
             existing = next(csv.reader(f), None)
         if existing:
             fields = list(dict.fromkeys(existing + fields))
+            if len(fields) > len(existing):
+                # new columns (e.g. aupro_lin of the density scores): rewrite under the
+                # wider header, or the new values would sit past the header's last column
+                with csv_path.open() as f:
+                    old = list(csv.DictReader(f))
+                tmp = csv_path.with_suffix(csv_path.suffix + ".tmp")
+                with tmp.open("w", newline="") as f:
+                    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+                    w.writeheader()
+                    for r in old:
+                        w.writerow({k: v for k, v in r.items() if k is not None})
+                tmp.replace(csv_path)
     with csv_path.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         if csv_path.stat().st_size == 0:
@@ -983,7 +1220,13 @@ def build_parser() -> argparse.ArgumentParser:
                          "and the localization variants (base[+sK][+gf], bases dec_diff, "
                          "pxhead, fuse_dec, fuse_pixel, fuse_disc, oracle16, oracle32; "
                          "see iad/infer.py) are computed together from shared DiT passes "
-                         "(SimpleNet arms)")
+                         "(SimpleNet arms). Flow-path checkpoints (arm A): a comma list of "
+                         "latent_cos, latent_l2, pixel, dec_diff (= |D(z) - D(z^)|) is "
+                         "computed for every --mode x --t setting from shared passes, and "
+                         "fm adds the density scores (fm_err / fm_ratio per --fm-t level "
+                         "plus their aggregates; --repeats noise draws)")
+    ev.add_argument("--fm-t", default=None, metavar="T1,T2,..",
+                    help="noise levels of the density scores (score fm); default: --t")
     ev.add_argument("--blur-sweep", default=None, metavar="S1,S2,..",
                     help="score every map at each of these blur sigmas (one row each)")
     ev.add_argument("--save-maps", default=None, metavar="DIR",

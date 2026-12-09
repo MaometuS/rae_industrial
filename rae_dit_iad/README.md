@@ -376,6 +376,16 @@ Eval runs under `no_grad` and uses `EVAL_BATCH` (default 8).
   one shared pass per batch (`iad/infer.py score_maps`); `--blur-sweep 0,2,4,8` writes one
   row per blur sigma. A config's `eval_size` sets the metric resolution (maps are resized
   to it), so a 448 px run is scored on the same 256 px masks as the rest.
+* **Generative scores (flow path, A arms).** A comma list of `latent_cos`, `latent_l2`,
+  `pixel`, `dec_diff` (`|D(z) − D(ẑ)|`) is computed for every `--mode` × `--t` setting
+  from the same noise draws and DiT passes (`iad/infer.py reconstruct_scores`). `fm`
+  adds the density scores (`fm_error_maps`): per token, the flow-matching error
+  `mean_c (v_θ(z_t, t) − (ε − z))²` of the fine-tuned DiT (`fm_err`) and its difference
+  from the released ImageNet DiT's on the same `z_t` (`fm_ratio`), at each `--fm-t` level
+  with `--repeats` noise draws, plus the aggregates over the levels (`_avg` equal
+  weights, `_lw` likelihood weights `(1 − t)/t`; rows with `t = -1`, `mode = fm`).
+  Squared errors are heavy-tailed, so their `aupro` uses quantile-spaced thresholds;
+  the usual estimate is kept as `aupro_lin`.
 * **Reproducibility**: `--seed` fixes training init/data order and inference
   noise. Inference noise is per-image-index (`seed·1_000_003 + idx·97 +
   rep·13`), so results are **batch-size invariant** and comparable across model
@@ -992,7 +1002,7 @@ MVTec AD, image AUROC / pixel AUROC / AUPRO, lr 2e-5 (J5_grid32, job 181990) vs 
   unchanged.
 * Decision: keep lr 2e-5 with the guard. `J5_grid32_guard` is the `PLAN=full15` arm.
 
-**`PLAN=full15`: J5_grid32 on all 15 MVTec AD categories** (next; arm `J5_grid32_guard`). The
+**`PLAN=full15`: J5_grid32 on all 15 MVTec AD categories** (job 208312 seed 0, results below; arm `J5_grid32_guard`). The
 localization winner has only run on the 5 hardest categories. This gives the headline
 numbers on the full benchmark:
 
@@ -1005,3 +1015,122 @@ numbers on the full benchmark:
   no kNN) for mean ± std.
 * Results in `results_dit_iad_full15/`, checkpoints under
   `/po1/rakhimov/training/rae_dit_iad_full15` (deleted after evaluation).
+
+**Job 208312 (`PLAN=full15`, seed 0).** All 15 categories finished 4,000 steps. Means over
+15 categories, image AUROC / pixel AUROC / AUPRO:
+
+| Arm · score | 15 categories |
+|---|---|
+| kNN, frozen 16×16 tokens, σ = 4 | **0.979** / 0.956 / 0.879 |
+| J5 (16×16) · latent_cos, σ = 4 (job 159148) | 0.973 / 0.939 / 0.851 |
+| J5_grid32_guard · latent_cos, σ = 8 | 0.977 / 0.942 / 0.868 |
+| J5_grid32_guard · fuse_disc, σ = 8 | 0.974 / **0.959** / 0.877 |
+| J5_grid32_guard · fuse_disc+gf, σ = 4 | 0.975 / 0.958 / 0.880 |
+| J5_grid32_guard · disc+gf, σ = 0 | 0.951 / 0.950 / **0.883** |
+| oracle16 / oracle32 | — / 0.999 / 0.977 · — / 1.000 / 0.994 |
+
+Per category (image AUROC: `latent_cos` σ 4, `fuse_disc+gf` σ 4, kNN; AUPRO: `disc+gf`
+σ 0, `fuse_disc+gf` σ 4, kNN):
+
+| Category | Image lat / fdgf / kNN | AUPRO dgf / fdgf / kNN |
+|---|---|---|
+| bottle | 1.000 / 1.000 / 1.000 | **0.949** / 0.937 / 0.925 |
+| cable | 0.929 / 0.931 / **0.967** | **0.882** / 0.793 / 0.864 |
+| capsule | 0.930 / 0.921 / **0.980** | 0.870 / 0.700 / **0.894** |
+| carpet | 0.996 / **0.998** / 0.994 | 0.952 / **0.955** / 0.907 |
+| grid | 1.000 / 1.000 / 1.000 | **0.967** / 0.964 / 0.945 |
+| hazelnut | **0.999** / **0.999** / 0.991 | 0.940 / 0.935 / **0.951** |
+| leather | 1.000 / 0.997 / 1.000 | 0.784 / 0.875 / **0.925** |
+| metal_nut | 1.000 / 1.000 / 1.000 | **0.955** / 0.934 / 0.931 |
+| pill | 0.966 / 0.969 / **0.981** | 0.926 / 0.928 / **0.940** |
+| screw | **0.922** / 0.841 / 0.903 | 0.736 / **0.865** / 0.757 |
+| tile | 0.999 / 0.990 / **1.000** | **0.928** / 0.867 / 0.764 |
+| toothbrush | 0.947 / **1.000** / 0.925 | 0.845 / 0.886 / **0.909** |
+| transistor | 0.951 / **0.984** / 0.959 | 0.694 / 0.709 / **0.746** |
+| wood | **0.998** / 0.995 / 0.988 | 0.876 / **0.895** / 0.890 |
+| zipper | 0.998 / 0.999 / 0.999 | 0.937 / **0.954** / 0.834 |
+
+* On the full benchmark the DiT ties frozen-token kNN: image AUROC 0.977 vs 0.979, pixel
+  0.959 vs 0.956, AUPRO 0.883 vs 0.879. The 5 localization categories (`PLAN=loc`) had
+  made it look better than it is.
+* The two win on different categories. The DiT is far ahead on regular textures and
+  thin structures: tile AUPRO 0.928 vs 0.764, zipper 0.954 vs 0.834, screw 0.865 vs
+  0.757, carpet 0.955 vs 0.907. kNN is ahead on leather (0.925 vs 0.875), transistor
+  (0.746 vs 0.709), capsule and pill, and on image AUROC for cable (0.967 vs 0.931) and
+  capsule (0.980 vs 0.930).
+* Grid32 against the 16×16 J5 (job 159148): image 0.973 → 0.977, pixel 0.939 → 0.959,
+  AUPRO 0.851 → 0.883.
+* The guard was essential, not a rarity: it skipped steps in 7 of 15 categories (pill,
+  screw, hazelnut, tile, leather, transistor, metal_nut) with losses up to 1,819,
+  and rolled back in 3: screw (1, lr × 0.5), hazelnut (1, lr × 0.5), tile (2, lr ×
+  0.25). Without it those runs would likely have diverged like fruit_jelly. The 16×16 J5
+  runs never needed it, so the instability comes with the 32×32 grid at lr 2e-5.
+* The bar from the literature is higher still: PatchCore reports about 0.991 image /
+  0.981 pixel AUROC (mid-level features, neighbourhood pooling, 224 px+).
+
+**`PLAN=closing`: the closing test** (not run yet). Two questions are still open, and
+they are the two that decide whether this line of work continues.
+
+*Was the DiT ever used as a generative model?* No. Arm A is the only arm trained with
+RAE's own objective (flow matching on normal images, no synthetic anomalies), and every
+A row in `results_dit_iad*/` is the same setting: `single`, t = 0.5, one noise draw. That
+is one Euler step from a half-noised latent, a denoiser. It scored 0.963 ± 0.001 image
+AUROC on the 5 pilot categories (joint model) against kNN's 0.969, and 0.933 ± 0.009 on
+carpet + screw per category. The `multi` and `ode` modes were written and tested but no
+job ran them. From J on, every arm is a restorer trained on synthetic anomalies with no
+test-time noise: a discriminative use of the DiT's weights, not a generative one.
+
+*Does the ImageNet-pretrained DiT matter?* Never measured: every arm starts from the
+released checkpoint.
+
+The plan, on all 15 MVTec AD categories at 16×16 tokens, seed 0, 4,000 steps:
+
+| GPU | Arm | What it answers |
+|---|---|---|
+| 0, 1 | `A_guard` (A + the loss-spike guard) | the DiT as a generative model |
+| 0, 1 | then `A_scratch_lr1e4` (random DiT, lr 1e-4) | does that need the pretrained DiT |
+| 2, 3 | `J5_scratch` (J5, random DiT, lr 2e-5) | what the pretrained DiT adds to the restorer |
+| 2, 3 | then `J5_scratch_lr1e4` | the same at a from-scratch lr |
+
+The from-scratch arms use the same architecture, steps and batch; their DiT EMA gets the
+warm-up decay the heads already have (`training.ema_warmup_dit`), otherwise it would end
+at 13% random initial weights. References already on disk for the same 15 categories: kNN
+0.979 / 0.956 / 0.879 and J5 `latent_cos` 0.973 / 0.939 / 0.851 (both blur σ = 4).
+
+`A_guard` is evaluated three ways, all from the same checkpoint:
+
+* **Restoration by sampling.** Noise the latent to t ∈ {0.3, 0.5, 0.7}, then: `single`
+  (one Euler step, the old protocol), `multi` (4 noise draws, maps averaged), `ode` (50
+  Euler steps of the learned ODE back to data: a sample of the normal-data model that
+  stays close to the input). Each restoration is read as `latent_cos` and as `dec_diff`,
+  which puts RAE's decoder in the loop.
+* **Density.** `fm_err` at t ∈ {0.1, 0.3, 0.5, 0.7, 0.9}, 4 draws each: how badly the
+  fine-tuned model explains each token. No restoration is involved.
+* **Density against the prior.** `fm_ratio` = `fm_err` minus the released DiT's error.
+  Tokens that are hard for any model (texture phase, pose) cancel; a defect should be
+  ordinary to the ImageNet model and implausible to the normal-data model. This is the
+  one score that uses both things RAE provides, the pretrained DiT and its objective.
+
+Stop rule, fixed before the run. Three primary settings, each at blur σ = 4 (kNN's
+setting) and image AUROC from the map maximum, as everywhere else:
+
+1. `ode`, t = 0.5, `latent_cos`
+2. `multi` (4 draws), t = 0.5, `latent_cos`
+3. `fm_ratio_avg`
+
+The topic continues only if a primary setting beats kNN on the 15-category mean by 0.005
+image AUROC (≥ 0.984) or by 0.02 AUPRO (≥ 0.899). Every other row (133 more settings per
+category) is exploratory: picking the best of them on the test set would inflate the
+result by about the size of the margin, so one that clears it counts only after seeds 1
+and 2 confirm it. The controls do not enter the stop rule. They decide what the write-up
+can say: if `J5_scratch` is within 0.005 image AUROC of J5, the pretrained DiT added
+nothing to the restorer.
+
+```bash
+PLAN=closing sbatch --exclude=yagi39 slurm_dit_iad.sh
+```
+
+About 13 h for the first arm of each queue (`A_guard`, `J5_scratch`), about 26 h for the
+whole job. Results in `results_dit_iad_closing/`, checkpoints under
+`/po1/rakhimov/training/rae_dit_iad_closing` (deleted after evaluation). `A_guard` also
+writes one grid of restorations per mode at t = 0.5 to `viz/`.

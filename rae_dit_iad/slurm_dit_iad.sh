@@ -21,6 +21,7 @@
 # (train + eval, both pixel and latent_cos scores). Submit from rae_dit_iad/:
 #
 #   sbatch slurm_dit_iad.sh                           # PLAN=ad2: MVTec AD 2, J5 J5_grid32 kNN
+#   PLAN=closing sbatch slurm_dit_iad.sh              # closing test: generative A + from-scratch controls
 #   PLAN=stab sbatch slurm_dit_iad.sh                 # spike guard / lr 1e-5 on the diverged runs
 #   PLAN=full15 sbatch slurm_dit_iad.sh               # J5_grid32_guard + kNN, 15 MVTec AD cats
 #   SEEDS="1 2" PLAN=full15 sbatch slurm_dit_iad.sh   # the same at seeds 1 and 2 (no kNN)
@@ -74,6 +75,19 @@ export STEPS=${STEPS:-""}                        # empty = config default (4000)
 #               AD2_SCORES at AD2_BLURS before it is deleted. Rows add AUPRO@0.05 and pixel
 #               F1-max (MVTec AD 2's AU-PRO_0.05 / SegF1 counterparts). Results in
 #               results_dit_iad_ad2/, checkpoints in CKPT_ROOT/../rae_dit_iad_ad2.
+#   PLAN=closing  the closing test on all 15 MVTec AD categories at 16x16 tokens.
+#               GPUs 0-1: A_guard (RAE's own flow-matching objective, normal images only),
+#               evaluated as a generative model for the first time: restoration by one
+#               Euler step, by CLOSING_REPEATS noise draws and by ODE sampling
+#               (CLOSING_MODES) at noise levels CLOSING_T, read as latent_cos and dec_diff,
+#               plus the density scores fm at CLOSING_FM_T (iad/infer.py fm_error_maps);
+#               then A_scratch_lr1e4, the same from a randomly initialised DiT.
+#               GPUs 2-3: J5_scratch, then J5_scratch_lr1e4 (J5 from a randomly initialised
+#               DiT at lr 2e-5 / 1e-4): what the ImageNet prior adds to the restorer.
+#               References already on disk: kNN and J5 on the same 15 categories.
+#               Results in results_dit_iad_closing/, checkpoints in
+#               CKPT_ROOT/../rae_dit_iad_closing. The first arm of each queue is the
+#               decisive one (~14 h); the second roughly doubles the job.
 #   PLAN=stab   training stability on the two runs that diverged around step 750: AD 2
 #               fruit_jelly (J5_grid32, job 184312) and MVTec transistor (DR_draem, job
 #               184325). Arms: J5_grid32_guard and DR_draem_guard (loss-spike guard:
@@ -139,11 +153,32 @@ DRAEM_SCORES=${DRAEM_SCORES:-"draem,draem+gf,latent_cos,pixel,dec_diff,oracle16"
 # full MVTec AD (PLAN=full15): the AD 2 set (the PLAN=loc winners + oracles)
 FULL15_SCORES=${FULL15_SCORES:-$AD2_SCORES}
 FULL15_BLURS=${FULL15_BLURS:-"0,2,4,8"}
+# the closing test (PLAN=closing): generative evaluation of the flow-matching arm
+CLOSING_GEN_SCORES=${CLOSING_GEN_SCORES:-"latent_cos,dec_diff,fm"}
+CLOSING_MODES=${CLOSING_MODES:-"single,multi,ode"}
+CLOSING_T=${CLOSING_T:-"0.3,0.5,0.7"}
+CLOSING_FM_T=${CLOSING_FM_T:-"0.1,0.3,0.5,0.7,0.9"}
+CLOSING_REPEATS=${CLOSING_REPEATS:-4}
+CLOSING_RES_SCORES=${CLOSING_RES_SCORES:-"latent_cos,disc,fuse_disc"}
+CLOSING_BLURS=${CLOSING_BLURS:-"0,2,4,8"}
 AD2_ROOT=${AD2_ROOT:-/po1/rakhimov/datasets/mvtec_ad_2/mvtec_ad_2}
 # QENV[i] (optional): "VAR=value ..." exported in worker i only, so one job can mix
 # datasets / result folders (PLAN=stab). Values must not contain spaces.
 QENV=()
 case "$PLAN" in
+  closing)    C1="bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut"
+              C2="pill,screw,tile,toothbrush,transistor,wood,zipper"
+              GEN=${CLOSING_GEN:-A_guard}
+              QUEUES=("$GEN:$C1 A_scratch_lr1e4:$C1" "$GEN:$C2 A_scratch_lr1e4:$C2"
+                      "J5_scratch:$C1 J5_scratch_lr1e4:$C1" "J5_scratch:$C2 J5_scratch_lr1e4:$C2")
+              GENENV="SCORES=$CLOSING_GEN_SCORES MODES=$CLOSING_MODES T_VALUES=$CLOSING_T"
+              GENENV="$GENENV FM_T=$CLOSING_FM_T REPEATS=$CLOSING_REPEATS BLUR_SWEEP=$CLOSING_BLURS"
+              RESENV="SCORES=$CLOSING_RES_SCORES BLUR_SWEEP=$CLOSING_BLURS"
+              QENV=("$GENENV" "$GENENV" "$RESENV" "$RESENV")
+              export OUT=${OUT_CLOSING:-$HERE/results_dit_iad_closing}
+              export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_closing}
+              CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
+              export KEEP_RESULTS=1 ;;
   stab)       QUEUES=("J5_grid32_guard:fruit_jelly" "J5_grid32_lr1e5:fruit_jelly"
                       "DR_draem_guard:transistor" "J5_grid32_lr1e5:transistor,cable")
               AD2ENV="MVTEC_ROOT=$AD2_ROOT OUT=${OUT_AD2:-$HERE/results_dit_iad_ad2}"
@@ -213,7 +248,7 @@ case "$PLAN" in
   structured) QUEUES=("J3 A" "J4 J2" "J5" "K5") ;;
   next)       QUEUES=("J2" "K2" "A@1" "A@2") ;;
   matrix)     QUEUES=("A B noise_sigma005" "C D noise_sigma02" "E F noise_mask_all" "G J K") ;;
-  *) echo "unknown PLAN '$PLAN' (ad2 | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
+  *) echo "unknown PLAN '$PLAN' (ad2 | closing | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
 esac
 
 # ---- conda env: use it if complete, otherwise create / complete it -----------

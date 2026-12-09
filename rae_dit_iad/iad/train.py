@@ -838,6 +838,7 @@ def _train_scope(
         "grad_checkpoint": bool(tcfg.get("grad_checkpoint", False)),
         "ema_device": str(tcfg.get("ema_device", "cuda")).lower(),
         "ema_warmup_aux": bool(tcfg.get("ema_warmup_aux", True)),
+        "ema_warmup_dit": bool(tcfg.get("ema_warmup_dit", False)),
         "adaptor": A.adaptor_meta(adaptor),
         "discriminator": DS.disc_meta(disc, cfg.get("discriminator")),
         "size": size,
@@ -863,6 +864,9 @@ def _train_scope(
 
     n_ema = start_step                        # EMA updates so far (warm-up decay)
     ema_warmup_aux = bool(tcfg.get("ema_warmup_aux", True))
+    # from-scratch DiT (init.from_pretrained: false): its plain EMA would end 13% random
+    # initial weights, like the heads; give it the same warm-up decay
+    ema_warmup_dit = bool(tcfg.get("ema_warmup_dit", False))
     n_skip_dit = n_skip_head = 0              # non-finite-gradient guard
     max_skips = max(10, int(0.05 * n_steps))  # abort when it stops being rare
     gcfg = spike_guard_cfg(tcfg.get("spike_guard"))
@@ -986,7 +990,9 @@ def _train_scope(
             # they get the bias-corrected (warm-up) decay min(d, (1+n)/(10+n)).
             aux_decay = min(ema_decay, (1.0 + n_ema) / (10.0 + n_ema)) if ema_warmup_aux \
                 else ema_decay
-            for em, mod, d in ((ema, dit, ema_decay), (ema_ad, adaptor, aux_decay),
+            dit_decay = min(ema_decay, (1.0 + n_ema) / (10.0 + n_ema)) if ema_warmup_dit \
+                else ema_decay
+            for em, mod, d in ((ema, dit, dit_decay), (ema_ad, adaptor, aux_decay),
                                (ema_ds, disc, aux_decay)):
                 if em is None:
                     continue
