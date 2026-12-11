@@ -22,6 +22,7 @@
 #
 #   sbatch slurm_dit_iad.sh                           # PLAN=ad2: MVTec AD 2, J5 J5_grid32 kNN
 #   PLAN=closing sbatch slurm_dit_iad.sh              # closing test: generative A + from-scratch controls
+#   PLAN=confirm sbatch slurm_dit_iad.sh              # closing-test confirmation: A_scratch seeds 1-2, A_pretrained_lr1e4
 #   PLAN=stab sbatch slurm_dit_iad.sh                 # spike guard / lr 1e-5 on the diverged runs
 #   PLAN=full15 sbatch slurm_dit_iad.sh               # J5_grid32_guard + kNN, 15 MVTec AD cats
 #   SEEDS="1 2" PLAN=full15 sbatch slurm_dit_iad.sh   # the same at seeds 1 and 2 (no kNN)
@@ -88,6 +89,20 @@ export STEPS=${STEPS:-""}                        # empty = config default (4000)
 #               Results in results_dit_iad_closing/, checkpoints in
 #               CKPT_ROOT/../rae_dit_iad_closing. The first arm of each queue is the
 #               decisive one (~14 h); the second roughly doubles the job.
+#   PLAN=confirm  confirmation of the PLAN=closing result on all 15 MVTec AD categories,
+#               split by category over the 4 GPUs (each GPU runs all three runs on its own
+#               categories): A_scratch_lr1e4 at seeds 1 and 2, and A_pretrained_lr1e4 (the
+#               released DiT with A_scratch_lr1e4's recipe: lr 1e-4, warm-up EMA) at seed 0.
+#               Evaluated as in PLAN=closing but with the narrower grid CONFIRM_SCORES,
+#               CONFIRM_MODES, CONFIRM_T, CONFIRM_FM_T, CONFIRM_REPEATS, CONFIRM_BLURS.
+#               Pre-declared success criterion, setting multi, t = 0.7, latent_cos, blur 4:
+#               A_scratch_lr1e4 passes if the 3-seed mean AUPRO over 15 categories (seeds
+#               0-2) is >= 0.899 and each of seeds 1 and 2 is >= 0.894. A_pretrained_lr1e4:
+#               if within 0.005 image AUROC and 0.01 AUPRO of A_scratch_lr1e4 seed 0 in that
+#               setting, the closing-test gap was the recipe, not the initialisation;
+#               otherwise the ImageNet init hurts. Results join results_dit_iad_closing/
+#               (seed dirs), checkpoints in CKPT_ROOT/../rae_dit_iad_closing. Expected run
+#               time: about 20 h (three 15-category runs on 4 GPUs).
 #   PLAN=stab   training stability on the two runs that diverged around step 750: AD 2
 #               fruit_jelly (J5_grid32, job 184312) and MVTec transistor (DR_draem, job
 #               184325). Arms: J5_grid32_guard and DR_draem_guard (loss-spike guard:
@@ -161,6 +176,13 @@ CLOSING_FM_T=${CLOSING_FM_T:-"0.1,0.3,0.5,0.7,0.9"}
 CLOSING_REPEATS=${CLOSING_REPEATS:-4}
 CLOSING_RES_SCORES=${CLOSING_RES_SCORES:-"latent_cos,disc,fuse_disc"}
 CLOSING_BLURS=${CLOSING_BLURS:-"0,2,4,8"}
+# the closing-test confirmation (PLAN=confirm): one evaluation setting for every queue
+CONFIRM_SCORES=${CONFIRM_SCORES:-"latent_cos,fm"}
+CONFIRM_MODES=${CONFIRM_MODES:-"single,multi"}
+CONFIRM_T=${CONFIRM_T:-"0.5,0.7"}
+CONFIRM_FM_T=${CONFIRM_FM_T:-"0.1,0.3,0.5,0.7,0.9"}
+CONFIRM_REPEATS=${CONFIRM_REPEATS:-4}
+CONFIRM_BLURS=${CONFIRM_BLURS:-"0,2,4,8"}
 AD2_ROOT=${AD2_ROOT:-/po1/rakhimov/datasets/mvtec_ad_2/mvtec_ad_2}
 # QENV[i] (optional): "VAR=value ..." exported in worker i only, so one job can mix
 # datasets / result folders (PLAN=stab). Values must not contain spaces.
@@ -175,6 +197,19 @@ case "$PLAN" in
               GENENV="$GENENV FM_T=$CLOSING_FM_T REPEATS=$CLOSING_REPEATS BLUR_SWEEP=$CLOSING_BLURS"
               RESENV="SCORES=$CLOSING_RES_SCORES BLUR_SWEEP=$CLOSING_BLURS"
               QENV=("$GENENV" "$GENENV" "$RESENV" "$RESENV")
+              export OUT=${OUT_CLOSING:-$HERE/results_dit_iad_closing}
+              export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_closing}
+              CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
+              export KEEP_RESULTS=1 ;;
+  confirm)    K1="bottle,cable,capsule,carpet"; K2="grid,hazelnut,leather,metal_nut"
+              K3="pill,screw,tile,toothbrush"; K4="transistor,wood,zipper"
+              ARMS=("A_scratch_lr1e4@1" "A_scratch_lr1e4@2" "A_pretrained_lr1e4@0")
+              QUEUES=()
+              for K in "$K1" "$K2" "$K3" "$K4"; do   # each GPU: all three runs on its categories
+                Q=""; for a in "${ARMS[@]}"; do Q="$Q $a:$K"; done; QUEUES+=("${Q# }")
+              done
+              export SCORES=$CONFIRM_SCORES MODES=$CONFIRM_MODES T_VALUES=$CONFIRM_T
+              export FM_T=$CONFIRM_FM_T REPEATS=$CONFIRM_REPEATS BLUR_SWEEP=$CONFIRM_BLURS
               export OUT=${OUT_CLOSING:-$HERE/results_dit_iad_closing}
               export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_closing}
               CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
@@ -248,7 +283,7 @@ case "$PLAN" in
   structured) QUEUES=("J3 A" "J4 J2" "J5" "K5") ;;
   next)       QUEUES=("J2" "K2" "A@1" "A@2") ;;
   matrix)     QUEUES=("A B noise_sigma005" "C D noise_sigma02" "E F noise_mask_all" "G J K") ;;
-  *) echo "unknown PLAN '$PLAN' (ad2 | closing | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
+  *) echo "unknown PLAN '$PLAN' (ad2 | closing | confirm | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
 esac
 
 # ---- conda env: use it if complete, otherwise create / complete it -----------

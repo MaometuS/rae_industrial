@@ -2166,6 +2166,19 @@ def test_closing_configs_differ_only_where_intended():
         assert strip(b, a["experiment"]["id"], lr=lr, **kw) == a
 
 
+def test_a_pretrained_lr1e4_is_a_scratch_lr1e4_with_the_released_dit():
+    omegaconf = pytest.importorskip("omegaconf")
+    root = Path(__file__).resolve().parents[1] / "configs"
+    load = lambda n: omegaconf.OmegaConf.to_container(omegaconf.OmegaConf.load(str(root / f"{n}.yaml")))
+    scratch, pre = load("A_scratch_lr1e4"), load("A_pretrained_lr1e4")
+    assert scratch.pop("init") == {"from_pretrained": False} and "init" not in pre
+    assert pre["experiment"]["id"] == "A_pretrained_lr1e4"
+    scratch["experiment"]["id"] = pre["experiment"]["id"]
+    assert pre == scratch
+    assert pre["training"]["ema_warmup_dit"] is True and T.spike_guard_cfg(pre["training"]["spike_guard"])["enabled"]
+    assert float(pre["training"]["optimizer"]["lr"]) == 1e-4
+
+
 def test_v_cmd_eval_routes_a_flow_checkpoint_through_the_generative_eval(tmp_path, monkeypatch, capsys):
     """`eval --score latent_cos,dec_diff,fm` on a flow-path checkpoint: restoration rows
     for every mode x t, density rows at --fm-t, one results.csv, resumable; a

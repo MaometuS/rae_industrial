@@ -1068,7 +1068,7 @@ Per category (image AUROC: `latent_cos` σ 4, `fuse_disc+gf` σ 4, kNN; AUPRO: `
 * The bar from the literature is higher still: PatchCore reports about 0.991 image /
   0.981 pixel AUROC (mid-level features, neighbourhood pooling, 224 px+).
 
-**`PLAN=closing`: the closing test** (not run yet). Two questions are still open, and
+**`PLAN=closing`: the closing test** (job 214507, results below). Two questions are still open, and
 they are the two that decide whether this line of work continues.
 
 *Was the DiT ever used as a generative model?* No. Arm A is the only arm trained with
@@ -1134,3 +1134,107 @@ About 13 h for the first arm of each queue (`A_guard`, `J5_scratch`), about 26 h
 whole job. Results in `results_dit_iad_closing/`, checkpoints under
 `/po1/rakhimov/training/rae_dit_iad_closing` (deleted after evaluation). `A_guard` also
 writes one grid of restorations per mode at t = 0.5 to `viz/`.
+
+**Job 214507 (`PLAN=closing`, seed 0).** All four arms finished 4,000 steps in all 15
+categories; the spike guard never fired. The random-init arms really started from random
+weights (A_scratch_lr1e4 training loss 2.1 at step 50 vs 0.25 for A_guard, carpet).
+Means over 15 categories, blur σ = 4, image AUROC / pixel AUROC / AUPRO:
+
+| Arm · setting | 15 categories |
+|---|---|
+| kNN, frozen 16×16 tokens | 0.979 / 0.956 / 0.879 |
+| **Primary** A_guard · ode, t = 0.5, latent_cos | 0.931 / 0.942 / 0.846 |
+| **Primary** A_guard · multi (4 draws), t = 0.5, latent_cos | 0.950 / 0.953 / 0.868 |
+| **Primary** A_guard · fm_ratio_avg | 0.975 / 0.963 / 0.884 |
+| A_guard · single, t = 0.5, latent_cos (the old protocol) | 0.941 / 0.950 / 0.858 |
+| A_guard · fm_err_avg | 0.939 / 0.949 / 0.877 |
+| released DiT alone · fm_ref_avg | 0.688 / 0.798 / 0.636 |
+| A_scratch_lr1e4 · multi, t = 0.5, latent_cos | 0.982 / 0.967 / 0.902 |
+| A_scratch_lr1e4 · multi, t = 0.7, latent_cos | 0.982 / 0.966 / **0.907** |
+| A_scratch_lr1e4 · ode, t = 0.5, latent_cos | 0.981 / 0.965 / 0.898 |
+| A_scratch_lr1e4 · fm_err_avg | 0.977 / 0.964 / 0.891 |
+| A_scratch_lr1e4 · fm_ratio_avg | 0.979 / 0.964 / 0.883 |
+| J5 (pretrained DiT, lr 2e-5, job 159148) · latent_cos | 0.973 / 0.939 / 0.851 |
+| J5_scratch (lr 2e-5) · latent_cos | 0.977 / 0.954 / 0.853 |
+| J5_scratch_lr1e4 · latent_cos | 0.985 / 0.952 / 0.863 |
+| J5_scratch_lr1e4 · fuse_disc | **0.989** / **0.969** / 0.882 |
+
+`dec_diff` (any mode and t): A_guard 0.61-0.69 image AUROC, AUPRO 0.51-0.60;
+A_scratch_lr1e4 0.73-0.81, AUPRO 0.64-0.69. Cost per test image (A arms): single 0.11 s,
+multi 0.23 s, ode 1.30 s, density scores 1.03 s.
+
+Per category (image AUROC | AUPRO; kNN, A_guard multi t0.5, A_guard fm_ratio_avg,
+A_scratch_lr1e4 multi t0.5, J5, J5_scratch, J5_scratch_lr1e4; latent_cos unless named):
+
+| Category | Image AUROC | AUPRO |
+|---|---|---|
+| bottle | 1.000 / 0.999 / 1.000 / 1.000 / 0.999 / 1.000 / 1.000 | 0.925 / 0.933 / 0.903 / 0.932 / 0.846 / 0.903 / 0.896 |
+| cable | 0.967 / 0.887 / 0.955 / 0.974 / 0.918 / 0.939 / 0.972 | 0.864 / 0.813 / 0.878 / 0.897 / 0.746 / 0.764 / 0.774 |
+| capsule | 0.980 / 0.897 / 0.969 / 0.961 / 0.950 / 0.968 / 0.970 | 0.894 / 0.913 / 0.863 / 0.909 / 0.840 / 0.815 / 0.764 |
+| carpet | 0.994 / 0.970 / 0.982 / 1.000 / 1.000 / 1.000 / 0.999 | 0.907 / 0.911 / 0.863 / 0.919 / 0.910 / 0.938 / 0.942 |
+| grid | 1.000 / 0.994 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.945 / 0.939 / 0.942 / 0.943 / 0.948 / 0.956 / 0.952 |
+| hazelnut | 0.991 / 0.934 / 0.943 / 0.987 / 0.979 / 0.989 / 0.995 | 0.951 / 0.954 / 0.940 / 0.948 / 0.923 / 0.905 / 0.944 |
+| leather | 1.000 / 0.991 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.925 / 0.888 / 0.918 / 0.939 / 0.850 / 0.928 / 0.943 |
+| metal_nut | 1.000 / 0.983 / 0.998 / 1.000 / 1.000 / 1.000 / 1.000 | 0.931 / 0.895 / 0.876 / 0.928 / 0.852 / 0.906 / 0.885 |
+| pill | 0.981 / 0.955 / 0.977 / 0.967 / 0.952 / 0.936 / 0.977 | 0.940 / 0.937 / 0.905 / 0.944 / 0.916 / 0.814 / 0.870 |
+| screw | 0.903 / 0.948 / 0.886 / 0.920 / 0.911 / 0.876 / 0.932 | 0.757 / 0.882 / 0.782 / 0.844 / 0.898 / 0.597 / 0.716 |
+| tile | 1.000 / 0.997 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.764 / 0.763 / 0.835 / 0.749 / 0.718 / 0.756 / 0.771 |
+| toothbrush | 0.925 / 0.964 / 0.919 / 0.931 / 0.944 / 0.953 / 0.947 | 0.909 / 0.931 / 0.811 / 0.911 / 0.867 / 0.861 / 0.888 |
+| transistor | 0.959 / 0.905 / 0.997 / 0.995 / 0.954 / 1.000 / 0.992 | 0.746 / 0.684 / 0.925 / 0.884 / 0.719 / 0.860 / 0.807 |
+| wood | 0.988 / 0.835 / 0.995 / 0.990 / 0.996 / 0.992 / 0.997 | 0.890 / 0.665 / 0.902 / 0.891 / 0.865 / 0.881 / 0.895 |
+| zipper | 0.999 / 0.997 / 0.999 / 0.998 / 0.999 / 1.000 / 0.999 | 0.834 / 0.906 / 0.916 / 0.888 / 0.864 / 0.910 / 0.897 |
+
+* **Stop rule: stop.** No primary setting clears 0.984 image AUROC or 0.899 AUPRO; all
+  three are below kNN on image AUROC. The released RAE DiT, fine-tuned with its own
+  objective and used generatively, does not beat frozen-token kNN.
+* **Sampling adds nothing.** For the random-init arm, single step, 4 draws, 50-step ODE
+  and the density score all land at 0.977-0.982 image AUROC; for the pretrained arm ODE
+  is worse than one step (0.931 vs 0.941). One velocity evaluation carries the signal,
+  at 1/12 of the ODE's cost.
+* **RAE's decoder is not a scoring path.** Reading the same restorations through the
+  decoder (`dec_diff`) costs 0.17-0.33 image AUROC against reading them in latent space.
+* **The released DiT's density alone is not an anomaly signal** (`fm_ref_avg` 0.688).
+* **The ImageNet-pretrained DiT gives no benefit.** At the same lr, J5 from scratch
+  matches J5 from the released DiT (0.977 vs 0.973; the reference predates the spike
+  guard). In arm A the pretrained model reaches the lower validation flow-matching loss
+  in every category yet detects worse (`fm_err_avg` 0.939 vs 0.977); `fm_ratio` recovers
+  most of that gap for the pretrained arm (0.975) and changes nothing for the random one.
+  The arm A comparison also changes lr (2e-5 vs 1e-4) and EMA (the pretrained arm's plain
+  EMA keeps ~13% of the released weights), so "the prior hurts" is not established;
+  `PLAN=confirm` separates them.
+* **A random-init latent flow-matching model ties kNN on image AUROC (0.982 vs 0.979,
+  6 wins / 4 losses) and is ahead on AUPRO (+0.023 at t = 0.5).** About 81% of the summed
+  per-category AUPRO gain comes from transistor (+0.138), screw (+0.087) and zipper
+  (+0.054); 6 of the other 12 categories are within ±0.005 of kNN. Single seed: under
+  the rule this counts only after seeds 1 and 2 (`PLAN=confirm`).
+* The best image AUROC overall, 0.989 (J5_scratch_lr1e4, `fuse_disc`), comes from a
+  discriminative restorer trained on synthetic anomalies, not from generative use.
+
+**`PLAN=confirm`: confirming the closing test** (not run yet; design by the research
+advisor after job 214507). The topic is closed by the stop rule. Before the write-up,
+two of its claims need checking:
+
+| Run | Seed | Question |
+|---|---|---|
+| `A_scratch_lr1e4` | 1, 2 | Does the random-init AUPRO gain over kNN hold beyond seed 0? |
+| `A_pretrained_lr1e4` | 0 | The released DiT on the scratch recipe (lr 1e-4 → 1e-5, warm-up EMA): is the pretrained-vs-scratch gap initialisation, or lr / EMA? |
+
+Each GPU runs all three runs on its own categories (4 / 4 / 4 / 3). Evaluation is
+narrower than `PLAN=closing`: `latent_cos` for `single` and `multi` (4 draws) at
+t ∈ {0.5, 0.7}, plus the density scores at t ∈ {0.1, ..., 0.9}; no ODE, no `dec_diff`.
+Pre-declared setting: `multi`, t = 0.7, `latent_cos`, blur σ = 4.
+
+* `A_scratch_lr1e4` passes if the 3-seed mean AUPRO over 15 categories is ≥ 0.899 and each
+  of seeds 1 and 2 is ≥ 0.894. Then the claim is "flow matching from scratch in RAE's
+  latent space improves localization over kNN at equal image AUROC"; otherwise "it ties
+  kNN". Report the mean with and without transistor, screw and zipper.
+* `A_pretrained_lr1e4` within 0.005 image AUROC and 0.01 AUPRO of `A_scratch_lr1e4`
+  seed 0: the closing-test gap was the recipe and the initialisation is irrelevant.
+  Still below: the ImageNet prior hurts. Either way, the pretrained DiT gives no benefit.
+
+```bash
+PLAN=confirm sbatch --exclude=yagi39 slurm_dit_iad.sh
+```
+
+About 20 h. Results join `results_dit_iad_closing/` (seed directories), checkpoints under
+`/po1/rakhimov/training/rae_dit_iad_closing` (deleted after evaluation).
