@@ -1,0 +1,255 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/pill] latent_cos             blur=0    I-AUROC(max)=0.9755 P-AUROC=0.9581 AUPRO=0.8695
+[eval/pill] latent_cos             blur=2    I-AUROC(max)=0.9763 P-AUROC=0.9599 AUPRO=0.8708
+[eval/pill] latent_cos             blur=4    I-AUROC(max)=0.9765 P-AUROC=0.9623 AUPRO=0.8704
+[eval/pill] latent_cos             blur=8    I-AUROC(max)=0.9785 P-AUROC=0.9651 AUPRO=0.8558
+[eval/pill] disc                   blur=0    I-AUROC(max)=0.9250 P-AUROC=0.9218 AUPRO=0.8899
+[eval/pill] disc                   blur=2    I-AUROC(max)=0.9244 P-AUROC=0.9272 AUPRO=0.8901
+[eval/pill] disc                   blur=4    I-AUROC(max)=0.9274 P-AUROC=0.9368 AUPRO=0.8896
+[eval/pill] disc                   blur=8    I-AUROC(max)=0.9280 P-AUROC=0.9560 AUPRO=0.8806
+[eval/pill] fuse_disc              blur=0    I-AUROC(max)=0.9806 P-AUROC=0.9746 AUPRO=0.7374
+[eval/pill] fuse_disc              blur=2    I-AUROC(max)=0.9806 P-AUROC=0.9795 AUPRO=0.8284
+[eval/pill] fuse_disc              blur=4    I-AUROC(max)=0.9815 P-AUROC=0.9800 AUPRO=0.8600
+[eval/pill] fuse_disc              blur=8    I-AUROC(max)=0.9815 P-AUROC=0.9786 AUPRO=0.8668
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/screw] latent_cos             blur=0    I-AUROC(max)=0.9342 P-AUROC=0.9417 AUPRO=0.7066
+[eval/screw] latent_cos             blur=2    I-AUROC(max)=0.9330 P-AUROC=0.9424 AUPRO=0.7109
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/bottle] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9750 AUPRO=0.8966
+[eval/bottle] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9751 AUPRO=0.8965
+[eval/screw] latent_cos             blur=4    I-AUROC(max)=0.9324 P-AUROC=0.9415 AUPRO=0.7162
+[eval/bottle] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9751 AUPRO=0.8958
+[eval/bottle] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9741 AUPRO=0.8903
+[eval/screw] latent_cos             blur=8    I-AUROC(max)=0.9307 P-AUROC=0.9356 AUPRO=0.7200
+[eval/bottle] disc                   blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9910 AUPRO=0.9552
+[eval/bottle] disc                   blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9911 AUPRO=0.9554
+[eval/screw] disc                   blur=0    I-AUROC(max)=0.8893 P-AUROC=0.9214 AUPRO=0.7311
+[eval/bottle] disc                   blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9912 AUPRO=0.9545
+[eval/bottle] disc                   blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9910 AUPRO=0.9479
+[eval/screw] disc                   blur=2    I-AUROC(max)=0.8903 P-AUROC=0.9221 AUPRO=0.7339
+[eval/bottle] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9896 AUPRO=0.9055
+[eval/bottle] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9919 AUPRO=0.9340
+[eval/screw] disc                   blur=4    I-AUROC(max)=0.8903 P-AUROC=0.9231 AUPRO=0.7346
+[eval/bottle] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9915 AUPRO=0.9380
+[eval/bottle] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9892 AUPRO=0.9334
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+[eval/screw] disc                   blur=8    I-AUROC(max)=0.8903 P-AUROC=0.9224 AUPRO=0.7276
+[eval/screw] fuse_disc              blur=0    I-AUROC(max)=0.9467 P-AUROC=0.9013 AUPRO=0.5239
+[eval/screw] fuse_disc              blur=2    I-AUROC(max)=0.9467 P-AUROC=0.9265 AUPRO=0.6070
+[eval/screw] fuse_disc              blur=4    I-AUROC(max)=0.9512 P-AUROC=0.9283 AUPRO=0.6629
+[eval/screw] fuse_disc              blur=8    I-AUROC(max)=0.9500 P-AUROC=0.9193 AUPRO=0.6779
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/cable] latent_cos             blur=0    I-AUROC(max)=0.9728 P-AUROC=0.9128 AUPRO=0.7745
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/tile] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9097 AUPRO=0.7692
+[eval/cable] latent_cos             blur=2    I-AUROC(max)=0.9723 P-AUROC=0.9131 AUPRO=0.7745
+[eval/tile] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9102 AUPRO=0.7700
+[eval/tile] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9112 AUPRO=0.7715
+[eval/cable] latent_cos             blur=4    I-AUROC(max)=0.9717 P-AUROC=0.9129 AUPRO=0.7739
+[eval/tile] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9121 AUPRO=0.7703
+[eval/cable] latent_cos             blur=8    I-AUROC(max)=0.9711 P-AUROC=0.9103 AUPRO=0.7642
+[eval/tile] disc                   blur=0    I-AUROC(max)=0.9942 P-AUROC=0.9909 AUPRO=0.9492
+[eval/tile] disc                   blur=2    I-AUROC(max)=0.9949 P-AUROC=0.9912 AUPRO=0.9490
+[eval/cable] disc                   blur=0    I-AUROC(max)=0.9546 P-AUROC=0.9336 AUPRO=0.8664
+[eval/tile] disc                   blur=4    I-AUROC(max)=0.9946 P-AUROC=0.9915 AUPRO=0.9475
+[eval/cable] disc                   blur=2    I-AUROC(max)=0.9548 P-AUROC=0.9343 AUPRO=0.8672
+[eval/tile] disc                   blur=8    I-AUROC(max)=0.9942 P-AUROC=0.9917 AUPRO=0.9389
+[eval/cable] disc                   blur=4    I-AUROC(max)=0.9565 P-AUROC=0.9358 AUPRO=0.8682
+[eval/tile] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9803 AUPRO=0.8919
+[eval/cable] disc                   blur=8    I-AUROC(max)=0.9586 P-AUROC=0.9386 AUPRO=0.8682
+[eval/tile] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9889 AUPRO=0.9474
+[eval/tile] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9900 AUPRO=0.9481
+[eval/cable] fuse_disc              blur=0    I-AUROC(max)=0.9741 P-AUROC=0.8961 AUPRO=0.6735
+[eval/tile] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9899 AUPRO=0.9375
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+[eval/cable] fuse_disc              blur=2    I-AUROC(max)=0.9732 P-AUROC=0.9068 AUPRO=0.7729
+[eval/cable] fuse_disc              blur=4    I-AUROC(max)=0.9689 P-AUROC=0.9099 AUPRO=0.8033
+[eval/cable] fuse_disc              blur=8    I-AUROC(max)=0.9691 P-AUROC=0.9104 AUPRO=0.8133
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/toothbrush] latent_cos             blur=0    I-AUROC(max)=0.9556 P-AUROC=0.9816 AUPRO=0.8933
+[eval/toothbrush] latent_cos             blur=2    I-AUROC(max)=0.9528 P-AUROC=0.9817 AUPRO=0.8925
+[eval/toothbrush] latent_cos             blur=4    I-AUROC(max)=0.9472 P-AUROC=0.9820 AUPRO=0.8881
+[eval/toothbrush] latent_cos             blur=8    I-AUROC(max)=0.9250 P-AUROC=0.9822 AUPRO=0.8665
+[eval/toothbrush] disc                   blur=0    I-AUROC(max)=0.9000 P-AUROC=0.9726 AUPRO=0.8954
+[eval/toothbrush] disc                   blur=2    I-AUROC(max)=0.9000 P-AUROC=0.9730 AUPRO=0.8952
+[eval/toothbrush] disc                   blur=4    I-AUROC(max)=0.8972 P-AUROC=0.9736 AUPRO=0.8927
+[eval/toothbrush] disc                   blur=8    I-AUROC(max)=0.9083 P-AUROC=0.9750 AUPRO=0.8825
+[eval/toothbrush] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9855 AUPRO=0.8909
+[eval/toothbrush] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9893 AUPRO=0.9481
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/toothbrush] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9897 AUPRO=0.9512
+[eval/toothbrush] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9895 AUPRO=0.9396
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/capsule] latent_cos             blur=0    I-AUROC(max)=0.9713 P-AUROC=0.9513 AUPRO=0.7678
+[eval/capsule] latent_cos             blur=2    I-AUROC(max)=0.9713 P-AUROC=0.9514 AUPRO=0.7675
+[eval/capsule] latent_cos             blur=4    I-AUROC(max)=0.9705 P-AUROC=0.9511 AUPRO=0.7638
+[eval/capsule] latent_cos             blur=8    I-AUROC(max)=0.9709 P-AUROC=0.9486 AUPRO=0.7512
+[eval/capsule] disc                   blur=0    I-AUROC(max)=0.9338 P-AUROC=0.9591 AUPRO=0.9021
+[eval/capsule] disc                   blur=2    I-AUROC(max)=0.9374 P-AUROC=0.9606 AUPRO=0.9025
+[eval/capsule] disc                   blur=4    I-AUROC(max)=0.9378 P-AUROC=0.9625 AUPRO=0.9026
+[eval/capsule] disc                   blur=8    I-AUROC(max)=0.9366 P-AUROC=0.9643 AUPRO=0.8955
+[eval/capsule] fuse_disc              blur=0    I-AUROC(max)=0.9601 P-AUROC=0.9362 AUPRO=0.7162
+[eval/capsule] fuse_disc              blur=2    I-AUROC(max)=0.9661 P-AUROC=0.9408 AUPRO=0.7458
+[eval/capsule] fuse_disc              blur=4    I-AUROC(max)=0.9701 P-AUROC=0.9409 AUPRO=0.7639
+[eval/capsule] fuse_disc              blur=8    I-AUROC(max)=0.9693 P-AUROC=0.9373 AUPRO=0.7689
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/transistor] latent_cos             blur=0    I-AUROC(max)=0.9904 P-AUROC=0.9408 AUPRO=0.8000
+[eval/transistor] latent_cos             blur=2    I-AUROC(max)=0.9908 P-AUROC=0.9416 AUPRO=0.8034
+[eval/transistor] latent_cos             blur=4    I-AUROC(max)=0.9921 P-AUROC=0.9427 AUPRO=0.8065
+[eval/transistor] latent_cos             blur=8    I-AUROC(max)=0.9933 P-AUROC=0.9445 AUPRO=0.8088
+[eval/transistor] disc                   blur=0    I-AUROC(max)=0.9704 P-AUROC=0.8666 AUPRO=0.8120
+[eval/transistor] disc                   blur=2    I-AUROC(max)=0.9704 P-AUROC=0.8703 AUPRO=0.8151
+[eval/transistor] disc                   blur=4    I-AUROC(max)=0.9721 P-AUROC=0.8776 AUPRO=0.8219
+[eval/transistor] disc                   blur=8    I-AUROC(max)=0.9688 P-AUROC=0.8941 AUPRO=0.8383
+[eval/transistor] fuse_disc              blur=0    I-AUROC(max)=0.9892 P-AUROC=0.9222 AUPRO=0.5741
+[eval/transistor] fuse_disc              blur=2    I-AUROC(max)=0.9908 P-AUROC=0.9313 AUPRO=0.6362
+[eval/transistor] fuse_disc              blur=4    I-AUROC(max)=0.9921 P-AUROC=0.9369 AUPRO=0.6604
+[eval/transistor] fuse_disc              blur=8    I-AUROC(max)=0.9925 P-AUROC=0.9424 AUPRO=0.6950
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/carpet] latent_cos             blur=0    I-AUROC(max)=0.9992 P-AUROC=0.9845 AUPRO=0.9392
+[eval/carpet] latent_cos             blur=2    I-AUROC(max)=0.9992 P-AUROC=0.9848 AUPRO=0.9401
+[eval/carpet] latent_cos             blur=4    I-AUROC(max)=0.9992 P-AUROC=0.9856 AUPRO=0.9419
+[eval/carpet] latent_cos             blur=8    I-AUROC(max)=0.9996 P-AUROC=0.9871 AUPRO=0.9433
+[eval/carpet] disc                   blur=0    I-AUROC(max)=0.9675 P-AUROC=0.9931 AUPRO=0.9601
+[eval/carpet] disc                   blur=2    I-AUROC(max)=0.9683 P-AUROC=0.9933 AUPRO=0.9601
+[eval/carpet] disc                   blur=4    I-AUROC(max)=0.9683 P-AUROC=0.9934 AUPRO=0.9592
+[eval/carpet] disc                   blur=8    I-AUROC(max)=0.9675 P-AUROC=0.9931 AUPRO=0.9528
+[eval/carpet] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9894 AUPRO=0.9235
+[eval/carpet] fuse_disc              blur=2    I-AUROC(max)=0.9996 P-AUROC=0.9955 AUPRO=0.9739
+[eval/carpet] fuse_disc              blur=4    I-AUROC(max)=0.9992 P-AUROC=0.9957 AUPRO=0.9727
+[eval/carpet] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9951 AUPRO=0.9652
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/wood] latent_cos             blur=0    I-AUROC(max)=0.9965 P-AUROC=0.9134 AUPRO=0.8967
+[eval/wood] latent_cos             blur=2    I-AUROC(max)=0.9974 P-AUROC=0.9138 AUPRO=0.8967
+[eval/wood] latent_cos             blur=4    I-AUROC(max)=0.9974 P-AUROC=0.9143 AUPRO=0.8952
+[eval/wood] latent_cos             blur=8    I-AUROC(max)=0.9974 P-AUROC=0.9127 AUPRO=0.8836
+[eval/wood] disc                   blur=0    I-AUROC(max)=0.8211 P-AUROC=0.9275 AUPRO=0.8343
+[eval/wood] disc                   blur=2    I-AUROC(max)=0.8149 P-AUROC=0.9282 AUPRO=0.8324
+[eval/wood] disc                   blur=4    I-AUROC(max)=0.8140 P-AUROC=0.9292 AUPRO=0.8249
+[eval/wood] disc                   blur=8    I-AUROC(max)=0.8018 P-AUROC=0.9299 AUPRO=0.7872
+[eval/wood] fuse_disc              blur=0    I-AUROC(max)=0.9807 P-AUROC=0.9495 AUPRO=0.8425
+[eval/wood] fuse_disc              blur=2    I-AUROC(max)=0.9711 P-AUROC=0.9634 AUPRO=0.9270
+[eval/wood] fuse_disc              blur=4    I-AUROC(max)=0.9675 P-AUROC=0.9651 AUPRO=0.9252
+[eval/wood] fuse_disc              blur=8    I-AUROC(max)=0.9553 P-AUROC=0.9646 AUPRO=0.8966
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/grid] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9852 AUPRO=0.9516
+[eval/grid] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9853 AUPRO=0.9520
+[eval/grid] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9854 AUPRO=0.9522
+[eval/grid] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9844 AUPRO=0.9486
+[eval/grid] disc                   blur=0    I-AUROC(max)=0.9841 P-AUROC=0.9852 AUPRO=0.9410
+[eval/grid] disc                   blur=2    I-AUROC(max)=0.9841 P-AUROC=0.9851 AUPRO=0.9405
+[eval/grid] disc                   blur=4    I-AUROC(max)=0.9866 P-AUROC=0.9847 AUPRO=0.9385
+[eval/grid] disc                   blur=8    I-AUROC(max)=0.9833 P-AUROC=0.9823 AUPRO=0.9285
+[eval/grid] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9777 AUPRO=0.9085
+[eval/grid] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9882 AUPRO=0.9540
+[eval/grid] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9882 AUPRO=0.9537
+[eval/grid] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9851 AUPRO=0.9425
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/zipper] latent_cos             blur=0    I-AUROC(max)=0.9997 P-AUROC=0.9639 AUPRO=0.8965
+[eval/zipper] latent_cos             blur=2    I-AUROC(max)=0.9995 P-AUROC=0.9643 AUPRO=0.8970
+[eval/zipper] latent_cos             blur=4    I-AUROC(max)=0.9995 P-AUROC=0.9648 AUPRO=0.8971
+[eval/zipper] latent_cos             blur=8    I-AUROC(max)=0.9995 P-AUROC=0.9640 AUPRO=0.8909
+[eval/zipper] disc                   blur=0    I-AUROC(max)=0.9908 P-AUROC=0.9833 AUPRO=0.9435
+[eval/zipper] disc                   blur=2    I-AUROC(max)=0.9911 P-AUROC=0.9838 AUPRO=0.9442
+[eval/zipper] disc                   blur=4    I-AUROC(max)=0.9916 P-AUROC=0.9844 AUPRO=0.9447
+[eval/zipper] disc                   blur=8    I-AUROC(max)=0.9898 P-AUROC=0.9846 AUPRO=0.9412
+[eval/zipper] fuse_disc              blur=0    I-AUROC(max)=0.9997 P-AUROC=0.9814 AUPRO=0.7812
+[eval/zipper] fuse_disc              blur=2    I-AUROC(max)=0.9997 P-AUROC=0.9918 AUPRO=0.9477
+[eval/zipper] fuse_disc              blur=4    I-AUROC(max)=0.9997 P-AUROC=0.9925 AUPRO=0.9640
+[eval/zipper] fuse_disc              blur=8    I-AUROC(max)=0.9997 P-AUROC=0.9921 AUPRO=0.9659
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/hazelnut] latent_cos             blur=0    I-AUROC(max)=0.9957 P-AUROC=0.9910 AUPRO=0.9442
+[eval/hazelnut] latent_cos             blur=2    I-AUROC(max)=0.9954 P-AUROC=0.9910 AUPRO=0.9449
+[eval/hazelnut] latent_cos             blur=4    I-AUROC(max)=0.9950 P-AUROC=0.9911 AUPRO=0.9442
+[eval/hazelnut] latent_cos             blur=8    I-AUROC(max)=0.9929 P-AUROC=0.9911 AUPRO=0.9388
+[eval/hazelnut] disc                   blur=0    I-AUROC(max)=0.9921 P-AUROC=0.9936 AUPRO=0.9570
+[eval/hazelnut] disc                   blur=2    I-AUROC(max)=0.9921 P-AUROC=0.9937 AUPRO=0.9593
+[eval/hazelnut] disc                   blur=4    I-AUROC(max)=0.9914 P-AUROC=0.9938 AUPRO=0.9625
+[eval/hazelnut] disc                   blur=8    I-AUROC(max)=0.9882 P-AUROC=0.9938 AUPRO=0.9622
+[eval/hazelnut] fuse_disc              blur=0    I-AUROC(max)=0.9975 P-AUROC=0.9961 AUPRO=0.9074
+[eval/hazelnut] fuse_disc              blur=2    I-AUROC(max)=0.9996 P-AUROC=0.9970 AUPRO=0.9456
+[eval/hazelnut] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9966 AUPRO=0.9570
+[eval/hazelnut] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9952 AUPRO=0.9594
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/leather] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9680 AUPRO=0.9445
+[eval/leather] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9680 AUPRO=0.9442
+[eval/leather] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9678 AUPRO=0.9429
+[eval/leather] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9654 AUPRO=0.9357
+[eval/leather] disc                   blur=0    I-AUROC(max)=0.9922 P-AUROC=0.9813 AUPRO=0.9506
+[eval/leather] disc                   blur=2    I-AUROC(max)=0.9929 P-AUROC=0.9815 AUPRO=0.9506
+[eval/leather] disc                   blur=4    I-AUROC(max)=0.9925 P-AUROC=0.9816 AUPRO=0.9501
+[eval/leather] disc                   blur=8    I-AUROC(max)=0.9925 P-AUROC=0.9810 AUPRO=0.9463
+[eval/leather] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9827 AUPRO=0.9428
+[eval/leather] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9901 AUPRO=0.9741
+[eval/leather] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9902 AUPRO=0.9744
+[eval/leather] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9887 AUPRO=0.9683
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/metal_nut] latent_cos             blur=0    I-AUROC(max)=1.0000 P-AUROC=0.8840 AUPRO=0.8839
+[eval/metal_nut] latent_cos             blur=2    I-AUROC(max)=1.0000 P-AUROC=0.8852 AUPRO=0.8845
+[eval/metal_nut] latent_cos             blur=4    I-AUROC(max)=1.0000 P-AUROC=0.8871 AUPRO=0.8846
+[eval/metal_nut] latent_cos             blur=8    I-AUROC(max)=1.0000 P-AUROC=0.8883 AUPRO=0.8800
+[eval/metal_nut] disc                   blur=0    I-AUROC(max)=1.0000 P-AUROC=0.7340 AUPRO=0.8711
+[eval/metal_nut] disc                   blur=2    I-AUROC(max)=1.0000 P-AUROC=0.7366 AUPRO=0.8717
+[eval/metal_nut] disc                   blur=4    I-AUROC(max)=1.0000 P-AUROC=0.7428 AUPRO=0.8725
+[eval/metal_nut] disc                   blur=8    I-AUROC(max)=1.0000 P-AUROC=0.7601 AUPRO=0.8728
+[eval/metal_nut] fuse_disc              blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9317 AUPRO=0.8229
+[eval/metal_nut] fuse_disc              blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9413 AUPRO=0.8859
+[eval/metal_nut] fuse_disc              blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9423 AUPRO=0.8968
+[eval/metal_nut] fuse_disc              blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9354 AUPRO=0.9014
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/results.csv (12 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed0/J5_scratch_lr1e4/report.md
