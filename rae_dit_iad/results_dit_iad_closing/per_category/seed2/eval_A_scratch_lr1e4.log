@@ -1,0 +1,1296 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9962 P-AUROC=0.9504 AUPRO=0.8619 (0.120s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9958 P-AUROC=0.9517 AUPRO=0.8647 (0.120s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9942 P-AUROC=0.9547 AUPRO=0.8703 (0.120s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9925 P-AUROC=0.9606 AUPRO=0.8774 (0.120s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9883 P-AUROC=0.9482 AUPRO=0.8968 (0.106s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9921 P-AUROC=0.9499 AUPRO=0.8992 (0.106s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9925 P-AUROC=0.9536 AUPRO=0.9038 (0.106s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9929 P-AUROC=0.9613 AUPRO=0.9092 (0.106s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9950 P-AUROC=0.9508 AUPRO=0.8637 (0.224s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9954 P-AUROC=0.9521 AUPRO=0.8664 (0.224s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9958 P-AUROC=0.9550 AUPRO=0.8717 (0.224s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9933 P-AUROC=0.9607 AUPRO=0.8783 (0.224s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9954 P-AUROC=0.9503 AUPRO=0.9018 (0.227s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9962 P-AUROC=0.9519 AUPRO=0.9037 (0.227s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9954 P-AUROC=0.9554 AUPRO=0.9075 (0.227s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9971 P-AUROC=0.9623 AUPRO=0.9114 (0.227s/img)
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/transistor] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9838 I-AUROC(mean)=0.9087 P-AUROC=0.9453 AUPRO=0.7962
+[eval/transistor] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9825 I-AUROC(mean)=0.9087 P-AUROC=0.9465 AUPRO=0.7994
+[eval/transistor] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9854 I-AUROC(mean)=0.9087 P-AUROC=0.9491 AUPRO=0.8067
+[eval/transistor] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9837 I-AUROC(mean)=0.9087 P-AUROC=0.9544 AUPRO=0.8183
+[eval/transistor] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9233 P-AUROC=0.9593 AUPRO=0.8233
+[eval/transistor] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9233 P-AUROC=0.9599 AUPRO=0.8255
+[eval/transistor] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9233 P-AUROC=0.9612 AUPRO=0.8296
+[eval/transistor] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9913 I-AUROC(mean)=0.9233 P-AUROC=0.9635 AUPRO=0.8335
+[eval/transistor] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9812 I-AUROC(mean)=0.9071 P-AUROC=0.9481 AUPRO=0.8272
+[eval/transistor] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9829 I-AUROC(mean)=0.9071 P-AUROC=0.9493 AUPRO=0.8300
+[eval/transistor] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9821 I-AUROC(mean)=0.9071 P-AUROC=0.9519 AUPRO=0.8360
+[eval/transistor] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9788 I-AUROC(mean)=0.9071 P-AUROC=0.9572 AUPRO=0.8449
+[eval/transistor] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9204 P-AUROC=0.9628 AUPRO=0.8614
+[eval/transistor] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9896 I-AUROC(mean)=0.9204 P-AUROC=0.9633 AUPRO=0.8627
+[eval/transistor] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9892 I-AUROC(mean)=0.9204 P-AUROC=0.9645 AUPRO=0.8649
+[eval/transistor] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9896 I-AUROC(mean)=0.9204 P-AUROC=0.9666 AUPRO=0.8651
+[eval/transistor] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9875 I-AUROC(mean)=0.9150 P-AUROC=0.9486 AUPRO=0.8622
+[eval/transistor] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9817 I-AUROC(mean)=0.9150 P-AUROC=0.9498 AUPRO=0.8645
+[eval/transistor] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9779 I-AUROC(mean)=0.9150 P-AUROC=0.9525 AUPRO=0.8689
+[eval/transistor] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9742 I-AUROC(mean)=0.9150 P-AUROC=0.9580 AUPRO=0.8742
+[eval/transistor] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9912 I-AUROC(mean)=0.9375 P-AUROC=0.9650 AUPRO=0.8930
+[eval/transistor] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9375 P-AUROC=0.9655 AUPRO=0.8938
+[eval/transistor] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9375 P-AUROC=0.9667 AUPRO=0.8950
+[eval/transistor] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9892 I-AUROC(mean)=0.9375 P-AUROC=0.9687 AUPRO=0.8930
+[eval/transistor] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9883 I-AUROC(mean)=0.9267 P-AUROC=0.9473 AUPRO=0.8949
+[eval/transistor] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9854 I-AUROC(mean)=0.9267 P-AUROC=0.9489 AUPRO=0.8966
+[eval/transistor] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9812 I-AUROC(mean)=0.9267 P-AUROC=0.9522 AUPRO=0.8999
+[eval/transistor] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9817 I-AUROC(mean)=0.9267 P-AUROC=0.9592 AUPRO=0.9031
+[eval/transistor] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9912 I-AUROC(mean)=0.9442 P-AUROC=0.9675 AUPRO=0.9202
+[eval/transistor] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9917 I-AUROC(mean)=0.9442 P-AUROC=0.9682 AUPRO=0.9207
+[eval/transistor] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9917 I-AUROC(mean)=0.9442 P-AUROC=0.9697 AUPRO=0.9212
+[eval/transistor] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9912 I-AUROC(mean)=0.9442 P-AUROC=0.9720 AUPRO=0.9185
+[eval/transistor] fm_err        t=0.9  blur=0    I-AUROC(max)=0.8821 I-AUROC(mean)=0.9313 P-AUROC=0.9384 AUPRO=0.8813
+[eval/transistor] fm_err        t=0.9  blur=2    I-AUROC(max)=0.8825 I-AUROC(mean)=0.9313 P-AUROC=0.9408 AUPRO=0.8848
+[eval/transistor] fm_err        t=0.9  blur=4    I-AUROC(max)=0.8763 I-AUROC(mean)=0.9313 P-AUROC=0.9462 AUPRO=0.8925
+[eval/transistor] fm_err        t=0.9  blur=8    I-AUROC(max)=0.8867 I-AUROC(mean)=0.9313 P-AUROC=0.9581 AUPRO=0.9050
+[eval/transistor] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9708 I-AUROC(mean)=0.8808 P-AUROC=0.9593 AUPRO=0.9065
+[eval/transistor] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9762 I-AUROC(mean)=0.8808 P-AUROC=0.9610 AUPRO=0.9086
+[eval/transistor] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9783 I-AUROC(mean)=0.8808 P-AUROC=0.9647 AUPRO=0.9120
+[eval/transistor] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9808 I-AUROC(mean)=0.8808 P-AUROC=0.9708 AUPRO=0.9135
+[eval/transistor] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9838 I-AUROC(mean)=0.9096 P-AUROC=0.9471 AUPRO=0.8157
+[eval/transistor] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9842 I-AUROC(mean)=0.9096 P-AUROC=0.9482 AUPRO=0.8186
+[eval/transistor] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9842 I-AUROC(mean)=0.9096 P-AUROC=0.9508 AUPRO=0.8248
+[eval/transistor] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9825 I-AUROC(mean)=0.9096 P-AUROC=0.9559 AUPRO=0.8340
+[eval/transistor] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9867 I-AUROC(mean)=0.9167 P-AUROC=0.9526 AUPRO=0.8769
+[eval/transistor] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9838 I-AUROC(mean)=0.9167 P-AUROC=0.9538 AUPRO=0.8788
+[eval/transistor] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9808 I-AUROC(mean)=0.9167 P-AUROC=0.9565 AUPRO=0.8826
+[eval/transistor] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9779 I-AUROC(mean)=0.9167 P-AUROC=0.9619 AUPRO=0.8868
+[eval/transistor] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9242 P-AUROC=0.9615 AUPRO=0.8461
+[eval/transistor] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9896 I-AUROC(mean)=0.9242 P-AUROC=0.9620 AUPRO=0.8476
+[eval/transistor] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9900 I-AUROC(mean)=0.9242 P-AUROC=0.9632 AUPRO=0.8502
+[eval/transistor] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9908 I-AUROC(mean)=0.9242 P-AUROC=0.9652 AUPRO=0.8512
+[eval/transistor] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9954 I-AUROC(mean)=0.9275 P-AUROC=0.9697 AUPRO=0.9054
+[eval/transistor] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9958 I-AUROC(mean)=0.9275 P-AUROC=0.9701 AUPRO=0.9058
+[eval/transistor] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9967 I-AUROC(mean)=0.9275 P-AUROC=0.9710 AUPRO=0.9061
+[eval/transistor] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9979 I-AUROC(mean)=0.9275 P-AUROC=0.9722 AUPRO=0.9023
+[eval/transistor] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.4721 I-AUROC(mean)=0.4604 P-AUROC=0.3738 AUPRO=0.1606
+[eval/transistor] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.4679 I-AUROC(mean)=0.4604 P-AUROC=0.3713 AUPRO=0.1613
+[eval/transistor] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.4762 I-AUROC(mean)=0.4604 P-AUROC=0.3646 AUPRO=0.1631
+[eval/transistor] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.5154 I-AUROC(mean)=0.4604 P-AUROC=0.3455 AUPRO=0.1621
+[eval/transistor] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.5208 I-AUROC(mean)=0.4787 P-AUROC=0.3800 AUPRO=0.2017
+[eval/transistor] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.4708 I-AUROC(mean)=0.4787 P-AUROC=0.3772 AUPRO=0.2028
+[eval/transistor] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.4446 I-AUROC(mean)=0.4787 P-AUROC=0.3699 AUPRO=0.2052
+[eval/transistor] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.4408 I-AUROC(mean)=0.4787 P-AUROC=0.3490 AUPRO=0.2056
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (0 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/wood] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9886 P-AUROC=0.9199 AUPRO=0.8926 (0.116s/img)
+[eval/wood] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9886 P-AUROC=0.9204 AUPRO=0.8926 (0.116s/img)
+[eval/wood] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9912 P-AUROC=0.9209 AUPRO=0.8912 (0.116s/img)
+[eval/wood] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9904 P-AUROC=0.9194 AUPRO=0.8794 (0.116s/img)
+[eval/wood] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9868 P-AUROC=0.9227 AUPRO=0.9011 (0.103s/img)
+[eval/wood] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9895 P-AUROC=0.9233 AUPRO=0.9013 (0.103s/img)
+[eval/wood] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9904 P-AUROC=0.9240 AUPRO=0.9005 (0.103s/img)
+[eval/wood] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9895 P-AUROC=0.9233 AUPRO=0.8905 (0.103s/img)
+[eval/wood] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9886 P-AUROC=0.9206 AUPRO=0.8938 (0.225s/img)
+[eval/wood] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9886 P-AUROC=0.9212 AUPRO=0.8937 (0.225s/img)
+[eval/wood] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9895 P-AUROC=0.9216 AUPRO=0.8923 (0.225s/img)
+[eval/wood] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9904 P-AUROC=0.9200 AUPRO=0.8804 (0.225s/img)
+[eval/wood] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9868 P-AUROC=0.9236 AUPRO=0.9033 (0.224s/img)
+[eval/wood] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9886 P-AUROC=0.9242 AUPRO=0.9034 (0.224s/img)
+[eval/wood] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9904 P-AUROC=0.9248 AUPRO=0.9024 (0.224s/img)
+[eval/wood] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9912 P-AUROC=0.9239 AUPRO=0.8920 (0.224s/img)
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/wood] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9860 I-AUROC(mean)=0.9096 P-AUROC=0.9148 AUPRO=0.8787
+[eval/wood] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9842 I-AUROC(mean)=0.9096 P-AUROC=0.9154 AUPRO=0.8787
+[eval/wood] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9860 I-AUROC(mean)=0.9096 P-AUROC=0.9162 AUPRO=0.8770
+[eval/wood] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9868 I-AUROC(mean)=0.9096 P-AUROC=0.9151 AUPRO=0.8629
+[eval/wood] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9860 I-AUROC(mean)=0.9228 P-AUROC=0.9123 AUPRO=0.8805
+[eval/wood] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9868 I-AUROC(mean)=0.9228 P-AUROC=0.9130 AUPRO=0.8804
+[eval/wood] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9868 I-AUROC(mean)=0.9228 P-AUROC=0.9139 AUPRO=0.8787
+[eval/wood] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9228 P-AUROC=0.9130 AUPRO=0.8649
+[eval/wood] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9877 I-AUROC(mean)=0.9211 P-AUROC=0.9161 AUPRO=0.8870
+[eval/wood] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9211 P-AUROC=0.9167 AUPRO=0.8870
+[eval/wood] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9211 P-AUROC=0.9173 AUPRO=0.8855
+[eval/wood] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9211 P-AUROC=0.9160 AUPRO=0.8729
+[eval/wood] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9263 P-AUROC=0.9132 AUPRO=0.8873
+[eval/wood] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9263 P-AUROC=0.9138 AUPRO=0.8873
+[eval/wood] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9263 P-AUROC=0.9146 AUPRO=0.8858
+[eval/wood] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9921 I-AUROC(mean)=0.9263 P-AUROC=0.9135 AUPRO=0.8735
+[eval/wood] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9211 P-AUROC=0.9189 AUPRO=0.8928
+[eval/wood] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9211 P-AUROC=0.9194 AUPRO=0.8929
+[eval/wood] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9211 P-AUROC=0.9201 AUPRO=0.8917
+[eval/wood] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9211 P-AUROC=0.9190 AUPRO=0.8799
+[eval/wood] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9289 P-AUROC=0.9163 AUPRO=0.8934
+[eval/wood] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9289 P-AUROC=0.9170 AUPRO=0.8934
+[eval/wood] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9912 I-AUROC(mean)=0.9289 P-AUROC=0.9177 AUPRO=0.8921
+[eval/wood] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9930 I-AUROC(mean)=0.9289 P-AUROC=0.9169 AUPRO=0.8811
+[eval/wood] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9175 P-AUROC=0.9224 AUPRO=0.9024
+[eval/wood] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9175 P-AUROC=0.9231 AUPRO=0.9027
+[eval/wood] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9175 P-AUROC=0.9240 AUPRO=0.9019
+[eval/wood] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9175 P-AUROC=0.9236 AUPRO=0.8920
+[eval/wood] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9386 P-AUROC=0.9167 AUPRO=0.9009
+[eval/wood] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9386 P-AUROC=0.9174 AUPRO=0.9011
+[eval/wood] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9386 P-AUROC=0.9183 AUPRO=0.9007
+[eval/wood] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9939 I-AUROC(mean)=0.9386 P-AUROC=0.9183 AUPRO=0.8923
+[eval/wood] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9430 I-AUROC(mean)=0.9079 P-AUROC=0.9169 AUPRO=0.9117
+[eval/wood] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9535 I-AUROC(mean)=0.9079 P-AUROC=0.9178 AUPRO=0.9122
+[eval/wood] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9693 I-AUROC(mean)=0.9079 P-AUROC=0.9191 AUPRO=0.9126
+[eval/wood] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9860 I-AUROC(mean)=0.9079 P-AUROC=0.9202 AUPRO=0.9065
+[eval/wood] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9465 P-AUROC=0.8979 AUPRO=0.8749
+[eval/wood] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9912 I-AUROC(mean)=0.9465 P-AUROC=0.8991 AUPRO=0.8750
+[eval/wood] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9921 I-AUROC(mean)=0.9465 P-AUROC=0.9014 AUPRO=0.8735
+[eval/wood] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9947 I-AUROC(mean)=0.9465 P-AUROC=0.9020 AUPRO=0.8604
+[eval/wood] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9860 I-AUROC(mean)=0.9132 P-AUROC=0.9158 AUPRO=0.8825
+[eval/wood] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9877 I-AUROC(mean)=0.9132 P-AUROC=0.9164 AUPRO=0.8824
+[eval/wood] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9868 I-AUROC(mean)=0.9132 P-AUROC=0.9171 AUPRO=0.8808
+[eval/wood] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9877 I-AUROC(mean)=0.9132 P-AUROC=0.9160 AUPRO=0.8673
+[eval/wood] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9202 P-AUROC=0.9190 AUPRO=0.8946
+[eval/wood] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9202 P-AUROC=0.9196 AUPRO=0.8947
+[eval/wood] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9895 I-AUROC(mean)=0.9202 P-AUROC=0.9203 AUPRO=0.8934
+[eval/wood] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9912 I-AUROC(mean)=0.9202 P-AUROC=0.9193 AUPRO=0.8816
+[eval/wood] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9860 I-AUROC(mean)=0.9237 P-AUROC=0.9132 AUPRO=0.8837
+[eval/wood] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9877 I-AUROC(mean)=0.9237 P-AUROC=0.9138 AUPRO=0.8836
+[eval/wood] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9877 I-AUROC(mean)=0.9237 P-AUROC=0.9147 AUPRO=0.8821
+[eval/wood] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9237 P-AUROC=0.9137 AUPRO=0.8688
+[eval/wood] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9886 I-AUROC(mean)=0.9289 P-AUROC=0.9150 AUPRO=0.8927
+[eval/wood] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9904 I-AUROC(mean)=0.9289 P-AUROC=0.9157 AUPRO=0.8927
+[eval/wood] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9921 I-AUROC(mean)=0.9289 P-AUROC=0.9165 AUPRO=0.8913
+[eval/wood] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9939 I-AUROC(mean)=0.9289 P-AUROC=0.9157 AUPRO=0.8796
+[eval/wood] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.4509 I-AUROC(mean)=0.5404 P-AUROC=0.6104 AUPRO=0.2086
+[eval/wood] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.4386 I-AUROC(mean)=0.5404 P-AUROC=0.6118 AUPRO=0.2092
+[eval/wood] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.4175 I-AUROC(mean)=0.5404 P-AUROC=0.6150 AUPRO=0.2096
+[eval/wood] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.3956 I-AUROC(mean)=0.5404 P-AUROC=0.6208 AUPRO=0.2068
+[eval/wood] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.4684 I-AUROC(mean)=0.5404 P-AUROC=0.6701 AUPRO=0.3537
+[eval/wood] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.4553 I-AUROC(mean)=0.5404 P-AUROC=0.6711 AUPRO=0.3542
+[eval/wood] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.4614 I-AUROC(mean)=0.5404 P-AUROC=0.6733 AUPRO=0.3540
+[eval/wood] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.4535 I-AUROC(mean)=0.5404 P-AUROC=0.6749 AUPRO=0.3436
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/pill] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9594 P-AUROC=0.9543 AUPRO=0.9423 (0.094s/img)
+[eval/pill] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9634 P-AUROC=0.9573 AUPRO=0.9429 (0.094s/img)
+[eval/pill] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9634 P-AUROC=0.9625 AUPRO=0.9431 (0.094s/img)
+[eval/pill] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9667 P-AUROC=0.9713 AUPRO=0.9347 (0.094s/img)
+[eval/pill] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9544 P-AUROC=0.9425 AUPRO=0.9411 (0.087s/img)
+[eval/pill] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9607 P-AUROC=0.9465 AUPRO=0.9421 (0.087s/img)
+[eval/pill] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9648 P-AUROC=0.9537 AUPRO=0.9435 (0.087s/img)
+[eval/pill] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9692 P-AUROC=0.9666 AUPRO=0.9388 (0.087s/img)
+[eval/pill] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9604 P-AUROC=0.9547 AUPRO=0.9429 (0.215s/img)
+[eval/pill] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9640 P-AUROC=0.9576 AUPRO=0.9434 (0.215s/img)
+[eval/pill] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9662 P-AUROC=0.9628 AUPRO=0.9435 (0.215s/img)
+[eval/pill] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9694 P-AUROC=0.9715 AUPRO=0.9351 (0.215s/img)
+[eval/pill] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9580 P-AUROC=0.9438 AUPRO=0.9431 (0.216s/img)
+[eval/pill] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9604 P-AUROC=0.9477 AUPRO=0.9439 (0.216s/img)
+[eval/pill] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9662 P-AUROC=0.9547 AUPRO=0.9450 (0.216s/img)
+[eval/pill] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9714 P-AUROC=0.9671 AUPRO=0.9396 (0.216s/img)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/bottle] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9838 AUPRO=0.9333 (0.092s/img)
+[eval/bottle] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9838 AUPRO=0.9328 (0.092s/img)
+[eval/bottle] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9838 AUPRO=0.9307 (0.092s/img)
+[eval/bottle] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9831 AUPRO=0.9192 (0.092s/img)
+[eval/bottle] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9844 AUPRO=0.9425 (0.084s/img)
+[eval/bottle] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9845 AUPRO=0.9424 (0.084s/img)
+[eval/bottle] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9846 AUPRO=0.9410 (0.084s/img)
+[eval/bottle] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9842 AUPRO=0.9316 (0.084s/img)
+[eval/bottle] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9838 AUPRO=0.9333 (0.209s/img)
+[eval/bottle] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9839 AUPRO=0.9328 (0.209s/img)
+[eval/bottle] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9839 AUPRO=0.9306 (0.209s/img)
+[eval/bottle] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9831 AUPRO=0.9190 (0.209s/img)
+[eval/bottle] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9844 AUPRO=0.9418 (0.208s/img)
+[eval/bottle] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9845 AUPRO=0.9416 (0.208s/img)
+[eval/bottle] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9846 AUPRO=0.9401 (0.208s/img)
+[eval/bottle] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9841 AUPRO=0.9302 (0.208s/img)
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/pill] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9370 I-AUROC(mean)=0.9089 P-AUROC=0.9605 AUPRO=0.9216
+[eval/pill] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9411 I-AUROC(mean)=0.9089 P-AUROC=0.9623 AUPRO=0.9212
+[eval/pill] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9457 I-AUROC(mean)=0.9089 P-AUROC=0.9655 AUPRO=0.9188
+[eval/pill] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9569 I-AUROC(mean)=0.9089 P-AUROC=0.9705 AUPRO=0.9010
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/bottle] fm_err        t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9740 AUPRO=0.8679
+[eval/pill] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9381 I-AUROC(mean)=0.9242 P-AUROC=0.9632 AUPRO=0.9185
+[eval/bottle] fm_err        t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9741 AUPRO=0.8673
+[eval/bottle] fm_err        t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9742 AUPRO=0.8648
+[eval/pill] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9414 I-AUROC(mean)=0.9242 P-AUROC=0.9646 AUPRO=0.9178
+[eval/bottle] fm_err        t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9730 AUPRO=0.8502
+[eval/bottle] fm_ratio      t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9725 AUPRO=0.8550
+[eval/pill] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9460 I-AUROC(mean)=0.9242 P-AUROC=0.9672 AUPRO=0.9146
+[eval/bottle] fm_ratio      t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9726 AUPRO=0.8543
+[eval/bottle] fm_ratio      t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9726 AUPRO=0.8515
+[eval/bottle] fm_ratio      t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9713 AUPRO=0.8365
+[eval/pill] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9525 I-AUROC(mean)=0.9242 P-AUROC=0.9711 AUPRO=0.8947
+[eval/bottle] fm_err        t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9807 AUPRO=0.9078
+[eval/bottle] fm_err        t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9808 AUPRO=0.9071
+[eval/pill] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9375 I-AUROC(mean)=0.9203 P-AUROC=0.9586 AUPRO=0.9309
+[eval/bottle] fm_err        t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9808 AUPRO=0.9050
+[eval/bottle] fm_err        t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9798 AUPRO=0.8936
+[eval/bottle] fm_ratio      t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9803 AUPRO=0.9004
+[eval/pill] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9424 I-AUROC(mean)=0.9203 P-AUROC=0.9607 AUPRO=0.9309
+[eval/bottle] fm_ratio      t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9803 AUPRO=0.8997
+[eval/bottle] fm_ratio      t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9803 AUPRO=0.8971
+[eval/pill] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9501 I-AUROC(mean)=0.9203 P-AUROC=0.9646 AUPRO=0.9293
+[eval/bottle] fm_ratio      t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9792 AUPRO=0.8837
+[eval/bottle] fm_err        t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9823 AUPRO=0.9236
+[eval/pill] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9577 I-AUROC(mean)=0.9203 P-AUROC=0.9708 AUPRO=0.9148
+[eval/bottle] fm_err        t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9823 AUPRO=0.9231
+[eval/bottle] fm_err        t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9823 AUPRO=0.9206
+[eval/bottle] fm_err        t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9816 AUPRO=0.9093
+[eval/pill] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9452 I-AUROC(mean)=0.9337 P-AUROC=0.9617 AUPRO=0.9269
+[eval/bottle] fm_ratio      t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9820 AUPRO=0.9157
+[eval/bottle] fm_ratio      t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9821 AUPRO=0.9152
+[eval/pill] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9471 I-AUROC(mean)=0.9337 P-AUROC=0.9635 AUPRO=0.9265
+[eval/bottle] fm_ratio      t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9820 AUPRO=0.9131
+[eval/bottle] fm_ratio      t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9811 AUPRO=0.9018
+[eval/pill] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9509 I-AUROC(mean)=0.9337 P-AUROC=0.9665 AUPRO=0.9242
+[eval/bottle] fm_err        t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9830 AUPRO=0.9337
+[eval/bottle] fm_err        t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9831 AUPRO=0.9333
+[eval/bottle] fm_err        t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9832 AUPRO=0.9316
+[eval/pill] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9555 I-AUROC(mean)=0.9337 P-AUROC=0.9714 AUPRO=0.9070
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/bottle] fm_err        t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9827 AUPRO=0.9206
+[eval/bottle] fm_ratio      t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9824 AUPRO=0.9207
+[eval/pill] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9441 I-AUROC(mean)=0.9370 P-AUROC=0.9564 AUPRO=0.9371
+[eval/bottle] fm_ratio      t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9825 AUPRO=0.9202
+[eval/bottle] fm_ratio      t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9825 AUPRO=0.9185
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/grid] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9846 AUPRO=0.9397 (0.085s/img)
+[eval/pill] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9506 I-AUROC(mean)=0.9370 P-AUROC=0.9591 AUPRO=0.9373
+[eval/bottle] fm_ratio      t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9818 AUPRO=0.9088
+[eval/grid] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9848 AUPRO=0.9402 (0.085s/img)
+[eval/bottle] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9794 I-AUROC(mean)=1.0000 P-AUROC=0.9830 AUPRO=0.9525
+[eval/grid] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9849 AUPRO=0.9408 (0.085s/img)
+[eval/bottle] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9841 I-AUROC(mean)=1.0000 P-AUROC=0.9833 AUPRO=0.9530
+[eval/grid] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9839 AUPRO=0.9374 (0.085s/img)
+[eval/pill] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9572 I-AUROC(mean)=0.9370 P-AUROC=0.9637 AUPRO=0.9367
+[eval/bottle] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9921 I-AUROC(mean)=1.0000 P-AUROC=0.9837 AUPRO=0.9534
+[eval/grid] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9860 AUPRO=0.9449 (0.078s/img)
+[eval/bottle] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9984 I-AUROC(mean)=1.0000 P-AUROC=0.9839 AUPRO=0.9498
+[eval/grid] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9861 AUPRO=0.9453 (0.078s/img)
+[eval/pill] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9624 I-AUROC(mean)=0.9370 P-AUROC=0.9713 AUPRO=0.9255
+[eval/bottle] fm_ratio      t=0.9  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9976 P-AUROC=0.9835 AUPRO=0.9393
+[eval/grid] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9863 AUPRO=0.9459 (0.078s/img)
+[eval/bottle] fm_ratio      t=0.9  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9976 P-AUROC=0.9837 AUPRO=0.9393
+[eval/grid] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9854 AUPRO=0.9430 (0.078s/img)
+[eval/bottle] fm_ratio      t=0.9  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9976 P-AUROC=0.9839 AUPRO=0.9383
+[eval/pill] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9495 I-AUROC(mean)=0.9444 P-AUROC=0.9574 AUPRO=0.9311
+[eval/bottle] fm_ratio      t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9976 P-AUROC=0.9835 AUPRO=0.9274
+[eval/bottle] fm_err_lw     t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9765 AUPRO=0.8826
+[eval/grid] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9846 AUPRO=0.9400 (0.200s/img)
+[eval/pill] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9509 I-AUROC(mean)=0.9444 P-AUROC=0.9598 AUPRO=0.9310
+[eval/bottle] fm_err_lw     t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9766 AUPRO=0.8820
+[eval/grid] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9847 AUPRO=0.9405 (0.200s/img)
+[eval/bottle] fm_err_lw     t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9767 AUPRO=0.8795
+[eval/grid] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9849 AUPRO=0.9411 (0.200s/img)
+[eval/pill] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9528 I-AUROC(mean)=0.9444 P-AUROC=0.9639 AUPRO=0.9295
+[eval/bottle] fm_err_lw     t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9756 AUPRO=0.8658
+[eval/grid] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9839 AUPRO=0.9376 (0.200s/img)
+[eval/bottle] fm_err_avg    t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9812 AUPRO=0.9179
+[eval/bottle] fm_err_avg    t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9812 AUPRO=0.9173
+[eval/pill] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9594 I-AUROC(mean)=0.9444 P-AUROC=0.9706 AUPRO=0.9152
+[eval/bottle] fm_err_avg    t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9813 AUPRO=0.9145
+[eval/grid] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9861 AUPRO=0.9450 (0.200s/img)
+[eval/grid] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9862 AUPRO=0.9454 (0.200s/img)
+[eval/bottle] fm_err_avg    t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9804 AUPRO=0.9018
+[eval/pill] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9441 I-AUROC(mean)=0.9457 P-AUROC=0.9461 AUPRO=0.9383
+[eval/grid] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9863 AUPRO=0.9460 (0.200s/img)
+[eval/bottle] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9754 AUPRO=0.8703
+[eval/grid] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9853 AUPRO=0.9428 (0.200s/img)
+[eval/bottle] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9754 AUPRO=0.8695
+[eval/bottle] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9754 AUPRO=0.8666
+[eval/pill] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9514 I-AUROC(mean)=0.9457 P-AUROC=0.9497 AUPRO=0.9388
+[eval/bottle] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9741 AUPRO=0.8518
+[eval/bottle] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9805 AUPRO=0.9029
+[eval/pill] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9585 I-AUROC(mean)=0.9457 P-AUROC=0.9563 AUPRO=0.9393
+[eval/bottle] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9805 AUPRO=0.9022
+[eval/bottle] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9805 AUPRO=0.8996
+[eval/bottle] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9794 AUPRO=0.8861
+[eval/pill] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9684 I-AUROC(mean)=0.9457 P-AUROC=0.9676 AUPRO=0.9316
+[eval/bottle] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.7659 I-AUROC(mean)=0.9484 P-AUROC=0.8119 AUPRO=0.5686
+[eval/bottle] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.8032 I-AUROC(mean)=0.9484 P-AUROC=0.8152 AUPRO=0.5774
+[eval/pill] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9422 I-AUROC(mean)=0.9454 P-AUROC=0.9436 AUPRO=0.9210
+[eval/bottle] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.8405 I-AUROC(mean)=0.9484 P-AUROC=0.8235 AUPRO=0.6011
+[eval/bottle] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.8524 I-AUROC(mean)=0.9484 P-AUROC=0.8435 AUPRO=0.6631
+[eval/bottle] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.7286 I-AUROC(mean)=0.9317 P-AUROC=0.8564 AUPRO=0.6897
+[eval/pill] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9444 I-AUROC(mean)=0.9454 P-AUROC=0.9470 AUPRO=0.9210
+[eval/bottle] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.7595 I-AUROC(mean)=0.9317 P-AUROC=0.8588 AUPRO=0.6965
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/grid] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9891 P-AUROC=0.9803 AUPRO=0.9238
+[eval/bottle] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.8198 I-AUROC(mean)=0.9317 P-AUROC=0.8651 AUPRO=0.7143
+[eval/pill] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9482 I-AUROC(mean)=0.9454 P-AUROC=0.9532 AUPRO=0.9199
+[eval/grid] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9891 P-AUROC=0.9805 AUPRO=0.9245
+[eval/bottle] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.8698 I-AUROC(mean)=0.9317 P-AUROC=0.8806 AUPRO=0.7561
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/grid] fm_err        t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9891 P-AUROC=0.9807 AUPRO=0.9257
+[eval/pill] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9569 I-AUROC(mean)=0.9454 P-AUROC=0.9642 AUPRO=0.9068
+[eval/grid] fm_err        t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9891 P-AUROC=0.9796 AUPRO=0.9221
+[eval/grid] fm_ratio      t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9883 P-AUROC=0.9795 AUPRO=0.9206
+[eval/pill] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9468 I-AUROC(mean)=0.9703 P-AUROC=0.8897 AUPRO=0.9187
+[eval/grid] fm_ratio      t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9883 P-AUROC=0.9796 AUPRO=0.9212
+[eval/grid] fm_ratio      t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9883 P-AUROC=0.9797 AUPRO=0.9218
+[eval/grid] fm_ratio      t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9883 P-AUROC=0.9782 AUPRO=0.9171
+[eval/pill] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9550 I-AUROC(mean)=0.9703 P-AUROC=0.8944 AUPRO=0.9209
+[eval/grid] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9916 P-AUROC=0.9826 AUPRO=0.9331
+[eval/grid] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9916 P-AUROC=0.9827 AUPRO=0.9337
+[eval/pill] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9588 I-AUROC(mean)=0.9703 P-AUROC=0.9052 AUPRO=0.9258
+[eval/grid] fm_err        t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9916 P-AUROC=0.9829 AUPRO=0.9347
+[eval/grid] fm_err        t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9916 P-AUROC=0.9819 AUPRO=0.9311
+[eval/pill] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9637 I-AUROC(mean)=0.9703 P-AUROC=0.9295 AUPRO=0.9298
+[eval/grid] fm_ratio      t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9820 AUPRO=0.9296
+[eval/grid] fm_ratio      t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9821 AUPRO=0.9301
+[eval/pill] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9291 I-AUROC(mean)=0.9498 P-AUROC=0.8774 AUPRO=0.7820
+[eval/grid] fm_ratio      t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9822 AUPRO=0.9307
+[eval/pill] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9332 I-AUROC(mean)=0.9498 P-AUROC=0.8808 AUPRO=0.7807
+[eval/grid] fm_ratio      t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9809 AUPRO=0.9262
+[eval/grid] fm_err        t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9950 P-AUROC=0.9840 AUPRO=0.9391
+[eval/pill] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9329 I-AUROC(mean)=0.9498 P-AUROC=0.8887 AUPRO=0.7740
+[eval/grid] fm_err        t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9950 P-AUROC=0.9842 AUPRO=0.9396
+[eval/grid] fm_err        t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9950 P-AUROC=0.9843 AUPRO=0.9402
+[eval/pill] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9340 I-AUROC(mean)=0.9498 P-AUROC=0.9051 AUPRO=0.7424
+[eval/grid] fm_err        t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9950 P-AUROC=0.9833 AUPRO=0.9367
+[eval/grid] fm_ratio      t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9967 P-AUROC=0.9836 AUPRO=0.9364
+[eval/pill] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9378 I-AUROC(mean)=0.9135 P-AUROC=0.9601 AUPRO=0.9251
+[eval/grid] fm_ratio      t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9967 P-AUROC=0.9837 AUPRO=0.9368
+[eval/grid] fm_ratio      t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9967 P-AUROC=0.9838 AUPRO=0.9372
+[eval/pill] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9427 I-AUROC(mean)=0.9135 P-AUROC=0.9620 AUPRO=0.9249
+[eval/grid] fm_ratio      t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9967 P-AUROC=0.9826 AUPRO=0.9331
+[eval/grid] fm_err        t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9958 P-AUROC=0.9857 AUPRO=0.9444
+[eval/pill] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9474 I-AUROC(mean)=0.9135 P-AUROC=0.9654 AUPRO=0.9228
+[eval/grid] fm_err        t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9958 P-AUROC=0.9858 AUPRO=0.9450
+[eval/grid] fm_err        t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9958 P-AUROC=0.9860 AUPRO=0.9454
+[eval/pill] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9566 I-AUROC(mean)=0.9135 P-AUROC=0.9707 AUPRO=0.9061
+[eval/grid] fm_err        t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9958 P-AUROC=0.9851 AUPRO=0.9425
+[eval/grid] fm_ratio      t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9855 AUPRO=0.9430
+[eval/pill] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9512 I-AUROC(mean)=0.9340 P-AUROC=0.9546 AUPRO=0.9363
+[eval/grid] fm_ratio      t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9856 AUPRO=0.9434
+[eval/grid] fm_ratio      t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9857 AUPRO=0.9437
+[eval/pill] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9564 I-AUROC(mean)=0.9340 P-AUROC=0.9572 AUPRO=0.9365
+[eval/grid] fm_ratio      t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9847 AUPRO=0.9401
+[eval/grid] fm_err        t=0.9  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9879 AUPRO=0.9553
+[eval/pill] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9632 I-AUROC(mean)=0.9340 P-AUROC=0.9619 AUPRO=0.9359
+[eval/grid] fm_err        t=0.9  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9881 AUPRO=0.9558
+[eval/grid] fm_err        t=0.9  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9883 AUPRO=0.9565
+[eval/pill] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9675 I-AUROC(mean)=0.9340 P-AUROC=0.9698 AUPRO=0.9241
+[eval/grid] fm_err        t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9975 P-AUROC=0.9875 AUPRO=0.9539
+[eval/grid] fm_ratio      t=0.9  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9699 P-AUROC=0.9848 AUPRO=0.9443
+[eval/pill] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9400 I-AUROC(mean)=0.9288 P-AUROC=0.9629 AUPRO=0.9213
+[eval/grid] fm_ratio      t=0.9  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9699 P-AUROC=0.9848 AUPRO=0.9445
+[eval/grid] fm_ratio      t=0.9  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9699 P-AUROC=0.9847 AUPRO=0.9443
+[eval/pill] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9427 I-AUROC(mean)=0.9288 P-AUROC=0.9644 AUPRO=0.9207
+[eval/grid] fm_ratio      t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9699 P-AUROC=0.9831 AUPRO=0.9383
+[eval/grid] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9900 P-AUROC=0.9813 AUPRO=0.9277
+[eval/grid] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9900 P-AUROC=0.9815 AUPRO=0.9284
+[eval/pill] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9487 I-AUROC(mean)=0.9288 P-AUROC=0.9671 AUPRO=0.9178
+[eval/grid] fm_err_lw     t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9900 P-AUROC=0.9817 AUPRO=0.9294
+[eval/grid] fm_err_lw     t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9900 P-AUROC=0.9806 AUPRO=0.9258
+[eval/pill] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9547 I-AUROC(mean)=0.9288 P-AUROC=0.9713 AUPRO=0.8986
+[eval/grid] fm_err_avg    t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9942 P-AUROC=0.9844 AUPRO=0.9397
+[eval/grid] fm_err_avg    t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9942 P-AUROC=0.9845 AUPRO=0.9401
+[eval/pill] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9550 I-AUROC(mean)=0.9452 P-AUROC=0.9595 AUPRO=0.9261
+[eval/grid] fm_err_avg    t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9942 P-AUROC=0.9847 AUPRO=0.9409
+[eval/grid] fm_err_avg    t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9942 P-AUROC=0.9837 AUPRO=0.9374
+[eval/pill] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9569 I-AUROC(mean)=0.9452 P-AUROC=0.9614 AUPRO=0.9258
+[eval/grid] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9900 P-AUROC=0.9806 AUPRO=0.9242
+[eval/grid] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9900 P-AUROC=0.9807 AUPRO=0.9248
+[eval/pill] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9610 I-AUROC(mean)=0.9452 P-AUROC=0.9649 AUPRO=0.9235
+[eval/grid] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9900 P-AUROC=0.9808 AUPRO=0.9255
+[eval/grid] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9900 P-AUROC=0.9793 AUPRO=0.9207
+[eval/pill] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9656 I-AUROC(mean)=0.9452 P-AUROC=0.9703 AUPRO=0.9058
+[eval/grid] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9838 AUPRO=0.9363
+[eval/grid] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9839 AUPRO=0.9366
+[eval/pill] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.5963 I-AUROC(mean)=0.5128 P-AUROC=0.7051 AUPRO=0.5087
+[eval/grid] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9839 AUPRO=0.9370
+[eval/pill] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.5971 I-AUROC(mean)=0.5128 P-AUROC=0.7091 AUPRO=0.5145
+[eval/grid] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9925 P-AUROC=0.9826 AUPRO=0.9324
+[eval/grid] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.7753 I-AUROC(mean)=0.8438 P-AUROC=0.8900 AUPRO=0.7282
+[eval/pill] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.5731 I-AUROC(mean)=0.5128 P-AUROC=0.7199 AUPRO=0.5289
+[eval/grid] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.7586 I-AUROC(mean)=0.8438 P-AUROC=0.8939 AUPRO=0.7378
+[eval/grid] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.7285 I-AUROC(mean)=0.8438 P-AUROC=0.9027 AUPRO=0.7598
+[eval/pill] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.5248 I-AUROC(mean)=0.5128 P-AUROC=0.7491 AUPRO=0.5605
+[eval/grid] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.7561 I-AUROC(mean)=0.8438 P-AUROC=0.9185 AUPRO=0.7969
+[eval/grid] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.8672 I-AUROC(mean)=0.8287 P-AUROC=0.8912 AUPRO=0.7561
+[eval/pill] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.6648 I-AUROC(mean)=0.5352 P-AUROC=0.7553 AUPRO=0.8016
+[eval/grid] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.8563 I-AUROC(mean)=0.8287 P-AUROC=0.8953 AUPRO=0.7665
+[eval/grid] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.8229 I-AUROC(mean)=0.8287 P-AUROC=0.9048 AUPRO=0.7905
+[eval/pill] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.6759 I-AUROC(mean)=0.5352 P-AUROC=0.7590 AUPRO=0.8057
+[eval/grid] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.8237 I-AUROC(mean)=0.8287 P-AUROC=0.9225 AUPRO=0.8314
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/pill] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.7035 I-AUROC(mean)=0.5352 P-AUROC=0.7685 AUPRO=0.8148
+[eval/pill] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.7109 I-AUROC(mean)=0.5352 P-AUROC=0.7930 AUPRO=0.8305
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/zipper] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9984 P-AUROC=0.9576 AUPRO=0.8853 (0.086s/img)
+[eval/zipper] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9987 P-AUROC=0.9583 AUPRO=0.8858 (0.086s/img)
+[eval/zipper] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9984 P-AUROC=0.9593 AUPRO=0.8861 (0.086s/img)
+[eval/zipper] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9984 P-AUROC=0.9594 AUPRO=0.8803 (0.086s/img)
+[eval/zipper] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9963 P-AUROC=0.9517 AUPRO=0.8769 (0.079s/img)
+[eval/zipper] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9961 P-AUROC=0.9526 AUPRO=0.8778 (0.079s/img)
+[eval/zipper] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9958 P-AUROC=0.9544 AUPRO=0.8794 (0.079s/img)
+[eval/zipper] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9971 P-AUROC=0.9559 AUPRO=0.8769 (0.079s/img)
+[eval/zipper] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9979 P-AUROC=0.9581 AUPRO=0.8860 (0.198s/img)
+[eval/zipper] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9984 P-AUROC=0.9587 AUPRO=0.8864 (0.198s/img)
+[eval/zipper] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9987 P-AUROC=0.9598 AUPRO=0.8868 (0.198s/img)
+[eval/zipper] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9979 P-AUROC=0.9598 AUPRO=0.8809 (0.198s/img)
+[eval/zipper] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9945 P-AUROC=0.9531 AUPRO=0.8790 (0.202s/img)
+[eval/zipper] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9950 P-AUROC=0.9540 AUPRO=0.8799 (0.202s/img)
+[eval/zipper] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9947 P-AUROC=0.9557 AUPRO=0.8814 (0.202s/img)
+[eval/zipper] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9961 P-AUROC=0.9571 AUPRO=0.8788 (0.202s/img)
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/zipper] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9976 I-AUROC(mean)=0.9937 P-AUROC=0.9683 AUPRO=0.9013
+[eval/zipper] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9974 I-AUROC(mean)=0.9937 P-AUROC=0.9685 AUPRO=0.9011
+[eval/zipper] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9971 I-AUROC(mean)=0.9937 P-AUROC=0.9686 AUPRO=0.8999
+[eval/zipper] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9937 P-AUROC=0.9667 AUPRO=0.8894
+[eval/zipper] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9982 I-AUROC(mean)=0.9945 P-AUROC=0.9675 AUPRO=0.8980
+[eval/zipper] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9984 I-AUROC(mean)=0.9945 P-AUROC=0.9677 AUPRO=0.8979
+[eval/zipper] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9979 I-AUROC(mean)=0.9945 P-AUROC=0.9678 AUPRO=0.8967
+[eval/zipper] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9976 I-AUROC(mean)=0.9945 P-AUROC=0.9659 AUPRO=0.8862
+[eval/zipper] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9932 P-AUROC=0.9606 AUPRO=0.8859
+[eval/zipper] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9932 P-AUROC=0.9609 AUPRO=0.8858
+[eval/zipper] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9932 P-AUROC=0.9613 AUPRO=0.8847
+[eval/zipper] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9958 I-AUROC(mean)=0.9932 P-AUROC=0.9597 AUPRO=0.8748
+[eval/zipper] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9947 P-AUROC=0.9594 AUPRO=0.8816
+[eval/zipper] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9947 P-AUROC=0.9597 AUPRO=0.8815
+[eval/zipper] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9947 P-AUROC=0.9600 AUPRO=0.8801
+[eval/zipper] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9963 I-AUROC(mean)=0.9947 P-AUROC=0.9582 AUPRO=0.8697
+[eval/zipper] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9934 P-AUROC=0.9579 AUPRO=0.8835
+[eval/zipper] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9934 P-AUROC=0.9584 AUPRO=0.8836
+[eval/zipper] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9934 P-AUROC=0.9592 AUPRO=0.8833
+[eval/zipper] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9963 I-AUROC(mean)=0.9934 P-AUROC=0.9584 AUPRO=0.8754
+[eval/zipper] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9974 I-AUROC(mean)=0.9955 P-AUROC=0.9551 AUPRO=0.8762
+[eval/zipper] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9971 I-AUROC(mean)=0.9955 P-AUROC=0.9556 AUPRO=0.8762
+[eval/zipper] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9955 P-AUROC=0.9562 AUPRO=0.8756
+[eval/zipper] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9963 I-AUROC(mean)=0.9955 P-AUROC=0.9551 AUPRO=0.8671
+[eval/zipper] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9905 I-AUROC(mean)=0.9934 P-AUROC=0.9543 AUPRO=0.8798
+[eval/zipper] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9908 I-AUROC(mean)=0.9934 P-AUROC=0.9551 AUPRO=0.8805
+[eval/zipper] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9926 I-AUROC(mean)=0.9934 P-AUROC=0.9564 AUPRO=0.8814
+[eval/zipper] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9929 I-AUROC(mean)=0.9934 P-AUROC=0.9570 AUPRO=0.8768
+[eval/zipper] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9879 I-AUROC(mean)=0.9961 P-AUROC=0.9472 AUPRO=0.8656
+[eval/zipper] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9884 I-AUROC(mean)=0.9961 P-AUROC=0.9480 AUPRO=0.8660
+[eval/zipper] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9903 I-AUROC(mean)=0.9961 P-AUROC=0.9493 AUPRO=0.8665
+[eval/zipper] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9921 I-AUROC(mean)=0.9961 P-AUROC=0.9496 AUPRO=0.8613
+[eval/zipper] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9120 I-AUROC(mean)=0.9919 P-AUROC=0.9224 AUPRO=0.8257
+[eval/zipper] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9341 I-AUROC(mean)=0.9919 P-AUROC=0.9243 AUPRO=0.8280
+[eval/zipper] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9561 I-AUROC(mean)=0.9919 P-AUROC=0.9285 AUPRO=0.8335
+[eval/zipper] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9845 I-AUROC(mean)=0.9919 P-AUROC=0.9361 AUPRO=0.8407
+[eval/zipper] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9624 I-AUROC(mean)=0.9926 P-AUROC=0.9258 AUPRO=0.8252
+[eval/zipper] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9661 I-AUROC(mean)=0.9926 P-AUROC=0.9274 AUPRO=0.8268
+[eval/zipper] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9735 I-AUROC(mean)=0.9926 P-AUROC=0.9307 AUPRO=0.8298
+[eval/zipper] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9827 I-AUROC(mean)=0.9926 P-AUROC=0.9354 AUPRO=0.8301
+[eval/zipper] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9974 I-AUROC(mean)=0.9937 P-AUROC=0.9668 AUPRO=0.8988
+[eval/zipper] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9974 I-AUROC(mean)=0.9937 P-AUROC=0.9670 AUPRO=0.8987
+[eval/zipper] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9937 P-AUROC=0.9672 AUPRO=0.8974
+[eval/zipper] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9937 P-AUROC=0.9654 AUPRO=0.8871
+[eval/zipper] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9971 I-AUROC(mean)=0.9937 P-AUROC=0.9624 AUPRO=0.8926
+[eval/zipper] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9937 P-AUROC=0.9628 AUPRO=0.8927
+[eval/zipper] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9963 I-AUROC(mean)=0.9937 P-AUROC=0.9633 AUPRO=0.8919
+[eval/zipper] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9966 I-AUROC(mean)=0.9937 P-AUROC=0.9622 AUPRO=0.8830
+[eval/zipper] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9982 I-AUROC(mean)=0.9950 P-AUROC=0.9660 AUPRO=0.8953
+[eval/zipper] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9982 I-AUROC(mean)=0.9950 P-AUROC=0.9662 AUPRO=0.8952
+[eval/zipper] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9979 I-AUROC(mean)=0.9950 P-AUROC=0.9663 AUPRO=0.8940
+[eval/zipper] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9974 I-AUROC(mean)=0.9950 P-AUROC=0.9644 AUPRO=0.8834
+[eval/zipper] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9953 P-AUROC=0.9611 AUPRO=0.8872
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/zipper] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9971 I-AUROC(mean)=0.9953 P-AUROC=0.9614 AUPRO=0.8871
+[eval/zipper] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9971 I-AUROC(mean)=0.9953 P-AUROC=0.9618 AUPRO=0.8862
+[eval/zipper] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9974 I-AUROC(mean)=0.9953 P-AUROC=0.9601 AUPRO=0.8766
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/cable] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9629 P-AUROC=0.9652 AUPRO=0.8966 (0.112s/img)
+[eval/zipper] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.4672 I-AUROC(mean)=0.8075 P-AUROC=0.7934 AUPRO=0.4642
+[eval/cable] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9650 P-AUROC=0.9655 AUPRO=0.8969 (0.112s/img)
+[eval/zipper] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.4233 I-AUROC(mean)=0.8075 P-AUROC=0.7963 AUPRO=0.4688
+[eval/cable] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9666 P-AUROC=0.9658 AUPRO=0.8968 (0.112s/img)
+[eval/zipper] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.3824 I-AUROC(mean)=0.8075 P-AUROC=0.8032 AUPRO=0.4796
+[eval/cable] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9700 P-AUROC=0.9651 AUPRO=0.8909 (0.112s/img)
+[eval/zipper] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.3679 I-AUROC(mean)=0.8075 P-AUROC=0.8168 AUPRO=0.4990
+[eval/cable] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9771 P-AUROC=0.9677 AUPRO=0.9021 (0.103s/img)
+[eval/zipper] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.6581 I-AUROC(mean)=0.7660 P-AUROC=0.8385 AUPRO=0.5963
+[eval/cable] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9768 P-AUROC=0.9681 AUPRO=0.9028 (0.103s/img)
+[eval/zipper] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.6707 I-AUROC(mean)=0.7660 P-AUROC=0.8417 AUPRO=0.6020
+[eval/cable] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9766 P-AUROC=0.9687 AUPRO=0.9034 (0.103s/img)
+[eval/zipper] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.6584 I-AUROC(mean)=0.7660 P-AUROC=0.8494 AUPRO=0.6158
+[eval/cable] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9769 P-AUROC=0.9686 AUPRO=0.8992 (0.103s/img)
+[eval/zipper] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.6166 I-AUROC(mean)=0.7660 P-AUROC=0.8656 AUPRO=0.6422
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/cable] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9670 P-AUROC=0.9656 AUPRO=0.8966 (0.226s/img)
+[eval/cable] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9674 P-AUROC=0.9658 AUPRO=0.8970 (0.226s/img)
+[eval/cable] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9689 P-AUROC=0.9661 AUPRO=0.8969 (0.226s/img)
+[eval/cable] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9711 P-AUROC=0.9653 AUPRO=0.8911 (0.226s/img)
+[eval/cable] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9730 P-AUROC=0.9687 AUPRO=0.9030 (0.230s/img)
+[eval/cable] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9734 P-AUROC=0.9690 AUPRO=0.9038 (0.230s/img)
+[eval/cable] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9747 P-AUROC=0.9695 AUPRO=0.9045 (0.230s/img)
+[eval/cable] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9760 P-AUROC=0.9691 AUPRO=0.9000 (0.230s/img)
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/cable] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9580 I-AUROC(mean)=0.9322 P-AUROC=0.9600 AUPRO=0.8753
+[eval/cable] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9603 I-AUROC(mean)=0.9322 P-AUROC=0.9602 AUPRO=0.8755
+[eval/cable] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9606 I-AUROC(mean)=0.9322 P-AUROC=0.9605 AUPRO=0.8750
+[eval/cable] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9623 I-AUROC(mean)=0.9322 P-AUROC=0.9591 AUPRO=0.8672
+[eval/cable] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9651 I-AUROC(mean)=0.9423 P-AUROC=0.9558 AUPRO=0.8648
+[eval/cable] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9644 I-AUROC(mean)=0.9423 P-AUROC=0.9560 AUPRO=0.8649
+[eval/cable] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9651 I-AUROC(mean)=0.9423 P-AUROC=0.9561 AUPRO=0.8637
+[eval/cable] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9672 I-AUROC(mean)=0.9423 P-AUROC=0.9541 AUPRO=0.8536
+[eval/cable] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9680 I-AUROC(mean)=0.9385 P-AUROC=0.9643 AUPRO=0.8863
+[eval/cable] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9689 I-AUROC(mean)=0.9385 P-AUROC=0.9645 AUPRO=0.8866
+[eval/cable] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9695 I-AUROC(mean)=0.9385 P-AUROC=0.9647 AUPRO=0.8861
+[eval/cable] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9717 I-AUROC(mean)=0.9385 P-AUROC=0.9635 AUPRO=0.8791
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/cable] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9717 I-AUROC(mean)=0.9473 P-AUROC=0.9632 AUPRO=0.8816
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/cable] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9726 I-AUROC(mean)=0.9473 P-AUROC=0.9634 AUPRO=0.8817
+[eval/cable] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9734 I-AUROC(mean)=0.9473 P-AUROC=0.9635 AUPRO=0.8808
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/hazelnut] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9850 P-AUROC=0.9927 AUPRO=0.9499 (0.113s/img)
+[eval/hazelnut] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9850 P-AUROC=0.9927 AUPRO=0.9499 (0.113s/img)
+[eval/cable] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9764 I-AUROC(mean)=0.9473 P-AUROC=0.9617 AUPRO=0.8717
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/screw] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9215 P-AUROC=0.9530 AUPRO=0.8404 (0.084s/img)
+[eval/hazelnut] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9850 P-AUROC=0.9929 AUPRO=0.9490 (0.113s/img)
+[eval/cable] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9738 I-AUROC(mean)=0.9487 P-AUROC=0.9677 AUPRO=0.8959
+[eval/hazelnut] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9854 P-AUROC=0.9927 AUPRO=0.9434 (0.113s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9215 P-AUROC=0.9534 AUPRO=0.8402 (0.084s/img)
+[eval/cable] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9741 I-AUROC(mean)=0.9487 P-AUROC=0.9680 AUPRO=0.8964
+[eval/screw] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9256 P-AUROC=0.9536 AUPRO=0.8382 (0.084s/img)
+[eval/hazelnut] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9821 P-AUROC=0.9924 AUPRO=0.9504 (0.098s/img)
+[eval/hazelnut] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9836 P-AUROC=0.9924 AUPRO=0.9505 (0.098s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9223 P-AUROC=0.9509 AUPRO=0.8268 (0.084s/img)
+[eval/cable] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9762 I-AUROC(mean)=0.9487 P-AUROC=0.9683 AUPRO=0.8963
+[eval/hazelnut] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9832 P-AUROC=0.9926 AUPRO=0.9500 (0.098s/img)
+[eval/cable] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9754 I-AUROC(mean)=0.9487 P-AUROC=0.9674 AUPRO=0.8904
+[eval/hazelnut] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9829 P-AUROC=0.9927 AUPRO=0.9450 (0.098s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.8924 P-AUROC=0.9387 AUPRO=0.8171 (0.079s/img)
+[eval/cable] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9779 I-AUROC(mean)=0.9584 P-AUROC=0.9676 AUPRO=0.8938
+[eval/screw] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.8983 P-AUROC=0.9392 AUPRO=0.8173 (0.079s/img)
+[eval/cable] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9777 I-AUROC(mean)=0.9584 P-AUROC=0.9678 AUPRO=0.8940
+[eval/hazelnut] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9850 P-AUROC=0.9927 AUPRO=0.9500 (0.222s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9076 P-AUROC=0.9394 AUPRO=0.8169 (0.079s/img)
+[eval/hazelnut] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9850 P-AUROC=0.9928 AUPRO=0.9500 (0.222s/img)
+[eval/cable] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9783 I-AUROC(mean)=0.9584 P-AUROC=0.9680 AUPRO=0.8934
+[eval/screw] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9098 P-AUROC=0.9364 AUPRO=0.8057 (0.079s/img)
+[eval/hazelnut] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9850 P-AUROC=0.9929 AUPRO=0.9492 (0.222s/img)
+[eval/hazelnut] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9857 P-AUROC=0.9928 AUPRO=0.9436 (0.222s/img)
+[eval/cable] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9805 I-AUROC(mean)=0.9584 P-AUROC=0.9664 AUPRO=0.8852
+[eval/cable] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9768 I-AUROC(mean)=0.9528 P-AUROC=0.9704 AUPRO=0.9017
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9168 P-AUROC=0.9540 AUPRO=0.8420 (0.203s/img)
+[eval/cable] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9766 I-AUROC(mean)=0.9528 P-AUROC=0.9708 AUPRO=0.9025
+[eval/hazelnut] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9796 P-AUROC=0.9925 AUPRO=0.9511 (0.221s/img)
+[eval/hazelnut] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9814 P-AUROC=0.9926 AUPRO=0.9511 (0.221s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9213 P-AUROC=0.9544 AUPRO=0.8420 (0.203s/img)
+[eval/cable] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9788 I-AUROC(mean)=0.9528 P-AUROC=0.9713 AUPRO=0.9032
+[eval/hazelnut] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9829 P-AUROC=0.9928 AUPRO=0.9505 (0.221s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9272 P-AUROC=0.9547 AUPRO=0.8395 (0.203s/img)
+[eval/hazelnut] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9836 P-AUROC=0.9928 AUPRO=0.9454 (0.221s/img)
+[eval/cable] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9801 I-AUROC(mean)=0.9528 P-AUROC=0.9709 AUPRO=0.8989
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9201 P-AUROC=0.9519 AUPRO=0.8270 (0.203s/img)
+[eval/cable] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9813 I-AUROC(mean)=0.9614 P-AUROC=0.9699 AUPRO=0.8982
+[eval/cable] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9824 I-AUROC(mean)=0.9614 P-AUROC=0.9702 AUPRO=0.8985
+[eval/cable] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9824 I-AUROC(mean)=0.9614 P-AUROC=0.9705 AUPRO=0.8981
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9217 P-AUROC=0.9388 AUPRO=0.8194 (0.204s/img)
+[eval/cable] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9843 I-AUROC(mean)=0.9614 P-AUROC=0.9692 AUPRO=0.8904
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9221 P-AUROC=0.9393 AUPRO=0.8191 (0.204s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9166 P-AUROC=0.9396 AUPRO=0.8182 (0.204s/img)
+[eval/cable] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9027 I-AUROC(mean)=0.9445 P-AUROC=0.9664 AUPRO=0.8832
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9096 P-AUROC=0.9366 AUPRO=0.8075 (0.204s/img)
+[eval/cable] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9147 I-AUROC(mean)=0.9445 P-AUROC=0.9670 AUPRO=0.8849
+[eval/cable] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9241 I-AUROC(mean)=0.9445 P-AUROC=0.9681 AUPRO=0.8882
+[eval/cable] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9462 I-AUROC(mean)=0.9445 P-AUROC=0.9693 AUPRO=0.8896
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/hazelnut] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9789 I-AUROC(mean)=0.9364 P-AUROC=0.9914 AUPRO=0.9432
+[eval/cable] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9599 I-AUROC(mean)=0.9211 P-AUROC=0.9464 AUPRO=0.8458
+[eval/hazelnut] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9786 I-AUROC(mean)=0.9364 P-AUROC=0.9915 AUPRO=0.9433
+[eval/cable] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9591 I-AUROC(mean)=0.9211 P-AUROC=0.9470 AUPRO=0.8464
+[eval/hazelnut] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9779 I-AUROC(mean)=0.9364 P-AUROC=0.9916 AUPRO=0.9424
+[eval/hazelnut] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9800 I-AUROC(mean)=0.9364 P-AUROC=0.9916 AUPRO=0.9362
+[eval/cable] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9560 I-AUROC(mean)=0.9211 P-AUROC=0.9481 AUPRO=0.8470
+[eval/hazelnut] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9821 I-AUROC(mean)=0.9543 P-AUROC=0.9910 AUPRO=0.9385
+[eval/cable] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9526 I-AUROC(mean)=0.9211 P-AUROC=0.9478 AUPRO=0.8390
+[eval/hazelnut] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9814 I-AUROC(mean)=0.9543 P-AUROC=0.9911 AUPRO=0.9386
+[eval/cable] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9627 I-AUROC(mean)=0.9355 P-AUROC=0.9619 AUPRO=0.8803
+[eval/hazelnut] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9807 I-AUROC(mean)=0.9543 P-AUROC=0.9913 AUPRO=0.9376
+[eval/cable] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9633 I-AUROC(mean)=0.9355 P-AUROC=0.9622 AUPRO=0.8805
+[eval/hazelnut] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9814 I-AUROC(mean)=0.9543 P-AUROC=0.9911 AUPRO=0.9306
+[eval/hazelnut] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9857 I-AUROC(mean)=0.9450 P-AUROC=0.9920 AUPRO=0.9468
+[eval/cable] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9636 I-AUROC(mean)=0.9355 P-AUROC=0.9624 AUPRO=0.8800
+[eval/hazelnut] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9839 I-AUROC(mean)=0.9450 P-AUROC=0.9921 AUPRO=0.9468
+[eval/cable] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9657 I-AUROC(mean)=0.9355 P-AUROC=0.9611 AUPRO=0.8724
+[eval/hazelnut] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9832 I-AUROC(mean)=0.9450 P-AUROC=0.9922 AUPRO=0.9461
+[eval/cable] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9713 I-AUROC(mean)=0.9432 P-AUROC=0.9670 AUPRO=0.8931
+[eval/hazelnut] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9839 I-AUROC(mean)=0.9450 P-AUROC=0.9922 AUPRO=0.9405
+[eval/hazelnut] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9854 I-AUROC(mean)=0.9568 P-AUROC=0.9916 AUPRO=0.9432
+[eval/cable] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9732 I-AUROC(mean)=0.9432 P-AUROC=0.9672 AUPRO=0.8935
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/screw] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9295 I-AUROC(mean)=0.7706 P-AUROC=0.9601 AUPRO=0.8499
+[eval/hazelnut] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9846 I-AUROC(mean)=0.9568 P-AUROC=0.9917 AUPRO=0.9431
+[eval/cable] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9721 I-AUROC(mean)=0.9432 P-AUROC=0.9675 AUPRO=0.8933
+[eval/screw] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9276 I-AUROC(mean)=0.7706 P-AUROC=0.9603 AUPRO=0.8495
+[eval/hazelnut] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9839 I-AUROC(mean)=0.9568 P-AUROC=0.9919 AUPRO=0.9423
+[eval/cable] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9730 I-AUROC(mean)=0.9432 P-AUROC=0.9664 AUPRO=0.8868
+[eval/hazelnut] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9836 I-AUROC(mean)=0.9568 P-AUROC=0.9918 AUPRO=0.9361
+[eval/screw] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9254 I-AUROC(mean)=0.7706 P-AUROC=0.9603 AUPRO=0.8472
+[eval/cable] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9681 I-AUROC(mean)=0.9440 P-AUROC=0.9589 AUPRO=0.8717
+[eval/hazelnut] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9854 I-AUROC(mean)=0.9575 P-AUROC=0.9922 AUPRO=0.9484
+[eval/screw] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9162 I-AUROC(mean)=0.7706 P-AUROC=0.9569 AUPRO=0.8335
+[eval/hazelnut] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9854 I-AUROC(mean)=0.9575 P-AUROC=0.9923 AUPRO=0.9485
+[eval/cable] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9678 I-AUROC(mean)=0.9440 P-AUROC=0.9591 AUPRO=0.8718
+[eval/screw] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9367 I-AUROC(mean)=0.8258 P-AUROC=0.9513 AUPRO=0.8231
+[eval/hazelnut] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9846 I-AUROC(mean)=0.9575 P-AUROC=0.9925 AUPRO=0.9479
+[eval/cable] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9687 I-AUROC(mean)=0.9440 P-AUROC=0.9592 AUPRO=0.8707
+[eval/hazelnut] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9850 I-AUROC(mean)=0.9575 P-AUROC=0.9925 AUPRO=0.9425
+[eval/screw] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9377 I-AUROC(mean)=0.8258 P-AUROC=0.9514 AUPRO=0.8224
+[eval/cable] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9708 I-AUROC(mean)=0.9440 P-AUROC=0.9572 AUPRO=0.8609
+[eval/hazelnut] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9846 I-AUROC(mean)=0.9668 P-AUROC=0.9918 AUPRO=0.9453
+[eval/screw] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9352 I-AUROC(mean)=0.8258 P-AUROC=0.9509 AUPRO=0.8195
+[eval/hazelnut] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9843 I-AUROC(mean)=0.9668 P-AUROC=0.9919 AUPRO=0.9453
+[eval/cable] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9773 I-AUROC(mean)=0.9516 P-AUROC=0.9654 AUPRO=0.8872
+[eval/hazelnut] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9836 I-AUROC(mean)=0.9668 P-AUROC=0.9921 AUPRO=0.9442
+[eval/screw] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9260 I-AUROC(mean)=0.8258 P-AUROC=0.9455 AUPRO=0.8025
+[eval/cable] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9771 I-AUROC(mean)=0.9516 P-AUROC=0.9656 AUPRO=0.8873
+[eval/hazelnut] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9839 I-AUROC(mean)=0.9668 P-AUROC=0.9920 AUPRO=0.9383
+[eval/screw] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9209 I-AUROC(mean)=0.7860 P-AUROC=0.9563 AUPRO=0.8404
+[eval/cable] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9773 I-AUROC(mean)=0.9516 P-AUROC=0.9656 AUPRO=0.8861
+[eval/hazelnut] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9789 I-AUROC(mean)=0.9600 P-AUROC=0.9921 AUPRO=0.9494
+[eval/screw] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9205 I-AUROC(mean)=0.7860 P-AUROC=0.9566 AUPRO=0.8400
+[eval/hazelnut] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9807 I-AUROC(mean)=0.9600 P-AUROC=0.9922 AUPRO=0.9495
+[eval/cable] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9773 I-AUROC(mean)=0.9516 P-AUROC=0.9636 AUPRO=0.8764
+[eval/hazelnut] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9829 I-AUROC(mean)=0.9600 P-AUROC=0.9924 AUPRO=0.9490
+[eval/cable] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.5459 I-AUROC(mean)=0.6038 P-AUROC=0.6909 AUPRO=0.4140
+[eval/screw] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9158 I-AUROC(mean)=0.7860 P-AUROC=0.9565 AUPRO=0.8374
+[eval/hazelnut] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9821 I-AUROC(mean)=0.9600 P-AUROC=0.9926 AUPRO=0.9444
+[eval/cable] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.5506 I-AUROC(mean)=0.6038 P-AUROC=0.6933 AUPRO=0.4198
+[eval/screw] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9069 I-AUROC(mean)=0.7860 P-AUROC=0.9529 AUPRO=0.8228
+[eval/hazelnut] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9757 I-AUROC(mean)=0.9654 P-AUROC=0.9913 AUPRO=0.9450
+[eval/cable] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.5669 I-AUROC(mean)=0.6038 P-AUROC=0.6997 AUPRO=0.4350
+[eval/hazelnut] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9793 I-AUROC(mean)=0.9654 P-AUROC=0.9914 AUPRO=0.9451
+[eval/screw] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9287 I-AUROC(mean)=0.8366 P-AUROC=0.9471 AUPRO=0.8181
+[eval/cable] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.6250 I-AUROC(mean)=0.6038 P-AUROC=0.7184 AUPRO=0.4736
+[eval/hazelnut] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9804 I-AUROC(mean)=0.9654 P-AUROC=0.9916 AUPRO=0.9444
+[eval/cable] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.5290 I-AUROC(mean)=0.6437 P-AUROC=0.7184 AUPRO=0.5095
+[eval/screw] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9266 I-AUROC(mean)=0.8366 P-AUROC=0.9471 AUPRO=0.8174
+[eval/hazelnut] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9811 I-AUROC(mean)=0.9654 P-AUROC=0.9918 AUPRO=0.9386
+[eval/cable] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.5206 I-AUROC(mean)=0.6437 P-AUROC=0.7204 AUPRO=0.5147
+[eval/hazelnut] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9421 I-AUROC(mean)=0.9343 P-AUROC=0.9908 AUPRO=0.9472
+[eval/screw] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9262 I-AUROC(mean)=0.8366 P-AUROC=0.9465 AUPRO=0.8142
+[eval/cable] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.5302 I-AUROC(mean)=0.6437 P-AUROC=0.7257 AUPRO=0.5273
+[eval/hazelnut] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9568 I-AUROC(mean)=0.9343 P-AUROC=0.9911 AUPRO=0.9480
+[eval/screw] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9184 I-AUROC(mean)=0.8366 P-AUROC=0.9406 AUPRO=0.7968
+[eval/hazelnut] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9657 I-AUROC(mean)=0.9343 P-AUROC=0.9916 AUPRO=0.9493
+[eval/cable] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.6162 I-AUROC(mean)=0.6437 P-AUROC=0.7405 AUPRO=0.5561
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/screw] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9229 I-AUROC(mean)=0.7991 P-AUROC=0.9521 AUPRO=0.8365
+[eval/hazelnut] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9775 I-AUROC(mean)=0.9343 P-AUROC=0.9925 AUPRO=0.9483
+[eval/hazelnut] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9482 I-AUROC(mean)=0.9425 P-AUROC=0.9854 AUPRO=0.9252
+[eval/screw] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9223 I-AUROC(mean)=0.7991 P-AUROC=0.9524 AUPRO=0.8360
+[eval/hazelnut] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9496 I-AUROC(mean)=0.9425 P-AUROC=0.9858 AUPRO=0.9262
+[eval/screw] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9190 I-AUROC(mean)=0.7991 P-AUROC=0.9525 AUPRO=0.8335
+[eval/hazelnut] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9521 I-AUROC(mean)=0.9425 P-AUROC=0.9866 AUPRO=0.9276
+[eval/hazelnut] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9550 I-AUROC(mean)=0.9425 P-AUROC=0.9878 AUPRO=0.9247
+[eval/screw] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9076 I-AUROC(mean)=0.7991 P-AUROC=0.9490 AUPRO=0.8189
+[eval/hazelnut] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9811 I-AUROC(mean)=0.9386 P-AUROC=0.9916 AUPRO=0.9447
+[eval/screw] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9264 I-AUROC(mean)=0.8696 P-AUROC=0.9357 AUPRO=0.8011
+[eval/hazelnut] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9807 I-AUROC(mean)=0.9386 P-AUROC=0.9917 AUPRO=0.9447
+[eval/hazelnut] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9800 I-AUROC(mean)=0.9386 P-AUROC=0.9919 AUPRO=0.9440
+[eval/screw] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9291 I-AUROC(mean)=0.8696 P-AUROC=0.9356 AUPRO=0.8003
+[eval/hazelnut] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9814 I-AUROC(mean)=0.9386 P-AUROC=0.9918 AUPRO=0.9379
+[eval/screw] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9244 I-AUROC(mean)=0.8696 P-AUROC=0.9346 AUPRO=0.7966
+[eval/hazelnut] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9843 I-AUROC(mean)=0.9468 P-AUROC=0.9920 AUPRO=0.9484
+[eval/screw] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9123 I-AUROC(mean)=0.8696 P-AUROC=0.9272 AUPRO=0.7768
+[eval/hazelnut] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9832 I-AUROC(mean)=0.9468 P-AUROC=0.9921 AUPRO=0.9484
+[eval/hazelnut] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9825 I-AUROC(mean)=0.9468 P-AUROC=0.9923 AUPRO=0.9478
+[eval/screw] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9184 I-AUROC(mean)=0.7899 P-AUROC=0.9372 AUPRO=0.8125
+[eval/hazelnut] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9843 I-AUROC(mean)=0.9468 P-AUROC=0.9924 AUPRO=0.9425
+[eval/screw] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9201 I-AUROC(mean)=0.7899 P-AUROC=0.9376 AUPRO=0.8122
+[eval/hazelnut] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9825 I-AUROC(mean)=0.9571 P-AUROC=0.9912 AUPRO=0.9403
+[eval/hazelnut] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9821 I-AUROC(mean)=0.9571 P-AUROC=0.9913 AUPRO=0.9403
+[eval/screw] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9125 I-AUROC(mean)=0.7899 P-AUROC=0.9378 AUPRO=0.8111
+[eval/hazelnut] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9818 I-AUROC(mean)=0.9571 P-AUROC=0.9915 AUPRO=0.9393
+[eval/screw] fm_err        t=0.7  blur=8    I-AUROC(max)=0.8924 I-AUROC(mean)=0.7899 P-AUROC=0.9341 AUPRO=0.7976
+[eval/hazelnut] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9829 I-AUROC(mean)=0.9571 P-AUROC=0.9914 AUPRO=0.9327
+[eval/screw] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9072 I-AUROC(mean)=0.8971 P-AUROC=0.9086 AUPRO=0.7496
+[eval/hazelnut] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9843 I-AUROC(mean)=0.9629 P-AUROC=0.9915 AUPRO=0.9437
+[eval/hazelnut] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9832 I-AUROC(mean)=0.9629 P-AUROC=0.9916 AUPRO=0.9437
+[eval/screw] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9012 I-AUROC(mean)=0.8971 P-AUROC=0.9085 AUPRO=0.7488
+[eval/hazelnut] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9829 I-AUROC(mean)=0.9629 P-AUROC=0.9918 AUPRO=0.9428
+[eval/screw] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.8908 I-AUROC(mean)=0.8971 P-AUROC=0.9075 AUPRO=0.7462
+[eval/hazelnut] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9821 I-AUROC(mean)=0.9629 P-AUROC=0.9918 AUPRO=0.9365
+[eval/hazelnut] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.6029 I-AUROC(mean)=0.6775 P-AUROC=0.9243 AUPRO=0.7698
+[eval/screw] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.8739 I-AUROC(mean)=0.8971 P-AUROC=0.8995 AUPRO=0.7301
+[eval/hazelnut] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.6254 I-AUROC(mean)=0.6775 P-AUROC=0.9276 AUPRO=0.7762
+[eval/screw] fm_err        t=0.9  blur=0    I-AUROC(max)=0.6862 I-AUROC(mean)=0.7075 P-AUROC=0.8605 AUPRO=0.6591
+[eval/hazelnut] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.6582 I-AUROC(mean)=0.6775 P-AUROC=0.9351 AUPRO=0.7904
+[eval/hazelnut] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.7121 I-AUROC(mean)=0.6775 P-AUROC=0.9498 AUPRO=0.8113
+[eval/screw] fm_err        t=0.9  blur=2    I-AUROC(max)=0.6956 I-AUROC(mean)=0.7075 P-AUROC=0.8608 AUPRO=0.6596
+[eval/hazelnut] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.6582 I-AUROC(mean)=0.6979 P-AUROC=0.9464 AUPRO=0.8545
+[eval/hazelnut] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.6954 I-AUROC(mean)=0.6979 P-AUROC=0.9488 AUPRO=0.8588
+[eval/screw] fm_err        t=0.9  blur=4    I-AUROC(max)=0.7118 I-AUROC(mean)=0.7075 P-AUROC=0.8604 AUPRO=0.6583
+[eval/hazelnut] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.7354 I-AUROC(mean)=0.6979 P-AUROC=0.9544 AUPRO=0.8688
+[eval/screw] fm_err        t=0.9  blur=8    I-AUROC(max)=0.7001 I-AUROC(mean)=0.7075 P-AUROC=0.8515 AUPRO=0.6312
+[eval/hazelnut] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.8143 I-AUROC(mean)=0.6979 P-AUROC=0.9652 AUPRO=0.8833
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/screw] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.6866 I-AUROC(mean)=0.7668 P-AUROC=0.8687 AUPRO=0.6122
+[eval/screw] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.6924 I-AUROC(mean)=0.7668 P-AUROC=0.8694 AUPRO=0.6120
+[eval/screw] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.6913 I-AUROC(mean)=0.7668 P-AUROC=0.8698 AUPRO=0.6079
+[eval/screw] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.6930 I-AUROC(mean)=0.7668 P-AUROC=0.8590 AUPRO=0.5793
+[eval/screw] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9274 I-AUROC(mean)=0.7745 P-AUROC=0.9591 AUPRO=0.8477
+[eval/screw] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9262 I-AUROC(mean)=0.7745 P-AUROC=0.9593 AUPRO=0.8472
+[eval/screw] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9256 I-AUROC(mean)=0.7745 P-AUROC=0.9593 AUPRO=0.8448
+[eval/screw] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9145 I-AUROC(mean)=0.7745 P-AUROC=0.9559 AUPRO=0.8309
+[eval/screw] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9217 I-AUROC(mean)=0.7766 P-AUROC=0.9496 AUPRO=0.8299
+[eval/screw] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9229 I-AUROC(mean)=0.7766 P-AUROC=0.9499 AUPRO=0.8294
+[eval/screw] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9211 I-AUROC(mean)=0.7766 P-AUROC=0.9500 AUPRO=0.8270
+[eval/screw] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9102 I-AUROC(mean)=0.7766 P-AUROC=0.9464 AUPRO=0.8119
+[eval/screw] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9358 I-AUROC(mean)=0.8311 P-AUROC=0.9503 AUPRO=0.8215
+[eval/screw] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9358 I-AUROC(mean)=0.8311 P-AUROC=0.9504 AUPRO=0.8210
+[eval/screw] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9340 I-AUROC(mean)=0.8311 P-AUROC=0.9498 AUPRO=0.8180
+[eval/screw] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9240 I-AUROC(mean)=0.8311 P-AUROC=0.9443 AUPRO=0.8011
+[eval/screw] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9281 I-AUROC(mean)=0.8442 P-AUROC=0.9468 AUPRO=0.8123
+[eval/screw] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9283 I-AUROC(mean)=0.8442 P-AUROC=0.9468 AUPRO=0.8116
+[eval/screw] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9270 I-AUROC(mean)=0.8442 P-AUROC=0.9460 AUPRO=0.8084
+[eval/screw] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9172 I-AUROC(mean)=0.8442 P-AUROC=0.9397 AUPRO=0.7897
+[eval/screw] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.7151 I-AUROC(mean)=0.4550 P-AUROC=0.9168 AUPRO=0.7342
+[eval/screw] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.6901 I-AUROC(mean)=0.4550 P-AUROC=0.9175 AUPRO=0.7352
+[eval/screw] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.6633 I-AUROC(mean)=0.4550 P-AUROC=0.9182 AUPRO=0.7349
+[eval/screw] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.6186 I-AUROC(mean)=0.4550 P-AUROC=0.9142 AUPRO=0.7154
+[eval/screw] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.7471 I-AUROC(mean)=0.4749 P-AUROC=0.9183 AUPRO=0.7548
+[eval/screw] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.7540 I-AUROC(mean)=0.4749 P-AUROC=0.9191 AUPRO=0.7559
+[eval/screw] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.7504 I-AUROC(mean)=0.4749 P-AUROC=0.9205 AUPRO=0.7578
+[eval/screw] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.7090 I-AUROC(mean)=0.4749 P-AUROC=0.9197 AUPRO=0.7477
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/capsule] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9577 P-AUROC=0.9780 AUPRO=0.9100 (0.114s/img)
+[eval/capsule] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9609 P-AUROC=0.9785 AUPRO=0.9102 (0.114s/img)
+[eval/capsule] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9661 P-AUROC=0.9793 AUPRO=0.9090 (0.114s/img)
+[eval/capsule] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9685 P-AUROC=0.9792 AUPRO=0.8941 (0.114s/img)
+[eval/capsule] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9673 P-AUROC=0.9760 AUPRO=0.9115 (0.105s/img)
+[eval/capsule] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9701 P-AUROC=0.9770 AUPRO=0.9124 (0.105s/img)
+[eval/capsule] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9717 P-AUROC=0.9783 AUPRO=0.9126 (0.105s/img)
+[eval/capsule] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9725 P-AUROC=0.9794 AUPRO=0.9015 (0.105s/img)
+[eval/capsule] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9549 P-AUROC=0.9782 AUPRO=0.9105 (0.228s/img)
+[eval/capsule] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9573 P-AUROC=0.9788 AUPRO=0.9108 (0.228s/img)
+[eval/capsule] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9625 P-AUROC=0.9795 AUPRO=0.9097 (0.228s/img)
+[eval/capsule] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9653 P-AUROC=0.9794 AUPRO=0.8948 (0.228s/img)
+[eval/capsule] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9593 P-AUROC=0.9765 AUPRO=0.9123 (0.229s/img)
+[eval/capsule] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9629 P-AUROC=0.9774 AUPRO=0.9133 (0.229s/img)
+[eval/capsule] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9653 P-AUROC=0.9787 AUPRO=0.9134 (0.229s/img)
+[eval/capsule] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9645 P-AUROC=0.9795 AUPRO=0.9021 (0.229s/img)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/capsule] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9529 I-AUROC(mean)=0.9553 P-AUROC=0.9741 AUPRO=0.8737
+[eval/capsule] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9545 I-AUROC(mean)=0.9553 P-AUROC=0.9743 AUPRO=0.8722
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/leather] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9751 AUPRO=0.9331 (0.108s/img)
+[eval/leather] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9754 AUPRO=0.9335 (0.108s/img)
+[eval/capsule] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9537 I-AUROC(mean)=0.9553 P-AUROC=0.9744 AUPRO=0.8661
+[eval/leather] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9758 AUPRO=0.9340 (0.108s/img)
+[eval/capsule] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9545 I-AUROC(mean)=0.9553 P-AUROC=0.9723 AUPRO=0.8348
+[eval/leather] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9760 AUPRO=0.9312 (0.108s/img)
+[eval/capsule] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9561 I-AUROC(mean)=0.9645 P-AUROC=0.9737 AUPRO=0.8667
+[eval/leather] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9770 AUPRO=0.9364 (0.099s/img)
+[eval/capsule] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9585 I-AUROC(mean)=0.9645 P-AUROC=0.9739 AUPRO=0.8652
+[eval/leather] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9772 AUPRO=0.9368 (0.099s/img)
+[eval/capsule] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9581 I-AUROC(mean)=0.9645 P-AUROC=0.9739 AUPRO=0.8585
+[eval/leather] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9777 AUPRO=0.9375 (0.099s/img)
+[eval/leather] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9780 AUPRO=0.9354 (0.099s/img)
+[eval/capsule] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9553 I-AUROC(mean)=0.9645 P-AUROC=0.9714 AUPRO=0.8247
+[eval/capsule] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9553 I-AUROC(mean)=0.9633 P-AUROC=0.9764 AUPRO=0.8907
+[eval/capsule] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9585 I-AUROC(mean)=0.9633 P-AUROC=0.9767 AUPRO=0.8899
+[eval/leather] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9752 AUPRO=0.9336 (0.221s/img)
+[eval/capsule] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9601 I-AUROC(mean)=0.9633 P-AUROC=0.9770 AUPRO=0.8859
+[eval/leather] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9754 AUPRO=0.9341 (0.221s/img)
+[eval/capsule] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9621 I-AUROC(mean)=0.9633 P-AUROC=0.9756 AUPRO=0.8615
+[eval/leather] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9759 AUPRO=0.9345 (0.221s/img)
+[eval/leather] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9761 AUPRO=0.9317 (0.221s/img)
+[eval/capsule] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9589 I-AUROC(mean)=0.9681 P-AUROC=0.9753 AUPRO=0.8832
+[eval/capsule] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9609 I-AUROC(mean)=0.9681 P-AUROC=0.9756 AUPRO=0.8823
+[eval/capsule] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9629 I-AUROC(mean)=0.9681 P-AUROC=0.9758 AUPRO=0.8777
+[eval/leather] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9772 AUPRO=0.9379 (0.221s/img)
+[eval/capsule] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9657 I-AUROC(mean)=0.9681 P-AUROC=0.9740 AUPRO=0.8501
+[eval/leather] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9775 AUPRO=0.9383 (0.221s/img)
+[eval/leather] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9779 AUPRO=0.9388 (0.221s/img)
+[eval/capsule] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9541 I-AUROC(mean)=0.9673 P-AUROC=0.9769 AUPRO=0.9008
+[eval/leather] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9782 AUPRO=0.9366 (0.221s/img)
+[eval/capsule] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9573 I-AUROC(mean)=0.9673 P-AUROC=0.9773 AUPRO=0.9007
+[eval/capsule] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9597 I-AUROC(mean)=0.9673 P-AUROC=0.9779 AUPRO=0.8982
+[eval/capsule] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9621 I-AUROC(mean)=0.9673 P-AUROC=0.9772 AUPRO=0.8789
+[eval/capsule] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9577 I-AUROC(mean)=0.9725 P-AUROC=0.9749 AUPRO=0.8921
+[eval/capsule] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9593 I-AUROC(mean)=0.9725 P-AUROC=0.9754 AUPRO=0.8919
+[eval/capsule] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9613 I-AUROC(mean)=0.9725 P-AUROC=0.9760 AUPRO=0.8889
+[eval/capsule] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9641 I-AUROC(mean)=0.9725 P-AUROC=0.9749 AUPRO=0.8666
+[eval/capsule] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9573 I-AUROC(mean)=0.9637 P-AUROC=0.9754 AUPRO=0.9035
+[eval/capsule] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9577 I-AUROC(mean)=0.9637 P-AUROC=0.9761 AUPRO=0.9040
+[eval/capsule] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9581 I-AUROC(mean)=0.9637 P-AUROC=0.9772 AUPRO=0.9031
+[eval/capsule] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9597 I-AUROC(mean)=0.9637 P-AUROC=0.9776 AUPRO=0.8885
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/leather] fm_err        t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9643 AUPRO=0.8984
+[eval/capsule] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9561 I-AUROC(mean)=0.9709 P-AUROC=0.9731 AUPRO=0.8892
+[eval/leather] fm_err        t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9647 AUPRO=0.8991
+[eval/capsule] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9569 I-AUROC(mean)=0.9709 P-AUROC=0.9740 AUPRO=0.8893
+[eval/leather] fm_err        t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9654 AUPRO=0.8999
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/leather] fm_err        t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9652 AUPRO=0.8944
+[eval/capsule] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9589 I-AUROC(mean)=0.9709 P-AUROC=0.9751 AUPRO=0.8874
+[eval/leather] fm_ratio      t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9623 AUPRO=0.8959
+[eval/capsule] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9581 I-AUROC(mean)=0.9709 P-AUROC=0.9748 AUPRO=0.8680
+[eval/leather] fm_ratio      t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9627 AUPRO=0.8964
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/tile] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9204 AUPRO=0.7492 (0.095s/img)
+[eval/capsule] fm_err        t=0.9  blur=0    I-AUROC(max)=0.8608 I-AUROC(mean)=0.9282 P-AUROC=0.9607 AUPRO=0.8650
+[eval/tile] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9209 AUPRO=0.7501 (0.095s/img)
+[eval/leather] fm_ratio      t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9633 AUPRO=0.8972
+[eval/capsule] fm_err        t=0.9  blur=2    I-AUROC(max)=0.8572 I-AUROC(mean)=0.9282 P-AUROC=0.9623 AUPRO=0.8669
+[eval/tile] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9219 AUPRO=0.7513 (0.095s/img)
+[eval/leather] fm_ratio      t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9629 AUPRO=0.8908
+[eval/tile] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9225 AUPRO=0.7479 (0.095s/img)
+[eval/capsule] fm_err        t=0.9  blur=4    I-AUROC(max)=0.8504 I-AUROC(mean)=0.9282 P-AUROC=0.9655 AUPRO=0.8701
+[eval/leather] fm_err        t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9706 AUPRO=0.9180
+[eval/capsule] fm_err        t=0.9  blur=8    I-AUROC(max)=0.8528 I-AUROC(mean)=0.9282 P-AUROC=0.9702 AUPRO=0.8639
+[eval/tile] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9240 AUPRO=0.7662 (0.086s/img)
+[eval/leather] fm_err        t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9710 AUPRO=0.9187
+[eval/tile] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9246 AUPRO=0.7673 (0.086s/img)
+[eval/capsule] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.8632 I-AUROC(mean)=0.8923 P-AUROC=0.9421 AUPRO=0.7884
+[eval/leather] fm_err        t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9716 AUPRO=0.9196
+[eval/tile] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9257 AUPRO=0.7688 (0.086s/img)
+[eval/leather] fm_err        t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9718 AUPRO=0.9160
+[eval/capsule] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.8656 I-AUROC(mean)=0.8923 P-AUROC=0.9434 AUPRO=0.7893
+[eval/tile] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9266 AUPRO=0.7660 (0.086s/img)
+[eval/leather] fm_ratio      t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9685 AUPRO=0.9134
+[eval/capsule] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.8724 I-AUROC(mean)=0.8923 P-AUROC=0.9463 AUPRO=0.7870
+[eval/leather] fm_ratio      t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9688 AUPRO=0.9141
+[eval/capsule] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.8915 I-AUROC(mean)=0.8923 P-AUROC=0.9513 AUPRO=0.7550
+[eval/tile] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9205 AUPRO=0.7491 (0.209s/img)
+[eval/leather] fm_ratio      t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9695 AUPRO=0.9150
+[eval/capsule] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9545 I-AUROC(mean)=0.9577 P-AUROC=0.9748 AUPRO=0.8790
+[eval/tile] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9210 AUPRO=0.7500 (0.209s/img)
+[eval/leather] fm_ratio      t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9696 AUPRO=0.9113
+[eval/tile] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9220 AUPRO=0.7511 (0.209s/img)
+[eval/capsule] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9561 I-AUROC(mean)=0.9577 P-AUROC=0.9750 AUPRO=0.8777
+[eval/tile] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9225 AUPRO=0.7474 (0.209s/img)
+[eval/leather] fm_err        t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9748 AUPRO=0.9276
+[eval/capsule] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9561 I-AUROC(mean)=0.9577 P-AUROC=0.9752 AUPRO=0.8724
+[eval/leather] fm_err        t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9751 AUPRO=0.9281
+[eval/capsule] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9573 I-AUROC(mean)=0.9577 P-AUROC=0.9732 AUPRO=0.8432
+[eval/leather] fm_err        t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9756 AUPRO=0.9290
+[eval/tile] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9242 AUPRO=0.7670 (0.211s/img)
+[eval/capsule] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9541 I-AUROC(mean)=0.9609 P-AUROC=0.9760 AUPRO=0.8936
+[eval/leather] fm_err        t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9759 AUPRO=0.9261
+[eval/tile] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9248 AUPRO=0.7680 (0.211s/img)
+[eval/leather] fm_ratio      t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9729 AUPRO=0.9239
+[eval/capsule] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9553 I-AUROC(mean)=0.9609 P-AUROC=0.9764 AUPRO=0.8931
+[eval/tile] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9259 AUPRO=0.7693 (0.211s/img)
+[eval/tile] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9266 AUPRO=0.7660 (0.211s/img)
+[eval/leather] fm_ratio      t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9732 AUPRO=0.9244
+[eval/capsule] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9549 I-AUROC(mean)=0.9609 P-AUROC=0.9769 AUPRO=0.8897
+[eval/leather] fm_ratio      t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9738 AUPRO=0.9254
+[eval/capsule] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9561 I-AUROC(mean)=0.9609 P-AUROC=0.9759 AUPRO=0.8671
+[eval/leather] fm_ratio      t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9740 AUPRO=0.9222
+[eval/capsule] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9577 I-AUROC(mean)=0.9665 P-AUROC=0.9742 AUPRO=0.8718
+[eval/leather] fm_err        t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9764 AUPRO=0.9308
+[eval/capsule] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9589 I-AUROC(mean)=0.9665 P-AUROC=0.9744 AUPRO=0.8704
+[eval/leather] fm_err        t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9767 AUPRO=0.9313
+[eval/capsule] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9613 I-AUROC(mean)=0.9665 P-AUROC=0.9745 AUPRO=0.8643
+[eval/leather] fm_err        t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9772 AUPRO=0.9322
+[eval/capsule] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9597 I-AUROC(mean)=0.9665 P-AUROC=0.9722 AUPRO=0.8321
+[eval/leather] fm_err        t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9776 AUPRO=0.9299
+[eval/capsule] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9601 I-AUROC(mean)=0.9701 P-AUROC=0.9750 AUPRO=0.8815
+[eval/leather] fm_ratio      t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9741 AUPRO=0.9263
+[eval/leather] fm_ratio      t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9745 AUPRO=0.9270
+[eval/capsule] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9593 I-AUROC(mean)=0.9701 P-AUROC=0.9754 AUPRO=0.8807
+[eval/leather] fm_ratio      t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9751 AUPRO=0.9282
+[eval/capsule] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9597 I-AUROC(mean)=0.9701 P-AUROC=0.9757 AUPRO=0.8761
+[eval/leather] fm_ratio      t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9754 AUPRO=0.9262
+[eval/capsule] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9629 I-AUROC(mean)=0.9701 P-AUROC=0.9740 AUPRO=0.8484
+[eval/leather] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9983 I-AUROC(mean)=1.0000 P-AUROC=0.9835 AUPRO=0.9506
+[eval/capsule] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.5221 I-AUROC(mean)=0.7371 P-AUROC=0.8677 AUPRO=0.6842
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/tile] fm_err        t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8869 AUPRO=0.6593
+[eval/leather] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9993 I-AUROC(mean)=1.0000 P-AUROC=0.9838 AUPRO=0.9511
+[eval/capsule] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.5313 I-AUROC(mean)=0.7371 P-AUROC=0.8708 AUPRO=0.6881
+[eval/tile] fm_err        t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8873 AUPRO=0.6598
+[eval/leather] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9997 I-AUROC(mean)=1.0000 P-AUROC=0.9843 AUPRO=0.9521
+[eval/tile] fm_err        t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8878 AUPRO=0.6602
+[eval/capsule] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.5680 I-AUROC(mean)=0.7371 P-AUROC=0.8778 AUPRO=0.6941
+[eval/leather] fm_err        t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9847 AUPRO=0.9506
+[eval/tile] fm_err        t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8872 AUPRO=0.6556
+[eval/capsule] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.5816 I-AUROC(mean)=0.7371 P-AUROC=0.8907 AUPRO=0.6894
+[eval/leather] fm_ratio      t=0.9  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9754 AUPRO=0.9334
+[eval/tile] fm_ratio      t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8839 AUPRO=0.6542
+[eval/capsule] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.5740 I-AUROC(mean)=0.7296 P-AUROC=0.8876 AUPRO=0.7901
+[eval/leather] fm_ratio      t=0.9  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9761 AUPRO=0.9341
+[eval/tile] fm_ratio      t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8842 AUPRO=0.6545
+[eval/capsule] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.6019 I-AUROC(mean)=0.7296 P-AUROC=0.8905 AUPRO=0.7936
+[eval/leather] fm_ratio      t=0.9  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9774 AUPRO=0.9354
+[eval/tile] fm_ratio      t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8847 AUPRO=0.6546
+[eval/capsule] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.6239 I-AUROC(mean)=0.7296 P-AUROC=0.8974 AUPRO=0.8012
+[eval/tile] fm_ratio      t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8838 AUPRO=0.6491
+[eval/leather] fm_ratio      t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9792 AUPRO=0.9353
+[eval/capsule] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.6282 I-AUROC(mean)=0.7296 P-AUROC=0.9109 AUPRO=0.8065
+[eval/tile] fm_err        t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8942 AUPRO=0.6759
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/leather] fm_err_lw     t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9667 AUPRO=0.9055
+[eval/tile] fm_err        t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8946 AUPRO=0.6765
+[eval/leather] fm_err_lw     t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9671 AUPRO=0.9061
+[eval/tile] fm_err        t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8953 AUPRO=0.6769
+[eval/leather] fm_err_lw     t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9677 AUPRO=0.9070
+[eval/tile] fm_err        t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8949 AUPRO=0.6721
+[eval/leather] fm_err_lw     t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9677 AUPRO=0.9021
+[eval/tile] fm_ratio      t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8895 AUPRO=0.6646
+[eval/leather] fm_err_avg    t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9728 AUPRO=0.9223
+[eval/tile] fm_ratio      t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8899 AUPRO=0.6650
+[eval/leather] fm_err_avg    t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9731 AUPRO=0.9228
+[eval/tile] fm_ratio      t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8904 AUPRO=0.6651
+[eval/leather] fm_err_avg    t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9737 AUPRO=0.9236
+[eval/tile] fm_ratio      t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8898 AUPRO=0.6596
+[eval/leather] fm_err_avg    t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9738 AUPRO=0.9200
+[eval/tile] fm_err        t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9018 AUPRO=0.6978
+[eval/leather] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9646 AUPRO=0.9022
+[eval/tile] fm_err        t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9023 AUPRO=0.6984
+[eval/leather] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9650 AUPRO=0.9029
+[eval/tile] fm_err        t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9030 AUPRO=0.6991
+[eval/leather] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9657 AUPRO=0.9036
+[eval/tile] fm_err        t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9028 AUPRO=0.6945
+[eval/tile] fm_ratio      t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8968 AUPRO=0.6848
+[eval/leather] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9654 AUPRO=0.8982
+[eval/tile] fm_ratio      t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8972 AUPRO=0.6853
+[eval/leather] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9702 AUPRO=0.9168
+[eval/tile] fm_ratio      t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8979 AUPRO=0.6858
+[eval/leather] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9706 AUPRO=0.9175
+[eval/tile] fm_ratio      t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8975 AUPRO=0.6804
+[eval/leather] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9712 AUPRO=0.9182
+[eval/tile] fm_err        t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9082 AUPRO=0.7205
+[eval/leather] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9714 AUPRO=0.9146
+[eval/tile] fm_err        t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9087 AUPRO=0.7213
+[eval/leather] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.7707 I-AUROC(mean)=0.9341 P-AUROC=0.8571 AUPRO=0.4988
+[eval/tile] fm_err        t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9095 AUPRO=0.7222
+[eval/leather] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.7565 I-AUROC(mean)=0.9341 P-AUROC=0.8604 AUPRO=0.5014
+[eval/tile] fm_err        t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9097 AUPRO=0.7181
+[eval/leather] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.7469 I-AUROC(mean)=0.9341 P-AUROC=0.8679 AUPRO=0.5067
+[eval/tile] fm_ratio      t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9011 AUPRO=0.7046
+[eval/leather] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.7602 I-AUROC(mean)=0.9341 P-AUROC=0.8813 AUPRO=0.5126
+[eval/tile] fm_ratio      t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9016 AUPRO=0.7054
+[eval/leather] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.8509 I-AUROC(mean)=0.9385 P-AUROC=0.8782 AUPRO=0.5702
+[eval/tile] fm_ratio      t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9024 AUPRO=0.7062
+[eval/leather] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.8485 I-AUROC(mean)=0.9385 P-AUROC=0.8808 AUPRO=0.5734
+[eval/tile] fm_ratio      t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9025 AUPRO=0.7015
+[eval/leather] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.8274 I-AUROC(mean)=0.9385 P-AUROC=0.8863 AUPRO=0.5787
+[eval/tile] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9867 I-AUROC(mean)=1.0000 P-AUROC=0.9147 AUPRO=0.7649
+[eval/leather] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.8203 I-AUROC(mean)=0.9385 P-AUROC=0.8946 AUPRO=0.5774
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/tile] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9942 I-AUROC(mean)=1.0000 P-AUROC=0.9154 AUPRO=0.7661
+[eval/tile] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9993 I-AUROC(mean)=1.0000 P-AUROC=0.9169 AUPRO=0.7679
+[eval/tile] fm_err        t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9182 AUPRO=0.7642
+[eval/tile] fm_ratio      t=0.9  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9028 AUPRO=0.7336
+[eval/tile] fm_ratio      t=0.9  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9040 AUPRO=0.7345
+[eval/tile] fm_ratio      t=0.9  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9062 AUPRO=0.7360
+[eval/tile] fm_ratio      t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9083 AUPRO=0.7322
+[eval/tile] fm_err_lw     t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8899 AUPRO=0.6666
+[eval/tile] fm_err_lw     t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8903 AUPRO=0.6671
+[eval/tile] fm_err_lw     t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8909 AUPRO=0.6675
+[eval/tile] fm_err_lw     t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8903 AUPRO=0.6628
+[eval/tile] fm_err_avg    t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8990 AUPRO=0.6934
+[eval/tile] fm_err_avg    t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8994 AUPRO=0.6939
+[eval/tile] fm_err_avg    t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.9001 AUPRO=0.6943
+[eval/tile] fm_err_avg    t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8998 AUPRO=0.6894
+[eval/tile] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8864 AUPRO=0.6594
+[eval/tile] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8867 AUPRO=0.6598
+[eval/tile] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8872 AUPRO=0.6599
+[eval/tile] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8864 AUPRO=0.6543
+[eval/tile] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8938 AUPRO=0.6805
+[eval/tile] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8942 AUPRO=0.6811
+[eval/tile] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8948 AUPRO=0.6813
+[eval/tile] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=1.0000 P-AUROC=0.8943 AUPRO=0.6758
+[eval/tile] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.6241 I-AUROC(mean)=0.8009 P-AUROC=0.6948 AUPRO=0.2717
+[eval/tile] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.6486 I-AUROC(mean)=0.8009 P-AUROC=0.6977 AUPRO=0.2751
+[eval/tile] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.6836 I-AUROC(mean)=0.8009 P-AUROC=0.7052 AUPRO=0.2847
+[eval/tile] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.7175 I-AUROC(mean)=0.8009 P-AUROC=0.7236 AUPRO=0.3130
+[eval/tile] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.7338 I-AUROC(mean)=0.8539 P-AUROC=0.7418 AUPRO=0.3511
+[eval/tile] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.7370 I-AUROC(mean)=0.8539 P-AUROC=0.7447 AUPRO=0.3547
+[eval/tile] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.7511 I-AUROC(mean)=0.8539 P-AUROC=0.7520 AUPRO=0.3641
+[eval/tile] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.7359 I-AUROC(mean)=0.8539 P-AUROC=0.7697 AUPRO=0.3873
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9996 P-AUROC=0.9785 AUPRO=0.9112 (0.104s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9992 P-AUROC=0.9792 AUPRO=0.9128 (0.104s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9992 P-AUROC=0.9807 AUPRO=0.9156 (0.104s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9828 AUPRO=0.9151 (0.104s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9790 AUPRO=0.9120 (0.104s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9996 P-AUROC=0.9798 AUPRO=0.9138 (0.104s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9992 P-AUROC=0.9813 AUPRO=0.9170 (0.104s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9984 P-AUROC=0.9836 AUPRO=0.9182 (0.104s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9996 P-AUROC=0.9785 AUPRO=0.9113 (0.229s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9992 P-AUROC=0.9792 AUPRO=0.9128 (0.229s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9992 P-AUROC=0.9807 AUPRO=0.9156 (0.229s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9828 AUPRO=0.9150 (0.229s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9996 P-AUROC=0.9792 AUPRO=0.9140 (0.228s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9996 P-AUROC=0.9800 AUPRO=0.9156 (0.228s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9984 P-AUROC=0.9814 AUPRO=0.9186 (0.228s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9976 P-AUROC=0.9837 AUPRO=0.9193 (0.228s/img)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/carpet] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9679 P-AUROC=0.9656 AUPRO=0.8394
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/metal_nut] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9712 AUPRO=0.9243 (0.079s/img)
+[eval/carpet] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9679 P-AUROC=0.9667 AUPRO=0.8421
+[eval/metal_nut] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9717 AUPRO=0.9252 (0.079s/img)
+[eval/carpet] fm_err        t=0.1  blur=4    I-AUROC(max)=0.9956 I-AUROC(mean)=0.9679 P-AUROC=0.9690 AUPRO=0.8477
+[eval/metal_nut] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9723 AUPRO=0.9264 (0.079s/img)
+[eval/metal_nut] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9734 AUPRO=0.9231 (0.079s/img)
+[eval/carpet] fm_err        t=0.1  blur=8    I-AUROC(max)=0.9956 I-AUROC(mean)=0.9679 P-AUROC=0.9724 AUPRO=0.8515
+[eval/carpet] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9980 I-AUROC(mean)=0.9715 P-AUROC=0.9631 AUPRO=0.8320
+[eval/metal_nut] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9995 P-AUROC=0.9696 AUPRO=0.9201 (0.078s/img)
+[eval/carpet] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9715 P-AUROC=0.9642 AUPRO=0.8350
+[eval/metal_nut] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9701 AUPRO=0.9213 (0.078s/img)
+[eval/carpet] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9715 P-AUROC=0.9667 AUPRO=0.8409
+[eval/metal_nut] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9711 AUPRO=0.9233 (0.078s/img)
+[eval/carpet] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9715 P-AUROC=0.9703 AUPRO=0.8459
+[eval/metal_nut] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9727 AUPRO=0.9221 (0.078s/img)
+[eval/carpet] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9691 P-AUROC=0.9742 AUPRO=0.8925
+[eval/carpet] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9691 P-AUROC=0.9752 AUPRO=0.8944
+[eval/carpet] fm_err        t=0.3  blur=4    I-AUROC(max)=0.9984 I-AUROC(mean)=0.9691 P-AUROC=0.9770 AUPRO=0.8979
+[eval/metal_nut] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9715 AUPRO=0.9250 (0.204s/img)
+[eval/carpet] fm_err        t=0.3  blur=8    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9691 P-AUROC=0.9797 AUPRO=0.8959
+[eval/metal_nut] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9719 AUPRO=0.9259 (0.204s/img)
+[eval/carpet] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9743 P-AUROC=0.9724 AUPRO=0.8843
+[eval/metal_nut] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9726 AUPRO=0.9271 (0.204s/img)
+[eval/metal_nut] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9736 AUPRO=0.9238 (0.204s/img)
+[eval/carpet] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9743 P-AUROC=0.9733 AUPRO=0.8863
+[eval/carpet] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9743 P-AUROC=0.9753 AUPRO=0.8899
+[eval/carpet] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.9980 I-AUROC(mean)=0.9743 P-AUROC=0.9781 AUPRO=0.8880
+[eval/carpet] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9699 P-AUROC=0.9761 AUPRO=0.9028
+[eval/metal_nut] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9702 AUPRO=0.9223 (0.204s/img)
+[eval/metal_nut] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9707 AUPRO=0.9235 (0.204s/img)
+[eval/carpet] fm_err        t=0.5  blur=2    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9699 P-AUROC=0.9770 AUPRO=0.9045
+[eval/metal_nut] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9715 AUPRO=0.9253 (0.204s/img)
+[eval/carpet] fm_err        t=0.5  blur=4    I-AUROC(max)=0.9984 I-AUROC(mean)=0.9699 P-AUROC=0.9786 AUPRO=0.9075
+[eval/metal_nut] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9730 AUPRO=0.9237 (0.204s/img)
+[eval/carpet] fm_err        t=0.5  blur=8    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9699 P-AUROC=0.9810 AUPRO=0.9064
+[eval/carpet] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9992 I-AUROC(mean)=0.9775 P-AUROC=0.9746 AUPRO=0.8974
+[eval/carpet] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9775 P-AUROC=0.9755 AUPRO=0.8992
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[eval/carpet] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9775 P-AUROC=0.9771 AUPRO=0.9023
+[eval/carpet] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.9980 I-AUROC(mean)=0.9775 P-AUROC=0.9796 AUPRO=0.9007
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/toothbrush] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9306 P-AUROC=0.9851 AUPRO=0.9154 (0.102s/img)
+[eval/toothbrush] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9250 P-AUROC=0.9854 AUPRO=0.9155 (0.102s/img)
+[eval/toothbrush] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9167 P-AUROC=0.9859 AUPRO=0.9134 (0.102s/img)
+[eval/carpet] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9980 I-AUROC(mean)=0.9675 P-AUROC=0.9769 AUPRO=0.9069
+[eval/toothbrush] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9139 P-AUROC=0.9865 AUPRO=0.8979 (0.102s/img)
+[eval/carpet] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9675 P-AUROC=0.9777 AUPRO=0.9086
+[eval/toothbrush] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9306 P-AUROC=0.9843 AUPRO=0.9109 (0.101s/img)
+[eval/toothbrush] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9250 P-AUROC=0.9847 AUPRO=0.9114 (0.101s/img)
+[eval/toothbrush] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9167 P-AUROC=0.9853 AUPRO=0.9098 (0.101s/img)
+[eval/toothbrush] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9139 P-AUROC=0.9861 AUPRO=0.8957 (0.101s/img)
+[eval/carpet] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9960 I-AUROC(mean)=0.9675 P-AUROC=0.9793 AUPRO=0.9117
+[eval/carpet] fm_err        t=0.7  blur=8    I-AUROC(max)=0.9956 I-AUROC(mean)=0.9675 P-AUROC=0.9818 AUPRO=0.9116
+[eval/toothbrush] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9361 P-AUROC=0.9851 AUPRO=0.9154 (0.226s/img)
+[eval/toothbrush] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9361 P-AUROC=0.9854 AUPRO=0.9155 (0.226s/img)
+[eval/toothbrush] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9222 P-AUROC=0.9859 AUPRO=0.9134 (0.226s/img)
+[eval/carpet] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9759 P-AUROC=0.9753 AUPRO=0.9059
+[eval/toothbrush] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9167 P-AUROC=0.9865 AUPRO=0.8978 (0.226s/img)
+[eval/carpet] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9759 P-AUROC=0.9762 AUPRO=0.9077
+[eval/toothbrush] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9361 P-AUROC=0.9844 AUPRO=0.9111 (0.228s/img)
+[eval/toothbrush] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9333 P-AUROC=0.9847 AUPRO=0.9115 (0.228s/img)
+[eval/toothbrush] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9278 P-AUROC=0.9853 AUPRO=0.9100 (0.228s/img)
+[eval/carpet] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9759 P-AUROC=0.9777 AUPRO=0.9108
+[eval/toothbrush] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9222 P-AUROC=0.9861 AUPRO=0.8953 (0.228s/img)
+[eval/carpet] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.9976 I-AUROC(mean)=0.9759 P-AUROC=0.9802 AUPRO=0.9108
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/metal_nut] fm_err        t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9712 P-AUROC=0.9651 AUPRO=0.8913
+[eval/carpet] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9502 P-AUROC=0.9805 AUPRO=0.9447
+[eval/metal_nut] fm_err        t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9712 P-AUROC=0.9654 AUPRO=0.8915
+[eval/carpet] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9996 I-AUROC(mean)=0.9502 P-AUROC=0.9813 AUPRO=0.9460
+[eval/metal_nut] fm_err        t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9712 P-AUROC=0.9662 AUPRO=0.8904
+[eval/carpet] fm_err        t=0.9  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9502 P-AUROC=0.9828 AUPRO=0.9485
+[eval/metal_nut] fm_err        t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9712 P-AUROC=0.9676 AUPRO=0.8797
+[eval/carpet] fm_err        t=0.9  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9502 P-AUROC=0.9853 AUPRO=0.9501
+target stage2.models.DDT.DiTwDDTHead loaded from models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt
+[eval/toothbrush] fm_err        t=0.1  blur=0    I-AUROC(max)=0.9028 I-AUROC(mean)=0.9222 P-AUROC=0.9856 AUPRO=0.9037
+[eval/metal_nut] fm_ratio      t=0.1  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9635 AUPRO=0.8811
+[eval/toothbrush] fm_err        t=0.1  blur=2    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9222 P-AUROC=0.9858 AUPRO=0.9032
+[eval/carpet] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9964 I-AUROC(mean)=0.9791 P-AUROC=0.9720 AUPRO=0.9143
+[eval/toothbrush] fm_err        t=0.1  blur=4    I-AUROC(max)=0.8972 I-AUROC(mean)=0.9222 P-AUROC=0.9862 AUPRO=0.8991
+[eval/toothbrush] fm_err        t=0.1  blur=8    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9222 P-AUROC=0.9864 AUPRO=0.8769
+[eval/metal_nut] fm_ratio      t=0.1  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9639 AUPRO=0.8811
+[eval/carpet] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9791 P-AUROC=0.9732 AUPRO=0.9156
+[eval/toothbrush] fm_ratio      t=0.1  blur=0    I-AUROC(max)=0.9056 I-AUROC(mean)=0.9194 P-AUROC=0.9850 AUPRO=0.8948
+[eval/toothbrush] fm_ratio      t=0.1  blur=2    I-AUROC(max)=0.9028 I-AUROC(mean)=0.9194 P-AUROC=0.9852 AUPRO=0.8940
+[eval/carpet] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9976 I-AUROC(mean)=0.9791 P-AUROC=0.9763 AUPRO=0.9178
+[eval/metal_nut] fm_ratio      t=0.1  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9647 AUPRO=0.8796
+[eval/toothbrush] fm_ratio      t=0.1  blur=4    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9194 P-AUROC=0.9856 AUPRO=0.8896
+[eval/toothbrush] fm_ratio      t=0.1  blur=8    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9194 P-AUROC=0.9856 AUPRO=0.8632
+[eval/toothbrush] fm_err        t=0.3  blur=0    I-AUROC(max)=0.9056 I-AUROC(mean)=0.9194 P-AUROC=0.9859 AUPRO=0.9091
+[eval/carpet] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9984 I-AUROC(mean)=0.9791 P-AUROC=0.9801 AUPRO=0.9160
+[eval/metal_nut] fm_ratio      t=0.1  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9660 AUPRO=0.8672
+[eval/toothbrush] fm_err        t=0.3  blur=2    I-AUROC(max)=0.9028 I-AUROC(mean)=0.9194 P-AUROC=0.9861 AUPRO=0.9086
+[eval/toothbrush] fm_err        t=0.3  blur=4    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9194 P-AUROC=0.9866 AUPRO=0.9053
+[eval/carpet] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9980 I-AUROC(mean)=0.9679 P-AUROC=0.9688 AUPRO=0.8555
+[eval/toothbrush] fm_err        t=0.3  blur=8    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9194 P-AUROC=0.9869 AUPRO=0.8860
+[eval/metal_nut] fm_err        t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9751 P-AUROC=0.9693 AUPRO=0.9067
+[eval/toothbrush] fm_ratio      t=0.3  blur=0    I-AUROC(max)=0.8972 I-AUROC(mean)=0.9167 P-AUROC=0.9853 AUPRO=0.8987
+[eval/carpet] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9679 P-AUROC=0.9699 AUPRO=0.8580
+[eval/toothbrush] fm_ratio      t=0.3  blur=2    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9167 P-AUROC=0.9855 AUPRO=0.8983
+[eval/toothbrush] fm_ratio      t=0.3  blur=4    I-AUROC(max)=0.8861 I-AUROC(mean)=0.9167 P-AUROC=0.9859 AUPRO=0.8942
+[eval/metal_nut] fm_err        t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9751 P-AUROC=0.9696 AUPRO=0.9072
+[eval/toothbrush] fm_ratio      t=0.3  blur=8    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9167 P-AUROC=0.9859 AUPRO=0.8706
+[eval/carpet] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.9964 I-AUROC(mean)=0.9679 P-AUROC=0.9720 AUPRO=0.8630
+[eval/toothbrush] fm_err        t=0.5  blur=0    I-AUROC(max)=0.9028 I-AUROC(mean)=0.9250 P-AUROC=0.9856 AUPRO=0.9104
+[eval/toothbrush] fm_err        t=0.5  blur=2    I-AUROC(max)=0.8944 I-AUROC(mean)=0.9250 P-AUROC=0.9859 AUPRO=0.9103
+[eval/metal_nut] fm_err        t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9751 P-AUROC=0.9703 AUPRO=0.9069
+[eval/carpet] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.9960 I-AUROC(mean)=0.9679 P-AUROC=0.9751 AUPRO=0.8651
+[eval/toothbrush] fm_err        t=0.5  blur=4    I-AUROC(max)=0.8944 I-AUROC(mean)=0.9250 P-AUROC=0.9864 AUPRO=0.9077
+[eval/toothbrush] fm_err        t=0.5  blur=8    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9250 P-AUROC=0.9869 AUPRO=0.8901
+[eval/metal_nut] fm_err        t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9751 P-AUROC=0.9716 AUPRO=0.8980
+[eval/toothbrush] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9167 P-AUROC=0.9848 AUPRO=0.8975
+[eval/carpet] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9675 P-AUROC=0.9748 AUPRO=0.8984
+[eval/toothbrush] fm_ratio      t=0.5  blur=2    I-AUROC(max)=0.8833 I-AUROC(mean)=0.9167 P-AUROC=0.9850 AUPRO=0.8973
+[eval/toothbrush] fm_ratio      t=0.5  blur=4    I-AUROC(max)=0.8833 I-AUROC(mean)=0.9167 P-AUROC=0.9854 AUPRO=0.8940
+[eval/metal_nut] fm_ratio      t=0.3  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9731 P-AUROC=0.9691 AUPRO=0.8970
+[eval/carpet] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9984 I-AUROC(mean)=0.9675 P-AUROC=0.9757 AUPRO=0.9003
+[eval/toothbrush] fm_ratio      t=0.5  blur=8    I-AUROC(max)=0.8806 I-AUROC(mean)=0.9167 P-AUROC=0.9856 AUPRO=0.8721
+[eval/toothbrush] fm_err        t=0.7  blur=0    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9306 P-AUROC=0.9846 AUPRO=0.9057
+[eval/toothbrush] fm_err        t=0.7  blur=2    I-AUROC(max)=0.9028 I-AUROC(mean)=0.9306 P-AUROC=0.9849 AUPRO=0.9057
+[eval/carpet] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9675 P-AUROC=0.9774 AUPRO=0.9036
+[eval/metal_nut] fm_ratio      t=0.3  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9731 P-AUROC=0.9695 AUPRO=0.8972
+[eval/toothbrush] fm_err        t=0.7  blur=4    I-AUROC(max)=0.9056 I-AUROC(mean)=0.9306 P-AUROC=0.9855 AUPRO=0.9038
+[eval/toothbrush] fm_err        t=0.7  blur=8    I-AUROC(max)=0.8944 I-AUROC(mean)=0.9306 P-AUROC=0.9861 AUPRO=0.8873
+[eval/carpet] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.9968 I-AUROC(mean)=0.9675 P-AUROC=0.9800 AUPRO=0.9018
+[eval/toothbrush] fm_ratio      t=0.7  blur=0    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9194 P-AUROC=0.9817 AUPRO=0.8595
+[eval/metal_nut] fm_ratio      t=0.3  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9731 P-AUROC=0.9703 AUPRO=0.8961
+[eval/toothbrush] fm_ratio      t=0.7  blur=2    I-AUROC(max)=0.8861 I-AUROC(mean)=0.9194 P-AUROC=0.9820 AUPRO=0.8600
+[eval/carpet] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9984 I-AUROC(mean)=0.9723 P-AUROC=0.9665 AUPRO=0.8474
+[eval/toothbrush] fm_ratio      t=0.7  blur=4    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9194 P-AUROC=0.9826 AUPRO=0.8580
+[eval/toothbrush] fm_ratio      t=0.7  blur=8    I-AUROC(max)=0.8861 I-AUROC(mean)=0.9194 P-AUROC=0.9829 AUPRO=0.8357
+[eval/metal_nut] fm_ratio      t=0.3  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9731 P-AUROC=0.9714 AUPRO=0.8846
+[eval/toothbrush] fm_err        t=0.9  blur=0    I-AUROC(max)=0.8972 I-AUROC(mean)=0.9306 P-AUROC=0.9787 AUPRO=0.8655
+[eval/carpet] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.9976 I-AUROC(mean)=0.9723 P-AUROC=0.9676 AUPRO=0.8501
+[eval/toothbrush] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9028 I-AUROC(mean)=0.9306 P-AUROC=0.9794 AUPRO=0.8676
+[eval/metal_nut] fm_err        t=0.5  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9790 P-AUROC=0.9697 AUPRO=0.9141
+[eval/toothbrush] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9083 I-AUROC(mean)=0.9306 P-AUROC=0.9806 AUPRO=0.8684
+[eval/carpet] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9723 P-AUROC=0.9699 AUPRO=0.8554
+[eval/toothbrush] fm_err        t=0.9  blur=8    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9306 P-AUROC=0.9821 AUPRO=0.8526
+[eval/toothbrush] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9361 P-AUROC=0.9597 AUPRO=0.6511
+[eval/metal_nut] fm_err        t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9790 P-AUROC=0.9701 AUPRO=0.9148
+[eval/toothbrush] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9361 P-AUROC=0.9599 AUPRO=0.6447
+[eval/carpet] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.9972 I-AUROC(mean)=0.9723 P-AUROC=0.9731 AUPRO=0.8586
+[eval/toothbrush] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.8861 I-AUROC(mean)=0.9361 P-AUROC=0.9598 AUPRO=0.6242
+[eval/toothbrush] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.8694 I-AUROC(mean)=0.9361 P-AUROC=0.9547 AUPRO=0.5605
+[eval/metal_nut] fm_err        t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9790 P-AUROC=0.9708 AUPRO=0.9152
+[eval/carpet] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9747 P-AUROC=0.9724 AUPRO=0.8884
+[eval/toothbrush] fm_err_lw     t=all  blur=0    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9194 P-AUROC=0.9857 AUPRO=0.9056
+[eval/toothbrush] fm_err_lw     t=all  blur=2    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9194 P-AUROC=0.9859 AUPRO=0.9051
+[eval/toothbrush] fm_err_lw     t=all  blur=4    I-AUROC(max)=0.8944 I-AUROC(mean)=0.9194 P-AUROC=0.9863 AUPRO=0.9013
+[eval/carpet] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9747 P-AUROC=0.9734 AUPRO=0.8905
+[eval/metal_nut] fm_err        t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9790 P-AUROC=0.9720 AUPRO=0.9089
+[eval/toothbrush] fm_err_lw     t=all  blur=8    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9194 P-AUROC=0.9866 AUPRO=0.8800
+[eval/toothbrush] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9250 P-AUROC=0.9854 AUPRO=0.9077
+[eval/carpet] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.9988 I-AUROC(mean)=0.9747 P-AUROC=0.9753 AUPRO=0.8940
+[eval/toothbrush] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9250 P-AUROC=0.9857 AUPRO=0.9074
+[eval/metal_nut] fm_ratio      t=0.5  blur=0    I-AUROC(max)=0.9995 I-AUROC(mean)=0.9717 P-AUROC=0.9704 AUPRO=0.9040
+[eval/toothbrush] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.8944 I-AUROC(mean)=0.9250 P-AUROC=0.9861 AUPRO=0.9042
+[eval/toothbrush] fm_err_avg    t=all  blur=8    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9250 P-AUROC=0.9865 AUPRO=0.8846
+[eval/carpet] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.9976 I-AUROC(mean)=0.9747 P-AUROC=0.9780 AUPRO=0.8916
+[eval/toothbrush] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=0.9056 I-AUROC(mean)=0.9194 P-AUROC=0.9850 AUPRO=0.8961
+[eval/metal_nut] fm_ratio      t=0.5  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9717 P-AUROC=0.9708 AUPRO=0.9044
+[eval/toothbrush] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=0.8972 I-AUROC(mean)=0.9194 P-AUROC=0.9853 AUPRO=0.8953
+[eval/carpet] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.6449 I-AUROC(mean)=0.7484 P-AUROC=0.8674 AUPRO=0.6107
+[eval/toothbrush] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9194 P-AUROC=0.9856 AUPRO=0.8907
+[eval/metal_nut] fm_ratio      t=0.5  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9717 P-AUROC=0.9715 AUPRO=0.9041
+[eval/toothbrush] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9194 P-AUROC=0.9856 AUPRO=0.8651
+[eval/carpet] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.6356 I-AUROC(mean)=0.7484 P-AUROC=0.8707 AUPRO=0.6179
+[eval/toothbrush] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=0.9000 I-AUROC(mean)=0.9139 P-AUROC=0.9845 AUPRO=0.8905
+[eval/toothbrush] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=0.8917 I-AUROC(mean)=0.9139 P-AUROC=0.9847 AUPRO=0.8899
+[eval/metal_nut] fm_ratio      t=0.5  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9717 P-AUROC=0.9727 AUPRO=0.8946
+[eval/toothbrush] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=0.8889 I-AUROC(mean)=0.9139 P-AUROC=0.9851 AUPRO=0.8851
+[eval/carpet] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.6196 I-AUROC(mean)=0.7484 P-AUROC=0.8785 AUPRO=0.6355
+[eval/toothbrush] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=0.8861 I-AUROC(mean)=0.9139 P-AUROC=0.9850 AUPRO=0.8582
+[eval/toothbrush] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.4861 I-AUROC(mean)=0.6639 P-AUROC=0.8606 AUPRO=0.7122
+[eval/metal_nut] fm_err        t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9761 P-AUROC=0.9685 AUPRO=0.9133
+[eval/carpet] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.5879 I-AUROC(mean)=0.7484 P-AUROC=0.8947 AUPRO=0.6667
+[eval/toothbrush] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.5139 I-AUROC(mean)=0.6639 P-AUROC=0.8628 AUPRO=0.7166
+[eval/toothbrush] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.5750 I-AUROC(mean)=0.6639 P-AUROC=0.8682 AUPRO=0.7270
+[eval/toothbrush] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.6972 I-AUROC(mean)=0.6639 P-AUROC=0.8818 AUPRO=0.7486
+[eval/carpet] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.7376 I-AUROC(mean)=0.7364 P-AUROC=0.8895 AUPRO=0.6886
+[eval/metal_nut] fm_err        t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9761 P-AUROC=0.9689 AUPRO=0.9142
+[eval/toothbrush] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.6194 I-AUROC(mean)=0.6889 P-AUROC=0.8786 AUPRO=0.7652
+[eval/toothbrush] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.6444 I-AUROC(mean)=0.6889 P-AUROC=0.8799 AUPRO=0.7683
+[eval/toothbrush] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.6611 I-AUROC(mean)=0.6889 P-AUROC=0.8829 AUPRO=0.7756
+[eval/carpet] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.7267 I-AUROC(mean)=0.7364 P-AUROC=0.8923 AUPRO=0.6955
+[eval/metal_nut] fm_err        t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9761 P-AUROC=0.9698 AUPRO=0.9154
+[eval/toothbrush] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.6583 I-AUROC(mean)=0.6889 P-AUROC=0.8897 AUPRO=0.7875
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/carpet] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.7063 I-AUROC(mean)=0.7364 P-AUROC=0.8987 AUPRO=0.7118
+[eval/metal_nut] fm_err        t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9761 P-AUROC=0.9713 AUPRO=0.9113
+[eval/carpet] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.6601 I-AUROC(mean)=0.7364 P-AUROC=0.9116 AUPRO=0.7407
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md
+[eval/metal_nut] fm_ratio      t=0.7  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9633 P-AUROC=0.9691 AUPRO=0.8974
+[eval/metal_nut] fm_ratio      t=0.7  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9633 P-AUROC=0.9696 AUPRO=0.8981
+[eval/metal_nut] fm_ratio      t=0.7  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9633 P-AUROC=0.9705 AUPRO=0.8981
+[eval/metal_nut] fm_ratio      t=0.7  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9633 P-AUROC=0.9721 AUPRO=0.8897
+[eval/metal_nut] fm_err        t=0.9  blur=0    I-AUROC(max)=0.9907 I-AUROC(mean)=0.9609 P-AUROC=0.9565 AUPRO=0.8825
+[eval/metal_nut] fm_err        t=0.9  blur=2    I-AUROC(max)=0.9932 I-AUROC(mean)=0.9609 P-AUROC=0.9576 AUPRO=0.8844
+[eval/metal_nut] fm_err        t=0.9  blur=4    I-AUROC(max)=0.9956 I-AUROC(mean)=0.9609 P-AUROC=0.9598 AUPRO=0.8882
+[eval/metal_nut] fm_err        t=0.9  blur=8    I-AUROC(max)=0.9980 I-AUROC(mean)=0.9609 P-AUROC=0.9641 AUPRO=0.8890
+[eval/metal_nut] fm_ratio      t=0.9  blur=0    I-AUROC(max)=0.9848 I-AUROC(mean)=0.8954 P-AUROC=0.9639 AUPRO=0.8392
+[eval/metal_nut] fm_ratio      t=0.9  blur=2    I-AUROC(max)=0.9853 I-AUROC(mean)=0.8954 P-AUROC=0.9647 AUPRO=0.8397
+[eval/metal_nut] fm_ratio      t=0.9  blur=4    I-AUROC(max)=0.9848 I-AUROC(mean)=0.8954 P-AUROC=0.9665 AUPRO=0.8388
+[eval/metal_nut] fm_ratio      t=0.9  blur=8    I-AUROC(max)=0.9853 I-AUROC(mean)=0.8954 P-AUROC=0.9698 AUPRO=0.8244
+[eval/metal_nut] fm_err_lw     t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9736 P-AUROC=0.9665 AUPRO=0.8967
+[eval/metal_nut] fm_err_lw     t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9736 P-AUROC=0.9669 AUPRO=0.8969
+[eval/metal_nut] fm_err_lw     t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9736 P-AUROC=0.9676 AUPRO=0.8961
+[eval/metal_nut] fm_err_lw     t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9736 P-AUROC=0.9689 AUPRO=0.8858
+[eval/metal_nut] fm_err_avg    t=all  blur=0    I-AUROC(max)=0.9995 I-AUROC(mean)=0.9731 P-AUROC=0.9689 AUPRO=0.9075
+[eval/metal_nut] fm_err_avg    t=all  blur=2    I-AUROC(max)=0.9995 I-AUROC(mean)=0.9731 P-AUROC=0.9692 AUPRO=0.9080
+[eval/metal_nut] fm_err_avg    t=all  blur=4    I-AUROC(max)=0.9995 I-AUROC(mean)=0.9731 P-AUROC=0.9700 AUPRO=0.9081
+[eval/metal_nut] fm_err_avg    t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9731 P-AUROC=0.9713 AUPRO=0.9001
+[eval/metal_nut] fm_ratio_lw   t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9655 AUPRO=0.8863
+[eval/metal_nut] fm_ratio_lw   t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9659 AUPRO=0.8864
+[eval/metal_nut] fm_ratio_lw   t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9666 AUPRO=0.8849
+[eval/metal_nut] fm_ratio_lw   t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9682 P-AUROC=0.9678 AUPRO=0.8728
+[eval/metal_nut] fm_ratio_avg  t=all  blur=0    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9653 P-AUROC=0.9701 AUPRO=0.8954
+[eval/metal_nut] fm_ratio_avg  t=all  blur=2    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9653 P-AUROC=0.9705 AUPRO=0.8956
+[eval/metal_nut] fm_ratio_avg  t=all  blur=4    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9653 P-AUROC=0.9712 AUPRO=0.8944
+[eval/metal_nut] fm_ratio_avg  t=all  blur=8    I-AUROC(max)=1.0000 I-AUROC(mean)=0.9653 P-AUROC=0.9724 AUPRO=0.8824
+[eval/metal_nut] fm_ref_lw     t=all  blur=0    I-AUROC(max)=0.6525 I-AUROC(mean)=0.7454 P-AUROC=0.6138 AUPRO=0.4185
+[eval/metal_nut] fm_ref_lw     t=all  blur=2    I-AUROC(max)=0.6760 I-AUROC(mean)=0.7454 P-AUROC=0.6146 AUPRO=0.4233
+[eval/metal_nut] fm_ref_lw     t=all  blur=4    I-AUROC(max)=0.7155 I-AUROC(mean)=0.7454 P-AUROC=0.6167 AUPRO=0.4361
+[eval/metal_nut] fm_ref_lw     t=all  blur=8    I-AUROC(max)=0.7761 I-AUROC(mean)=0.7454 P-AUROC=0.6216 AUPRO=0.4704
+[eval/metal_nut] fm_ref_avg    t=all  blur=0    I-AUROC(max)=0.7644 I-AUROC(mean)=0.7483 P-AUROC=0.6177 AUPRO=0.6211
+[eval/metal_nut] fm_ref_avg    t=all  blur=2    I-AUROC(max)=0.7962 I-AUROC(mean)=0.7483 P-AUROC=0.6183 AUPRO=0.6248
+[eval/metal_nut] fm_ref_avg    t=all  blur=4    I-AUROC(max)=0.8177 I-AUROC(mean)=0.7483 P-AUROC=0.6194 AUPRO=0.6331
+[eval/metal_nut] fm_ref_avg    t=all  blur=8    I-AUROC(max)=0.8324 I-AUROC(mean)=0.7483 P-AUROC=0.6209 AUPRO=0.6467
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/results.csv (80 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/report.md

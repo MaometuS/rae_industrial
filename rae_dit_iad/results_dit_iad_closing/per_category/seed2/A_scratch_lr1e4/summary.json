@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "scope": "toothbrush",
+      "steps": 4000,
+      "best_val": 0.1658088058233261,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt"
+    }
+  ]
+}

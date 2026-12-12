@@ -1,0 +1,2282 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/transistor] 193 train / 20 val normal images (cats: transistor)
+[iad/transistor] batch 2 x 4 accumulation = effective 8
+[iad/transistor] encoder offloaded to CPU (latents cached)
+[iad/transistor] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/transistor] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/transistor] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/transistor] step 50/4000 loss_fm=2.1139 loss_total=2.1139 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 100/4000 loss_fm=1.5400 loss_total=1.5400 lr_dit=0.0000 (1.03s/step)
+[iad/transistor] step 150/4000 loss_fm=1.3161 loss_total=1.3161 lr_dit=0.0000 (0.90s/step)
+[iad/transistor] step 200/4000 loss_fm=0.7532 loss_total=0.7532 lr_dit=0.0001 (1.07s/step)
+[iad/transistor] step 250/4000 loss_fm=0.4852 loss_total=0.4852 lr_dit=0.0001 (0.91s/step)
+[iad/transistor] step 250 val_fm=0.4588 val_total=0.4588
+[iad/transistor] new best val_fm=0.4588 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 300/4000 loss_fm=0.4254 loss_total=0.4254 lr_dit=0.0001 (1.22s/step)
+[iad/transistor] step 350/4000 loss_fm=0.3912 loss_total=0.3912 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 400/4000 loss_fm=0.3644 loss_total=0.3644 lr_dit=0.0001 (1.06s/step)
+[iad/transistor] step 450/4000 loss_fm=0.3379 loss_total=0.3379 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 500/4000 loss_fm=0.3229 loss_total=0.3229 lr_dit=0.0001 (1.01s/step)
+[iad/transistor] step 500 val_fm=0.3056 val_total=0.3056
+[iad/transistor] new best val_fm=0.3056 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 550/4000 loss_fm=0.3026 loss_total=0.3026 lr_dit=0.0001 (1.16s/step)
+[iad/transistor] step 600/4000 loss_fm=0.2899 loss_total=0.2899 lr_dit=0.0001 (0.98s/step)
+[iad/transistor] step 650/4000 loss_fm=0.2826 loss_total=0.2826 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 700/4000 loss_fm=0.2737 loss_total=0.2737 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 750/4000 loss_fm=0.2633 loss_total=0.2633 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 750 val_fm=0.2548 val_total=0.2548
+[iad/transistor] new best val_fm=0.2548 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 800/4000 loss_fm=0.2553 loss_total=0.2553 lr_dit=0.0001 (1.22s/step)
+[iad/transistor] step 850/4000 loss_fm=0.2571 loss_total=0.2571 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 900/4000 loss_fm=0.2504 loss_total=0.2504 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 950/4000 loss_fm=0.2392 loss_total=0.2392 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1000/4000 loss_fm=0.2373 loss_total=0.2373 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 1000 val_fm=0.2333 val_total=0.2333
+[iad/transistor] new best val_fm=0.2333 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1050/4000 loss_fm=0.2328 loss_total=0.2328 lr_dit=0.0001 (1.16s/step)
+[iad/transistor] step 1100/4000 loss_fm=0.2339 loss_total=0.2339 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1150/4000 loss_fm=0.2278 loss_total=0.2278 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1200/4000 loss_fm=0.2212 loss_total=0.2212 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1250/4000 loss_fm=0.2238 loss_total=0.2238 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1250 val_fm=0.2230 val_total=0.2230
+[iad/transistor] new best val_fm=0.2230 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1300/4000 loss_fm=0.2127 loss_total=0.2127 lr_dit=0.0001 (1.25s/step)
+[iad/transistor] step 1350/4000 loss_fm=0.2134 loss_total=0.2134 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1400/4000 loss_fm=0.2128 loss_total=0.2128 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1450/4000 loss_fm=0.2057 loss_total=0.2057 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1500/4000 loss_fm=0.2044 loss_total=0.2044 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 1500 val_fm=0.2142 val_total=0.2142
+[iad/transistor] new best val_fm=0.2142 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1550/4000 loss_fm=0.2067 loss_total=0.2067 lr_dit=0.0001 (1.16s/step)
+[iad/transistor] step 1600/4000 loss_fm=0.2061 loss_total=0.2061 lr_dit=0.0001 (1.03s/step)
+[iad/transistor] step 1650/4000 loss_fm=0.2016 loss_total=0.2016 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 1700/4000 loss_fm=0.2040 loss_total=0.2040 lr_dit=0.0001 (1.03s/step)
+[iad/transistor] step 1750/4000 loss_fm=0.1943 loss_total=0.1943 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1750 val_fm=0.2078 val_total=0.2078
+[iad/transistor] new best val_fm=0.2078 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1800/4000 loss_fm=0.1956 loss_total=0.1956 lr_dit=0.0001 (1.25s/step)
+[iad/transistor] step 1850/4000 loss_fm=0.1928 loss_total=0.1928 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 1900/4000 loss_fm=0.1944 loss_total=0.1944 lr_dit=0.0001 (1.02s/step)
+[iad/transistor] step 1950/4000 loss_fm=0.1931 loss_total=0.1931 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 2000/4000 loss_fm=0.1875 loss_total=0.1875 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 2000 val_fm=0.2033 val_total=0.2033
+[iad/transistor] new best val_fm=0.2033 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2050/4000 loss_fm=0.1859 loss_total=0.1859 lr_dit=0.0001 (1.17s/step)
+[iad/transistor] step 2100/4000 loss_fm=0.1844 loss_total=0.1844 lr_dit=0.0001 (1.02s/step)
+[iad/transistor] step 2150/4000 loss_fm=0.1808 loss_total=0.1808 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 2200/4000 loss_fm=0.1873 loss_total=0.1873 lr_dit=0.0001 (1.01s/step)
+[iad/transistor] step 2250/4000 loss_fm=0.1844 loss_total=0.1844 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 2250 val_fm=0.1988 val_total=0.1988
+[iad/transistor] new best val_fm=0.1988 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2300/4000 loss_fm=0.1795 loss_total=0.1795 lr_dit=0.0001 (1.27s/step)
+[iad/transistor] step 2350/4000 loss_fm=0.1809 loss_total=0.1809 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 2400/4000 loss_fm=0.1800 loss_total=0.1800 lr_dit=0.0001 (1.05s/step)
+[iad/transistor] step 2450/4000 loss_fm=0.1770 loss_total=0.1770 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 2500/4000 loss_fm=0.1758 loss_total=0.1758 lr_dit=0.0000 (1.04s/step)
+[iad/transistor] step 2500 val_fm=0.1957 val_total=0.1957
+[iad/transistor] new best val_fm=0.1957 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2550/4000 loss_fm=0.1789 loss_total=0.1789 lr_dit=0.0000 (1.17s/step)
+[iad/transistor] step 2600/4000 loss_fm=0.1751 loss_total=0.1751 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 2650/4000 loss_fm=0.1734 loss_total=0.1734 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 2700/4000 loss_fm=0.1733 loss_total=0.1733 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 2750/4000 loss_fm=0.1721 loss_total=0.1721 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 2750 val_fm=0.1928 val_total=0.1928
+[iad/transistor] new best val_fm=0.1928 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2800/4000 loss_fm=0.1700 loss_total=0.1700 lr_dit=0.0000 (1.27s/step)
+[iad/transistor] step 2850/4000 loss_fm=0.1669 loss_total=0.1669 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 2900/4000 loss_fm=0.1736 loss_total=0.1736 lr_dit=0.0000 (1.04s/step)
+[iad/transistor] step 2950/4000 loss_fm=0.1710 loss_total=0.1710 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3000/4000 loss_fm=0.1690 loss_total=0.1690 lr_dit=0.0000 (1.06s/step)
+[iad/transistor] step 3000 val_fm=0.1919 val_total=0.1919
+[iad/transistor] new best val_fm=0.1919 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 3050/4000 loss_fm=0.1683 loss_total=0.1683 lr_dit=0.0000 (1.18s/step)
+[iad/transistor] step 3100/4000 loss_fm=0.1691 loss_total=0.1691 lr_dit=0.0000 (1.04s/step)
+[iad/transistor] step 3150/4000 loss_fm=0.1610 loss_total=0.1610 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 3200/4000 loss_fm=0.1596 loss_total=0.1596 lr_dit=0.0000 (1.06s/step)
+[iad/transistor] step 3250/4000 loss_fm=0.1630 loss_total=0.1630 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3250 val_fm=0.1912 val_total=0.1912
+[iad/transistor] new best val_fm=0.1912 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 3300/4000 loss_fm=0.1621 loss_total=0.1621 lr_dit=0.0000 (1.27s/step)
+[iad/transistor] step 3350/4000 loss_fm=0.1566 loss_total=0.1566 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3400/4000 loss_fm=0.1645 loss_total=0.1645 lr_dit=0.0000 (1.06s/step)
+[iad/transistor] step 3450/4000 loss_fm=0.1595 loss_total=0.1595 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3500/4000 loss_fm=0.1626 loss_total=0.1626 lr_dit=0.0000 (1.04s/step)
+[iad/transistor] step 3500 val_fm=0.1913 val_total=0.1913
+[iad/transistor] step 3550/4000 loss_fm=0.1565 loss_total=0.1565 lr_dit=0.0000 (0.97s/step)
+[iad/transistor] step 3600/4000 loss_fm=0.1576 loss_total=0.1576 lr_dit=0.0000 (1.06s/step)
+[iad/transistor] step 3650/4000 loss_fm=0.1555 loss_total=0.1555 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3700/4000 loss_fm=0.1586 loss_total=0.1586 lr_dit=0.0000 (1.02s/step)
+[iad/transistor] step 3750/4000 loss_fm=0.1569 loss_total=0.1569 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3750 val_fm=0.1911 val_total=0.1911
+[iad/transistor] new best val_fm=0.1911 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 3800/4000 loss_fm=0.1518 loss_total=0.1518 lr_dit=0.0000 (1.27s/step)
+[iad/transistor] step 3850/4000 loss_fm=0.1529 loss_total=0.1529 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3900/4000 loss_fm=0.1544 loss_total=0.1544 lr_dit=0.0000 (1.04s/step)
+[iad/transistor] step 3950/4000 loss_fm=0.1518 loss_total=0.1518 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 4000/4000 loss_fm=0.1526 loss_total=0.1526 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 4000 val_fm=0.1913 val_total=0.1913
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.19110289663076402
+[iad/transistor] eval-only checkpoint transistor_best.pt: 3.4 GB (not resumable)
+[iad/transistor] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "transistor",
+      "steps": 4000,
+      "best_val": 0.19110289663076402,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt"
+    }
+  ]
+}
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 83cb2fa8-fa7a-4bec-ae73-a13a1550ff7a)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: f74a68f6-c5bd-4807-a489-68a99c6730be)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 4d982998-0396-4ff4-b7f0-148cc01db7a3)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 9fc83f79-18b5-4521-a751-926898721f7c)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 7f7f5862-11fb-4d94-b2b8-aa7e0bffb376)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 8a4f738a-781f-49e2-b702-5d51950b20fe)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/preprocessor_config.json
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/processor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 827dff9b-7593-4fe5-9469-bb6495339bd6)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/processor_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/processor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 78892142-b34a-4cd9-b479-d2e742d0d390)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/processor_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/processor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 1d418cfb-8084-4d09-ac8c-98ffb3730ee4)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/processor_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/processor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 39c289a5-16b0-4925-b9e2-d7e5109b15d7)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/processor_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/processor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 8374dc4e-4aae-4511-bece-5908e2ada90f)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/processor_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/processor_config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: ac96e673-97dc-478d-9f1a-eeeafcedff71)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/processor_config.json
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 3df5daa8-e8a2-470b-baa5-7f7ecaaaaf5f)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 91f9daa7-aa0f-4b53-805e-f2b19cf67c72)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 131a8f1c-b2e0-48bb-a818-e9043df7cae1)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /facebook/dinov2-with-registers-base/resolve/main/config.json (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno -3] Temporary failure in name resolution)"))'), '(Request ID: 86a27831-5bc5-4a55-9532-53983527939d)')' thrown while requesting HEAD https://huggingface.co/facebook/dinov2-with-registers-base/resolve/main/config.json
+Retrying in 8s [Retry 4/5].
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/transistor] 193 train / 20 val normal images (cats: transistor)
+[iad/transistor] batch 2 x 4 accumulation = effective 8
+[iad/transistor] encoder offloaded to CPU (latents cached)
+[iad/transistor] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/transistor] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/transistor] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/transistor] step 50/4000 loss_fm=2.1139 loss_total=2.1139 lr_dit=0.0000 (0.99s/step)
+[iad/transistor] step 100/4000 loss_fm=1.5400 loss_total=1.5400 lr_dit=0.0000 (1.11s/step)
+[iad/transistor] step 150/4000 loss_fm=1.3161 loss_total=1.3161 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 200/4000 loss_fm=0.7532 loss_total=0.7532 lr_dit=0.0001 (1.08s/step)
+[iad/transistor] step 250/4000 loss_fm=0.4852 loss_total=0.4852 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 250 val_fm=0.4588 val_total=0.4588
+[iad/transistor] new best val_fm=0.4588 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 300/4000 loss_fm=0.4254 loss_total=0.4254 lr_dit=0.0001 (1.26s/step)
+[iad/transistor] step 350/4000 loss_fm=0.3912 loss_total=0.3912 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 400/4000 loss_fm=0.3644 loss_total=0.3644 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 450/4000 loss_fm=0.3379 loss_total=0.3379 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 500/4000 loss_fm=0.3229 loss_total=0.3229 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 500 val_fm=0.3056 val_total=0.3056
+[iad/transistor] new best val_fm=0.3056 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 550/4000 loss_fm=0.3026 loss_total=0.3026 lr_dit=0.0001 (1.15s/step)
+[iad/transistor] step 600/4000 loss_fm=0.2899 loss_total=0.2899 lr_dit=0.0001 (1.02s/step)
+[iad/transistor] step 650/4000 loss_fm=0.2826 loss_total=0.2826 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 700/4000 loss_fm=0.2737 loss_total=0.2737 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 750/4000 loss_fm=0.2633 loss_total=0.2633 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 750 val_fm=0.2548 val_total=0.2548
+[iad/transistor] new best val_fm=0.2548 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 800/4000 loss_fm=0.2553 loss_total=0.2553 lr_dit=0.0001 (1.27s/step)
+[iad/transistor] step 850/4000 loss_fm=0.2571 loss_total=0.2571 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 900/4000 loss_fm=0.2504 loss_total=0.2504 lr_dit=0.0001 (1.05s/step)
+[iad/transistor] step 950/4000 loss_fm=0.2392 loss_total=0.2392 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 1000/4000 loss_fm=0.2373 loss_total=0.2373 lr_dit=0.0001 (1.01s/step)
+[iad/transistor] step 1000 val_fm=0.2333 val_total=0.2333
+[iad/transistor] new best val_fm=0.2333 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1050/4000 loss_fm=0.2328 loss_total=0.2328 lr_dit=0.0001 (1.15s/step)
+[iad/transistor] step 1100/4000 loss_fm=0.2339 loss_total=0.2339 lr_dit=0.0001 (1.01s/step)
+[iad/transistor] step 1150/4000 loss_fm=0.2278 loss_total=0.2278 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 1200/4000 loss_fm=0.2212 loss_total=0.2212 lr_dit=0.0001 (1.03s/step)
+[iad/transistor] step 1250/4000 loss_fm=0.2238 loss_total=0.2238 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1250 val_fm=0.2230 val_total=0.2230
+[iad/transistor] new best val_fm=0.2230 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1300/4000 loss_fm=0.2127 loss_total=0.2127 lr_dit=0.0001 (1.24s/step)
+[iad/transistor] step 1350/4000 loss_fm=0.2134 loss_total=0.2134 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 1400/4000 loss_fm=0.2128 loss_total=0.2128 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1450/4000 loss_fm=0.2057 loss_total=0.2057 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 1500/4000 loss_fm=0.2044 loss_total=0.2044 lr_dit=0.0001 (1.03s/step)
+[iad/transistor] step 1500 val_fm=0.2142 val_total=0.2142
+[iad/transistor] new best val_fm=0.2142 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1550/4000 loss_fm=0.2067 loss_total=0.2067 lr_dit=0.0001 (1.18s/step)
+[iad/transistor] step 1600/4000 loss_fm=0.2061 loss_total=0.2061 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1650/4000 loss_fm=0.2016 loss_total=0.2016 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 1700/4000 loss_fm=0.2040 loss_total=0.2040 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1750/4000 loss_fm=0.1943 loss_total=0.1943 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 1750 val_fm=0.2078 val_total=0.2078
+[iad/transistor] new best val_fm=0.2078 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 1800/4000 loss_fm=0.1956 loss_total=0.1956 lr_dit=0.0001 (1.27s/step)
+[iad/transistor] step 1850/4000 loss_fm=0.1928 loss_total=0.1928 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1900/4000 loss_fm=0.1944 loss_total=0.1944 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 1950/4000 loss_fm=0.1931 loss_total=0.1931 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 2000/4000 loss_fm=0.1875 loss_total=0.1875 lr_dit=0.0001 (1.04s/step)
+[iad/transistor] step 2000 val_fm=0.2033 val_total=0.2033
+[iad/transistor] new best val_fm=0.2033 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2050/4000 loss_fm=0.1859 loss_total=0.1859 lr_dit=0.0001 (1.19s/step)
+[iad/transistor] step 2100/4000 loss_fm=0.1844 loss_total=0.1844 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 2150/4000 loss_fm=0.1808 loss_total=0.1808 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 2200/4000 loss_fm=0.1873 loss_total=0.1873 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 2250/4000 loss_fm=0.1844 loss_total=0.1844 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 2250 val_fm=0.1988 val_total=0.1988
+[iad/transistor] new best val_fm=0.1988 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2300/4000 loss_fm=0.1795 loss_total=0.1795 lr_dit=0.0001 (1.21s/step)
+[iad/transistor] step 2350/4000 loss_fm=0.1809 loss_total=0.1809 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 2400/4000 loss_fm=0.1800 loss_total=0.1800 lr_dit=0.0001 (1.01s/step)
+[iad/transistor] step 2450/4000 loss_fm=0.1770 loss_total=0.1770 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 2500/4000 loss_fm=0.1758 loss_total=0.1758 lr_dit=0.0000 (1.02s/step)
+[iad/transistor] step 2500 val_fm=0.1957 val_total=0.1957
+[iad/transistor] new best val_fm=0.1957 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2550/4000 loss_fm=0.1789 loss_total=0.1789 lr_dit=0.0000 (1.15s/step)
+[iad/transistor] step 2600/4000 loss_fm=0.1751 loss_total=0.1751 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 2650/4000 loss_fm=0.1734 loss_total=0.1734 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 2700/4000 loss_fm=0.1733 loss_total=0.1733 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 2750/4000 loss_fm=0.1721 loss_total=0.1721 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 2750 val_fm=0.1928 val_total=0.1928
+[iad/transistor] new best val_fm=0.1928 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 2800/4000 loss_fm=0.1700 loss_total=0.1700 lr_dit=0.0000 (1.25s/step)
+[iad/transistor] step 2850/4000 loss_fm=0.1669 loss_total=0.1669 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 2900/4000 loss_fm=0.1736 loss_total=0.1736 lr_dit=0.0000 (1.02s/step)
+[iad/transistor] step 2950/4000 loss_fm=0.1710 loss_total=0.1710 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3000/4000 loss_fm=0.1690 loss_total=0.1690 lr_dit=0.0000 (1.02s/step)
+[iad/transistor] step 3000 val_fm=0.1919 val_total=0.1919
+[iad/transistor] new best val_fm=0.1919 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 3050/4000 loss_fm=0.1683 loss_total=0.1683 lr_dit=0.0000 (1.16s/step)
+[iad/transistor] step 3100/4000 loss_fm=0.1691 loss_total=0.1691 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 3150/4000 loss_fm=0.1610 loss_total=0.1610 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 3200/4000 loss_fm=0.1596 loss_total=0.1596 lr_dit=0.0000 (1.03s/step)
+[iad/transistor] step 3250/4000 loss_fm=0.1630 loss_total=0.1630 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 3250 val_fm=0.1912 val_total=0.1912
+[iad/transistor] new best val_fm=0.1912 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 3300/4000 loss_fm=0.1621 loss_total=0.1621 lr_dit=0.0000 (1.21s/step)
+[iad/transistor] step 3350/4000 loss_fm=0.1566 loss_total=0.1566 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3400/4000 loss_fm=0.1645 loss_total=0.1645 lr_dit=0.0000 (1.02s/step)
+[iad/transistor] step 3450/4000 loss_fm=0.1595 loss_total=0.1595 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 3500/4000 loss_fm=0.1626 loss_total=0.1626 lr_dit=0.0000 (1.03s/step)
+[iad/transistor] step 3500 val_fm=0.1913 val_total=0.1913
+[iad/transistor] step 3550/4000 loss_fm=0.1565 loss_total=0.1565 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3600/4000 loss_fm=0.1576 loss_total=0.1576 lr_dit=0.0000 (1.03s/step)
+[iad/transistor] step 3650/4000 loss_fm=0.1555 loss_total=0.1555 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 3700/4000 loss_fm=0.1586 loss_total=0.1586 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 3750/4000 loss_fm=0.1569 loss_total=0.1569 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 3750 val_fm=0.1911 val_total=0.1911
+[iad/transistor] new best val_fm=0.1911 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt
+[iad/transistor] step 3800/4000 loss_fm=0.1518 loss_total=0.1518 lr_dit=0.0000 (1.26s/step)
+[iad/transistor] step 3850/4000 loss_fm=0.1529 loss_total=0.1529 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3900/4000 loss_fm=0.1544 loss_total=0.1544 lr_dit=0.0000 (1.05s/step)
+[iad/transistor] step 3950/4000 loss_fm=0.1518 loss_total=0.1518 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 4000/4000 loss_fm=0.1526 loss_total=0.1526 lr_dit=0.0000 (1.04s/step)
+[iad/transistor] step 4000 val_fm=0.1913 val_total=0.1913
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.19110289663076402
+[iad/transistor] eval-only checkpoint transistor_best.pt: 3.4 GB (not resumable)
+[iad/transistor] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "transistor",
+      "steps": 4000,
+      "best_val": 0.19110289663076402,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/transistor_best.pt"
+    }
+  ]
+}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/wood] 227 train / 20 val normal images (cats: wood)
+[iad/wood] batch 2 x 4 accumulation = effective 8
+[iad/wood] encoder offloaded to CPU (latents cached)
+[iad/wood] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/wood] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/wood] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/wood] step 50/4000 loss_fm=2.1164 loss_total=2.1164 lr_dit=0.0000 (0.99s/step)
+[iad/wood] step 100/4000 loss_fm=1.4599 loss_total=1.4599 lr_dit=0.0000 (1.09s/step)
+[iad/wood] step 150/4000 loss_fm=1.3684 loss_total=1.3684 lr_dit=0.0000 (0.94s/step)
+[iad/wood] step 200/4000 loss_fm=0.9843 loss_total=0.9843 lr_dit=0.0001 (1.07s/step)
+[iad/wood] step 250/4000 loss_fm=0.5807 loss_total=0.5807 lr_dit=0.0001 (0.93s/step)
+[iad/wood] step 250 val_fm=0.5669 val_total=0.5669
+[iad/wood] new best val_fm=0.5669 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/wood] step 300/4000 loss_fm=0.4891 loss_total=0.4891 lr_dit=0.0001 (1.22s/step)
+[iad/wood] step 350/4000 loss_fm=0.4604 loss_total=0.4604 lr_dit=0.0001 (0.92s/step)
+[iad/wood] step 400/4000 loss_fm=0.4362 loss_total=0.4362 lr_dit=0.0001 (1.05s/step)
+[iad/wood] step 450/4000 loss_fm=0.4191 loss_total=0.4191 lr_dit=0.0001 (0.92s/step)
+[iad/wood] step 500/4000 loss_fm=0.4008 loss_total=0.4008 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 500 val_fm=0.3959 val_total=0.3959
+[iad/wood] new best val_fm=0.3959 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/wood] step 550/4000 loss_fm=0.3759 loss_total=0.3759 lr_dit=0.0001 (1.09s/step)
+[iad/wood] step 600/4000 loss_fm=0.3626 loss_total=0.3626 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 650/4000 loss_fm=0.3600 loss_total=0.3600 lr_dit=0.0001 (0.88s/step)
+[iad/wood] step 700/4000 loss_fm=0.3473 loss_total=0.3473 lr_dit=0.0001 (0.97s/step)
+[iad/wood] step 750/4000 loss_fm=0.3371 loss_total=0.3371 lr_dit=0.0001 (0.88s/step)
+[iad/wood] step 750 val_fm=0.3409 val_total=0.3409
+[iad/wood] new best val_fm=0.3409 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/wood] step 800/4000 loss_fm=0.3283 loss_total=0.3283 lr_dit=0.0001 (1.18s/step)
+[iad/wood] step 850/4000 loss_fm=0.3270 loss_total=0.3270 lr_dit=0.0001 (0.89s/step)
+[iad/wood] step 900/4000 loss_fm=0.3214 loss_total=0.3214 lr_dit=0.0001 (0.97s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/pill] 247 train / 20 val normal images (cats: pill)
+[iad/pill] batch 2 x 4 accumulation = effective 8
+[iad/wood] step 950/4000 loss_fm=0.3126 loss_total=0.3126 lr_dit=0.0001 (0.89s/step)
+[iad/pill] encoder offloaded to CPU (latents cached)
+[iad/pill] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/pill] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/pill] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/wood] step 1000/4000 loss_fm=0.3059 loss_total=0.3059 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 1000 val_fm=0.3195 val_total=0.3195
+[iad/pill] step 50/4000 loss_fm=2.1912 loss_total=2.1912 lr_dit=0.0000 (0.96s/step)
+[iad/wood] new best val_fm=0.3195 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/wood] step 1050/4000 loss_fm=0.3024 loss_total=0.3024 lr_dit=0.0001 (1.13s/step)
+[iad/pill] step 100/4000 loss_fm=1.6089 loss_total=1.6089 lr_dit=0.0000 (1.06s/step)
+[iad/pill] step 150/4000 loss_fm=1.3237 loss_total=1.3237 lr_dit=0.0000 (0.92s/step)
+[iad/wood] step 1100/4000 loss_fm=0.3113 loss_total=0.3113 lr_dit=0.0001 (1.00s/step)
+[iad/wood] step 1150/4000 loss_fm=0.2992 loss_total=0.2992 lr_dit=0.0001 (0.91s/step)
+[iad/pill] step 200/4000 loss_fm=0.7407 loss_total=0.7407 lr_dit=0.0001 (1.05s/step)
+[iad/pill] step 250/4000 loss_fm=0.4386 loss_total=0.4386 lr_dit=0.0001 (0.92s/step)
+[iad/wood] step 1200/4000 loss_fm=0.2922 loss_total=0.2922 lr_dit=0.0001 (1.00s/step)
+[iad/pill] step 250 val_fm=0.4118 val_total=0.4118
+[iad/pill] new best val_fm=0.4118 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/wood] step 1250/4000 loss_fm=0.2954 loss_total=0.2954 lr_dit=0.0001 (0.91s/step)
+[iad/wood] step 1250 val_fm=0.3085 val_total=0.3085
+[iad/wood] new best val_fm=0.3085 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/pill] step 300/4000 loss_fm=0.3615 loss_total=0.3615 lr_dit=0.0001 (1.21s/step)
+[iad/wood] step 1300/4000 loss_fm=0.2867 loss_total=0.2867 lr_dit=0.0001 (1.21s/step)
+[iad/pill] step 350/4000 loss_fm=0.3279 loss_total=0.3279 lr_dit=0.0001 (0.92s/step)
+[iad/wood] step 1350/4000 loss_fm=0.2831 loss_total=0.2831 lr_dit=0.0001 (0.91s/step)
+[iad/pill] step 400/4000 loss_fm=0.3096 loss_total=0.3096 lr_dit=0.0001 (1.01s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/bottle] 189 train / 20 val normal images (cats: bottle)
+[iad/bottle] batch 2 x 4 accumulation = effective 8
+[iad/bottle] encoder offloaded to CPU (latents cached)
+[iad/bottle] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/bottle] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/bottle] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/wood] step 1400/4000 loss_fm=0.2830 loss_total=0.2830 lr_dit=0.0001 (0.98s/step)
+[iad/pill] step 450/4000 loss_fm=0.2919 loss_total=0.2919 lr_dit=0.0001 (0.94s/step)
+[iad/bottle] step 50/4000 loss_fm=2.1592 loss_total=2.1592 lr_dit=0.0000 (0.95s/step)
+[iad/wood] step 1450/4000 loss_fm=0.2780 loss_total=0.2780 lr_dit=0.0001 (0.92s/step)
+[iad/pill] step 500/4000 loss_fm=0.2814 loss_total=0.2814 lr_dit=0.0001 (1.03s/step)
+[iad/pill] step 500 val_fm=0.2637 val_total=0.2637
+[iad/pill] new best val_fm=0.2637 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/bottle] step 100/4000 loss_fm=1.5577 loss_total=1.5577 lr_dit=0.0000 (1.06s/step)
+[iad/wood] step 1500/4000 loss_fm=0.2766 loss_total=0.2766 lr_dit=0.0001 (0.97s/step)
+[iad/wood] step 1500 val_fm=0.3002 val_total=0.3002
+[iad/wood] new best val_fm=0.3002 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/pill] step 550/4000 loss_fm=0.2669 loss_total=0.2669 lr_dit=0.0001 (1.14s/step)
+[iad/bottle] step 150/4000 loss_fm=1.3084 loss_total=1.3084 lr_dit=0.0000 (0.92s/step)
+[iad/wood] step 1550/4000 loss_fm=0.2737 loss_total=0.2737 lr_dit=0.0001 (1.14s/step)
+[iad/pill] step 600/4000 loss_fm=0.2571 loss_total=0.2571 lr_dit=0.0001 (1.05s/step)
+[iad/bottle] step 200/4000 loss_fm=0.7359 loss_total=0.7359 lr_dit=0.0001 (1.07s/step)
+[iad/wood] step 1600/4000 loss_fm=0.2819 loss_total=0.2819 lr_dit=0.0001 (0.98s/step)
+[iad/pill] step 650/4000 loss_fm=0.2509 loss_total=0.2509 lr_dit=0.0001 (0.95s/step)
+[iad/bottle] step 250/4000 loss_fm=0.3892 loss_total=0.3892 lr_dit=0.0001 (0.94s/step)
+[iad/bottle] step 250 val_fm=0.3630 val_total=0.3630
+[iad/wood] step 1650/4000 loss_fm=0.2716 loss_total=0.2716 lr_dit=0.0001 (0.93s/step)
+[iad/bottle] new best val_fm=0.3630 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 700/4000 loss_fm=0.2404 loss_total=0.2404 lr_dit=0.0001 (1.04s/step)
+[iad/wood] step 1700/4000 loss_fm=0.2710 loss_total=0.2710 lr_dit=0.0001 (0.97s/step)
+[iad/bottle] step 300/4000 loss_fm=0.3015 loss_total=0.3015 lr_dit=0.0001 (1.17s/step)
+[iad/pill] step 750/4000 loss_fm=0.2342 loss_total=0.2342 lr_dit=0.0001 (0.94s/step)
+[iad/pill] step 750 val_fm=0.2301 val_total=0.2301
+[iad/pill] new best val_fm=0.2301 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/wood] step 1750/4000 loss_fm=0.2667 loss_total=0.2667 lr_dit=0.0001 (0.92s/step)
+[iad/wood] step 1750 val_fm=0.2956 val_total=0.2956
+[iad/bottle] step 350/4000 loss_fm=0.2522 loss_total=0.2522 lr_dit=0.0001 (0.93s/step)
+[iad/wood] new best val_fm=0.2956 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/pill] step 800/4000 loss_fm=0.2273 loss_total=0.2273 lr_dit=0.0001 (1.25s/step)
+[iad/bottle] step 400/4000 loss_fm=0.2208 loss_total=0.2208 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 1800/4000 loss_fm=0.2664 loss_total=0.2664 lr_dit=0.0001 (1.18s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/grid] 244 train / 20 val normal images (cats: grid)
+[iad/grid] batch 2 x 4 accumulation = effective 8
+[iad/pill] step 850/4000 loss_fm=0.2309 loss_total=0.2309 lr_dit=0.0001 (0.94s/step)
+[iad/grid] encoder offloaded to CPU (latents cached)
+[iad/grid] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/grid] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/grid] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/bottle] step 450/4000 loss_fm=0.1961 loss_total=0.1961 lr_dit=0.0001 (0.96s/step)
+[iad/wood] step 1850/4000 loss_fm=0.2635 loss_total=0.2635 lr_dit=0.0001 (0.94s/step)
+[iad/pill] step 900/4000 loss_fm=0.2222 loss_total=0.2222 lr_dit=0.0001 (1.07s/step)
+[iad/grid] step 50/4000 loss_fm=2.1827 loss_total=2.1827 lr_dit=0.0000 (0.98s/step)
+[iad/bottle] step 500/4000 loss_fm=0.1821 loss_total=0.1821 lr_dit=0.0001 (1.03s/step)
+[iad/bottle] step 500 val_fm=0.1539 val_total=0.1539
+[iad/wood] step 1900/4000 loss_fm=0.2624 loss_total=0.2624 lr_dit=0.0001 (1.01s/step)
+[iad/bottle] new best val_fm=0.1539 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 950/4000 loss_fm=0.2154 loss_total=0.2154 lr_dit=0.0001 (0.96s/step)
+[iad/grid] step 100/4000 loss_fm=1.5462 loss_total=1.5462 lr_dit=0.0000 (1.12s/step)
+[iad/wood] step 1950/4000 loss_fm=0.2615 loss_total=0.2615 lr_dit=0.0001 (0.96s/step)
+[iad/bottle] step 550/4000 loss_fm=0.1661 loss_total=0.1661 lr_dit=0.0001 (1.16s/step)
+[iad/pill] step 1000/4000 loss_fm=0.2147 loss_total=0.2147 lr_dit=0.0001 (1.08s/step)
+[iad/pill] step 1000 val_fm=0.2142 val_total=0.2142
+[iad/pill] new best val_fm=0.2142 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 150/4000 loss_fm=1.4034 loss_total=1.4034 lr_dit=0.0000 (0.96s/step)
+[iad/wood] step 2000/4000 loss_fm=0.2581 loss_total=0.2581 lr_dit=0.0001 (1.03s/step)
+[iad/wood] step 2000 val_fm=0.2935 val_total=0.2935
+[iad/bottle] step 600/4000 loss_fm=0.1543 loss_total=0.1543 lr_dit=0.0001 (1.06s/step)
+[iad/wood] new best val_fm=0.2935 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/pill] step 1050/4000 loss_fm=0.2122 loss_total=0.2122 lr_dit=0.0001 (1.18s/step)
+[iad/grid] step 200/4000 loss_fm=0.9661 loss_total=0.9661 lr_dit=0.0001 (1.14s/step)
+[iad/bottle] step 650/4000 loss_fm=0.1535 loss_total=0.1535 lr_dit=0.0001 (0.95s/step)
+[iad/wood] step 2050/4000 loss_fm=0.2571 loss_total=0.2571 lr_dit=0.0001 (1.14s/step)
+[iad/pill] step 1100/4000 loss_fm=0.2152 loss_total=0.2152 lr_dit=0.0001 (1.09s/step)
+[iad/grid] step 250/4000 loss_fm=0.5546 loss_total=0.5546 lr_dit=0.0001 (0.97s/step)
+[iad/grid] step 250 val_fm=0.5150 val_total=0.5150
+[iad/bottle] step 700/4000 loss_fm=0.1479 loss_total=0.1479 lr_dit=0.0001 (1.04s/step)
+[iad/wood] step 2100/4000 loss_fm=0.2549 loss_total=0.2549 lr_dit=0.0001 (1.05s/step)
+[iad/grid] new best val_fm=0.5150 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/pill] step 1150/4000 loss_fm=0.2080 loss_total=0.2080 lr_dit=0.0001 (0.97s/step)
+[iad/bottle] step 750/4000 loss_fm=0.1384 loss_total=0.1384 lr_dit=0.0001 (0.95s/step)
+[iad/bottle] step 750 val_fm=0.1195 val_total=0.1195
+[iad/wood] step 2150/4000 loss_fm=0.2490 loss_total=0.2490 lr_dit=0.0001 (0.94s/step)
+[iad/grid] step 300/4000 loss_fm=0.4547 loss_total=0.4547 lr_dit=0.0001 (1.29s/step)
+[iad/bottle] new best val_fm=0.1195 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 1200/4000 loss_fm=0.2029 loss_total=0.2029 lr_dit=0.0001 (1.09s/step)
+[iad/wood] step 2200/4000 loss_fm=0.2572 loss_total=0.2572 lr_dit=0.0001 (1.04s/step)
+[iad/grid] step 350/4000 loss_fm=0.4166 loss_total=0.4166 lr_dit=0.0001 (0.98s/step)
+[iad/bottle] step 800/4000 loss_fm=0.1358 loss_total=0.1358 lr_dit=0.0001 (1.23s/step)
+[iad/pill] step 1250/4000 loss_fm=0.2077 loss_total=0.2077 lr_dit=0.0001 (0.98s/step)
+[iad/pill] step 1250 val_fm=0.2046 val_total=0.2046
+[iad/pill] new best val_fm=0.2046 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/wood] step 2250/4000 loss_fm=0.2509 loss_total=0.2509 lr_dit=0.0001 (0.94s/step)
+[iad/wood] step 2250 val_fm=0.2917 val_total=0.2917
+[iad/bottle] step 850/4000 loss_fm=0.1315 loss_total=0.1315 lr_dit=0.0001 (0.96s/step)
+[iad/wood] new best val_fm=0.2917 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/grid] step 400/4000 loss_fm=0.3938 loss_total=0.3938 lr_dit=0.0001 (1.08s/step)
+[iad/pill] step 1300/4000 loss_fm=0.1971 loss_total=0.1971 lr_dit=0.0001 (1.26s/step)
+[iad/bottle] step 900/4000 loss_fm=0.1290 loss_total=0.1290 lr_dit=0.0001 (1.02s/step)
+[iad/grid] step 450/4000 loss_fm=0.3641 loss_total=0.3641 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 2300/4000 loss_fm=0.2494 loss_total=0.2494 lr_dit=0.0001 (1.26s/step)
+[iad/pill] step 1350/4000 loss_fm=0.1961 loss_total=0.1961 lr_dit=0.0001 (0.97s/step)
+[iad/bottle] step 950/4000 loss_fm=0.1251 loss_total=0.1251 lr_dit=0.0001 (0.96s/step)
+[iad/wood] step 2350/4000 loss_fm=0.2471 loss_total=0.2471 lr_dit=0.0001 (0.94s/step)
+[iad/grid] step 500/4000 loss_fm=0.3359 loss_total=0.3359 lr_dit=0.0001 (1.10s/step)
+[iad/grid] step 500 val_fm=0.3165 val_total=0.3165
+[iad/grid] new best val_fm=0.3165 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/pill] step 1400/4000 loss_fm=0.1969 loss_total=0.1969 lr_dit=0.0001 (1.04s/step)
+[iad/bottle] step 1000/4000 loss_fm=0.1212 loss_total=0.1212 lr_dit=0.0001 (1.01s/step)
+[iad/bottle] step 1000 val_fm=0.1081 val_total=0.1081
+[iad/wood] step 2400/4000 loss_fm=0.2456 loss_total=0.2456 lr_dit=0.0001 (1.04s/step)
+[iad/bottle] new best val_fm=0.1081 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/grid] step 550/4000 loss_fm=0.3228 loss_total=0.3228 lr_dit=0.0001 (1.17s/step)
+[iad/pill] step 1450/4000 loss_fm=0.1909 loss_total=0.1909 lr_dit=0.0001 (0.98s/step)
+[iad/wood] step 2450/4000 loss_fm=0.2435 loss_total=0.2435 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 1050/4000 loss_fm=0.1188 loss_total=0.1188 lr_dit=0.0001 (1.17s/step)
+[iad/grid] step 600/4000 loss_fm=0.3077 loss_total=0.3077 lr_dit=0.0001 (1.11s/step)
+[iad/pill] step 1500/4000 loss_fm=0.1939 loss_total=0.1939 lr_dit=0.0001 (1.04s/step)
+[iad/pill] step 1500 val_fm=0.1987 val_total=0.1987
+[iad/wood] step 2500/4000 loss_fm=0.2418 loss_total=0.2418 lr_dit=0.0000 (1.00s/step)
+[iad/wood] step 2500 val_fm=0.2903 val_total=0.2903
+[iad/pill] new best val_fm=0.1987 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/bottle] step 1100/4000 loss_fm=0.1198 loss_total=0.1198 lr_dit=0.0001 (1.04s/step)
+[iad/wood] new best val_fm=0.2903 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/grid] step 650/4000 loss_fm=0.2978 loss_total=0.2978 lr_dit=0.0001 (0.98s/step)
+[iad/pill] step 1550/4000 loss_fm=0.1950 loss_total=0.1950 lr_dit=0.0001 (1.20s/step)
+[iad/bottle] step 1150/4000 loss_fm=0.1159 loss_total=0.1159 lr_dit=0.0001 (0.97s/step)
+[iad/wood] step 2550/4000 loss_fm=0.2453 loss_total=0.2453 lr_dit=0.0000 (1.16s/step)
+[iad/grid] step 700/4000 loss_fm=0.2938 loss_total=0.2938 lr_dit=0.0001 (1.04s/step)
+[iad/pill] step 1600/4000 loss_fm=0.1935 loss_total=0.1935 lr_dit=0.0001 (1.05s/step)
+[iad/wood] step 2600/4000 loss_fm=0.2414 loss_total=0.2414 lr_dit=0.0000 (1.00s/step)
+[iad/bottle] step 1200/4000 loss_fm=0.1143 loss_total=0.1143 lr_dit=0.0001 (1.04s/step)
+[iad/grid] step 750/4000 loss_fm=0.2785 loss_total=0.2785 lr_dit=0.0001 (0.98s/step)
+[iad/grid] step 750 val_fm=0.2658 val_total=0.2658
+[iad/grid] new best val_fm=0.2658 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/pill] step 1650/4000 loss_fm=0.1898 loss_total=0.1898 lr_dit=0.0001 (0.97s/step)
+[iad/wood] step 2650/4000 loss_fm=0.2413 loss_total=0.2413 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 1250/4000 loss_fm=0.1129 loss_total=0.1129 lr_dit=0.0001 (0.95s/step)
+[iad/bottle] step 1250 val_fm=0.1026 val_total=0.1026
+[iad/bottle] new best val_fm=0.1026 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/grid] step 800/4000 loss_fm=0.2691 loss_total=0.2691 lr_dit=0.0001 (1.26s/step)
+[iad/wood] step 2700/4000 loss_fm=0.2395 loss_total=0.2395 lr_dit=0.0000 (0.99s/step)
+[iad/pill] step 1700/4000 loss_fm=0.1900 loss_total=0.1900 lr_dit=0.0001 (1.04s/step)
+[iad/bottle] step 1300/4000 loss_fm=0.1085 loss_total=0.1085 lr_dit=0.0001 (1.27s/step)
+[iad/grid] step 850/4000 loss_fm=0.2765 loss_total=0.2765 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 2750/4000 loss_fm=0.2382 loss_total=0.2382 lr_dit=0.0000 (0.95s/step)
+[iad/wood] step 2750 val_fm=0.2896 val_total=0.2896
+[iad/pill] step 1750/4000 loss_fm=0.1866 loss_total=0.1866 lr_dit=0.0001 (0.99s/step)
+[iad/pill] step 1750 val_fm=0.1937 val_total=0.1937
+[iad/wood] new best val_fm=0.2896 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/pill] new best val_fm=0.1937 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/bottle] step 1350/4000 loss_fm=0.1077 loss_total=0.1077 lr_dit=0.0001 (0.96s/step)
+[iad/grid] step 900/4000 loss_fm=0.2566 loss_total=0.2566 lr_dit=0.0001 (1.04s/step)
+[iad/wood] step 2800/4000 loss_fm=0.2377 loss_total=0.2377 lr_dit=0.0000 (1.22s/step)
+[iad/pill] step 1800/4000 loss_fm=0.1882 loss_total=0.1882 lr_dit=0.0001 (1.28s/step)
+[iad/bottle] step 1400/4000 loss_fm=0.1087 loss_total=0.1087 lr_dit=0.0001 (1.06s/step)
+[iad/grid] step 950/4000 loss_fm=0.2527 loss_total=0.2527 lr_dit=0.0001 (0.98s/step)
+[iad/wood] step 2850/4000 loss_fm=0.2322 loss_total=0.2322 lr_dit=0.0000 (0.95s/step)
+[iad/pill] step 1850/4000 loss_fm=0.1834 loss_total=0.1834 lr_dit=0.0001 (0.97s/step)
+[iad/bottle] step 1450/4000 loss_fm=0.1063 loss_total=0.1063 lr_dit=0.0001 (0.97s/step)
+[iad/grid] step 1000/4000 loss_fm=0.2516 loss_total=0.2516 lr_dit=0.0001 (1.04s/step)
+[iad/grid] step 1000 val_fm=0.2444 val_total=0.2444
+[iad/grid] new best val_fm=0.2444 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/wood] step 2900/4000 loss_fm=0.2411 loss_total=0.2411 lr_dit=0.0000 (1.00s/step)
+[iad/bottle] step 1500/4000 loss_fm=0.1041 loss_total=0.1041 lr_dit=0.0001 (1.05s/step)
+[iad/pill] step 1900/4000 loss_fm=0.1862 loss_total=0.1862 lr_dit=0.0001 (1.08s/step)
+[iad/bottle] step 1500 val_fm=0.0987 val_total=0.0987
+[iad/bottle] new best val_fm=0.0987 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/grid] step 1050/4000 loss_fm=0.2486 loss_total=0.2486 lr_dit=0.0001 (1.18s/step)
+[iad/wood] step 2950/4000 loss_fm=0.2364 loss_total=0.2364 lr_dit=0.0000 (0.93s/step)
+[iad/pill] step 1950/4000 loss_fm=0.1822 loss_total=0.1822 lr_dit=0.0001 (0.98s/step)
+[iad/bottle] step 1550/4000 loss_fm=0.1058 loss_total=0.1058 lr_dit=0.0001 (1.20s/step)
+[iad/grid] step 1100/4000 loss_fm=0.2498 loss_total=0.2498 lr_dit=0.0001 (1.09s/step)
+[iad/wood] step 3000/4000 loss_fm=0.2341 loss_total=0.2341 lr_dit=0.0000 (1.01s/step)
+[iad/wood] step 3000 val_fm=0.2898 val_total=0.2898
+[iad/pill] step 2000/4000 loss_fm=0.1828 loss_total=0.1828 lr_dit=0.0001 (1.09s/step)
+[iad/pill] step 2000 val_fm=0.1902 val_total=0.1902
+[iad/bottle] step 1600/4000 loss_fm=0.1042 loss_total=0.1042 lr_dit=0.0001 (1.07s/step)
+[iad/pill] new best val_fm=0.1902 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 1150/4000 loss_fm=0.2392 loss_total=0.2392 lr_dit=0.0001 (0.98s/step)
+[iad/wood] step 3050/4000 loss_fm=0.2324 loss_total=0.2324 lr_dit=0.0000 (0.96s/step)
+[iad/bottle] step 1650/4000 loss_fm=0.1059 loss_total=0.1059 lr_dit=0.0001 (0.95s/step)
+[iad/pill] step 2050/4000 loss_fm=0.1820 loss_total=0.1820 lr_dit=0.0001 (1.17s/step)
+[iad/grid] step 1200/4000 loss_fm=0.2373 loss_total=0.2373 lr_dit=0.0001 (1.08s/step)
+[iad/wood] step 3100/4000 loss_fm=0.2351 loss_total=0.2351 lr_dit=0.0000 (1.04s/step)
+[iad/bottle] step 1700/4000 loss_fm=0.1040 loss_total=0.1040 lr_dit=0.0001 (1.05s/step)
+[iad/pill] step 2100/4000 loss_fm=0.1796 loss_total=0.1796 lr_dit=0.0001 (1.08s/step)
+[iad/grid] step 1250/4000 loss_fm=0.2397 loss_total=0.2397 lr_dit=0.0001 (0.98s/step)
+[iad/grid] step 1250 val_fm=0.2323 val_total=0.2323
+[iad/wood] step 3150/4000 loss_fm=0.2280 loss_total=0.2280 lr_dit=0.0000 (0.95s/step)
+[iad/grid] new best val_fm=0.2323 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] step 1750/4000 loss_fm=0.1012 loss_total=0.1012 lr_dit=0.0001 (0.96s/step)
+[iad/bottle] step 1750 val_fm=0.0962 val_total=0.0962
+[iad/pill] step 2150/4000 loss_fm=0.1729 loss_total=0.1729 lr_dit=0.0001 (0.99s/step)
+[iad/bottle] new best val_fm=0.0962 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/wood] step 3200/4000 loss_fm=0.2241 loss_total=0.2241 lr_dit=0.0000 (1.04s/step)
+[iad/grid] step 1300/4000 loss_fm=0.2288 loss_total=0.2288 lr_dit=0.0001 (1.31s/step)
+[iad/pill] step 2200/4000 loss_fm=0.1805 loss_total=0.1805 lr_dit=0.0001 (1.09s/step)
+[iad/bottle] step 1800/4000 loss_fm=0.1002 loss_total=0.1002 lr_dit=0.0001 (1.27s/step)
+[iad/wood] step 3250/4000 loss_fm=0.2259 loss_total=0.2259 lr_dit=0.0000 (0.95s/step)
+[iad/wood] step 3250 val_fm=0.2892 val_total=0.2892
+[iad/wood] new best val_fm=0.2892 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt
+[iad/grid] step 1350/4000 loss_fm=0.2279 loss_total=0.2279 lr_dit=0.0001 (0.98s/step)
+[iad/pill] step 2250/4000 loss_fm=0.1753 loss_total=0.1753 lr_dit=0.0001 (0.98s/step)
+[iad/pill] step 2250 val_fm=0.1875 val_total=0.1875
+[iad/bottle] step 1850/4000 loss_fm=0.0980 loss_total=0.0980 lr_dit=0.0001 (0.95s/step)
+[iad/pill] new best val_fm=0.1875 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/wood] step 3300/4000 loss_fm=0.2251 loss_total=0.2251 lr_dit=0.0000 (1.26s/step)
+[iad/grid] step 1400/4000 loss_fm=0.2257 loss_total=0.2257 lr_dit=0.0001 (1.04s/step)
+[iad/bottle] step 1900/4000 loss_fm=0.0988 loss_total=0.0988 lr_dit=0.0001 (1.06s/step)
+[iad/pill] step 2300/4000 loss_fm=0.1750 loss_total=0.1750 lr_dit=0.0001 (1.30s/step)
+[iad/wood] step 3350/4000 loss_fm=0.2245 loss_total=0.2245 lr_dit=0.0000 (0.94s/step)
+[iad/grid] step 1450/4000 loss_fm=0.2236 loss_total=0.2236 lr_dit=0.0001 (0.98s/step)
+[iad/bottle] step 1950/4000 loss_fm=0.0974 loss_total=0.0974 lr_dit=0.0001 (0.96s/step)
+[iad/pill] step 2350/4000 loss_fm=0.1764 loss_total=0.1764 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 3400/4000 loss_fm=0.2248 loss_total=0.2248 lr_dit=0.0000 (1.05s/step)
+[iad/grid] step 1500/4000 loss_fm=0.2176 loss_total=0.2176 lr_dit=0.0001 (1.05s/step)
+[iad/grid] step 1500 val_fm=0.2250 val_total=0.2250
+[iad/grid] new best val_fm=0.2250 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] step 2000/4000 loss_fm=0.0944 loss_total=0.0944 lr_dit=0.0001 (1.03s/step)
+[iad/bottle] step 2000 val_fm=0.0942 val_total=0.0942
+[iad/bottle] new best val_fm=0.0942 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 2400/4000 loss_fm=0.1736 loss_total=0.1736 lr_dit=0.0001 (1.08s/step)
+[iad/wood] step 3450/4000 loss_fm=0.2244 loss_total=0.2244 lr_dit=0.0000 (0.93s/step)
+[iad/grid] step 1550/4000 loss_fm=0.2225 loss_total=0.2225 lr_dit=0.0001 (1.20s/step)
+[iad/bottle] step 2050/4000 loss_fm=0.0951 loss_total=0.0951 lr_dit=0.0001 (1.17s/step)
+[iad/pill] step 2450/4000 loss_fm=0.1697 loss_total=0.1697 lr_dit=0.0000 (1.00s/step)
+[iad/wood] step 3500/4000 loss_fm=0.2285 loss_total=0.2285 lr_dit=0.0000 (1.05s/step)
+[iad/wood] step 3500 val_fm=0.2895 val_total=0.2895
+[iad/grid] step 1600/4000 loss_fm=0.2273 loss_total=0.2273 lr_dit=0.0001 (1.06s/step)
+[iad/bottle] step 2100/4000 loss_fm=0.0953 loss_total=0.0953 lr_dit=0.0001 (1.02s/step)
+[iad/pill] step 2500/4000 loss_fm=0.1727 loss_total=0.1727 lr_dit=0.0000 (1.08s/step)
+[iad/wood] step 3550/4000 loss_fm=0.2215 loss_total=0.2215 lr_dit=0.0000 (0.96s/step)
+[iad/pill] step 2500 val_fm=0.1856 val_total=0.1856
+[iad/pill] new best val_fm=0.1856 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 1650/4000 loss_fm=0.2144 loss_total=0.2144 lr_dit=0.0001 (0.98s/step)
+[iad/bottle] step 2150/4000 loss_fm=0.0940 loss_total=0.0940 lr_dit=0.0001 (0.97s/step)
+[iad/wood] step 3600/4000 loss_fm=0.2236 loss_total=0.2236 lr_dit=0.0000 (1.04s/step)
+[iad/pill] step 2550/4000 loss_fm=0.1737 loss_total=0.1737 lr_dit=0.0000 (1.19s/step)
+[iad/grid] step 1700/4000 loss_fm=0.2129 loss_total=0.2129 lr_dit=0.0001 (1.05s/step)
+[iad/bottle] step 2200/4000 loss_fm=0.0955 loss_total=0.0955 lr_dit=0.0001 (1.02s/step)
+[iad/wood] step 3650/4000 loss_fm=0.2162 loss_total=0.2162 lr_dit=0.0000 (0.94s/step)
+[iad/pill] step 2600/4000 loss_fm=0.1711 loss_total=0.1711 lr_dit=0.0000 (1.09s/step)
+[iad/grid] step 1750/4000 loss_fm=0.2056 loss_total=0.2056 lr_dit=0.0001 (0.99s/step)
+[iad/grid] step 1750 val_fm=0.2171 val_total=0.2171
+[iad/grid] new best val_fm=0.2171 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] step 2250/4000 loss_fm=0.0903 loss_total=0.0903 lr_dit=0.0001 (0.96s/step)
+[iad/bottle] step 2250 val_fm=0.0926 val_total=0.0926
+[iad/wood] step 3700/4000 loss_fm=0.2236 loss_total=0.2236 lr_dit=0.0000 (1.01s/step)
+[iad/bottle] new best val_fm=0.0926 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 2650/4000 loss_fm=0.1719 loss_total=0.1719 lr_dit=0.0000 (0.97s/step)
+[iad/grid] step 1800/4000 loss_fm=0.2057 loss_total=0.2057 lr_dit=0.0001 (1.27s/step)
+[iad/wood] step 3750/4000 loss_fm=0.2197 loss_total=0.2197 lr_dit=0.0000 (0.95s/step)
+[iad/wood] step 3750 val_fm=0.2899 val_total=0.2899
+[iad/bottle] step 2300/4000 loss_fm=0.0919 loss_total=0.0919 lr_dit=0.0001 (1.23s/step)
+[iad/pill] step 2700/4000 loss_fm=0.1691 loss_total=0.1691 lr_dit=0.0000 (1.09s/step)
+[iad/grid] step 1850/4000 loss_fm=0.2012 loss_total=0.2012 lr_dit=0.0001 (0.99s/step)
+[iad/wood] step 3800/4000 loss_fm=0.2160 loss_total=0.2160 lr_dit=0.0000 (1.06s/step)
+[iad/bottle] step 2350/4000 loss_fm=0.0900 loss_total=0.0900 lr_dit=0.0001 (0.96s/step)
+[iad/pill] step 2750/4000 loss_fm=0.1689 loss_total=0.1689 lr_dit=0.0000 (0.99s/step)
+[iad/pill] step 2750 val_fm=0.1838 val_total=0.1838
+[iad/pill] new best val_fm=0.1838 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 1900/4000 loss_fm=0.2007 loss_total=0.2007 lr_dit=0.0001 (1.09s/step)
+[iad/wood] step 3850/4000 loss_fm=0.2152 loss_total=0.2152 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 2400/4000 loss_fm=0.0892 loss_total=0.0892 lr_dit=0.0001 (1.02s/step)
+[iad/pill] step 2800/4000 loss_fm=0.1687 loss_total=0.1687 lr_dit=0.0000 (1.31s/step)
+[iad/grid] step 1950/4000 loss_fm=0.1922 loss_total=0.1922 lr_dit=0.0001 (0.98s/step)
+[iad/wood] step 3900/4000 loss_fm=0.2190 loss_total=0.2190 lr_dit=0.0000 (1.03s/step)
+[iad/bottle] step 2450/4000 loss_fm=0.0889 loss_total=0.0889 lr_dit=0.0000 (0.96s/step)
+[iad/pill] step 2850/4000 loss_fm=0.1645 loss_total=0.1645 lr_dit=0.0000 (0.98s/step)
+[iad/grid] step 2000/4000 loss_fm=0.1887 loss_total=0.1887 lr_dit=0.0001 (1.08s/step)
+[iad/grid] step 2000 val_fm=0.2071 val_total=0.2071
+[iad/wood] step 3950/4000 loss_fm=0.2158 loss_total=0.2158 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 2500/4000 loss_fm=0.0892 loss_total=0.0892 lr_dit=0.0000 (1.05s/step)
+[iad/grid] new best val_fm=0.2071 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] step 2500 val_fm=0.0915 val_total=0.0915
+[iad/bottle] new best val_fm=0.0915 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 2900/4000 loss_fm=0.1711 loss_total=0.1711 lr_dit=0.0000 (1.03s/step)
+[iad/wood] step 4000/4000 loss_fm=0.2162 loss_total=0.2162 lr_dit=0.0000 (1.03s/step)
+[iad/wood] step 4000 val_fm=0.2904 val_total=0.2904
+[iad/wood] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.28923743665218354
+[iad/wood] eval-only checkpoint wood_best.pt: 3.4 GB (not resumable)
+[iad/wood] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "wood",
+      "steps": 4000,
+      "best_val": 0.28923743665218354,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/wood_best.pt"
+    }
+  ]
+}
+[iad/grid] step 2050/4000 loss_fm=0.1898 loss_total=0.1898 lr_dit=0.0001 (1.19s/step)
+[iad/bottle] step 2550/4000 loss_fm=0.0882 loss_total=0.0882 lr_dit=0.0000 (1.18s/step)
+[iad/pill] step 2950/4000 loss_fm=0.1669 loss_total=0.1669 lr_dit=0.0000 (0.97s/step)
+[iad/grid] step 2100/4000 loss_fm=0.1853 loss_total=0.1853 lr_dit=0.0001 (1.07s/step)
+[iad/bottle] step 2600/4000 loss_fm=0.0868 loss_total=0.0868 lr_dit=0.0000 (1.06s/step)
+[iad/pill] step 3000/4000 loss_fm=0.1683 loss_total=0.1683 lr_dit=0.0000 (1.02s/step)
+[iad/pill] step 3000 val_fm=0.1825 val_total=0.1825
+[iad/pill] new best val_fm=0.1825 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 2150/4000 loss_fm=0.1730 loss_total=0.1730 lr_dit=0.0001 (0.96s/step)
+[iad/bottle] step 2650/4000 loss_fm=0.0885 loss_total=0.0885 lr_dit=0.0000 (0.95s/step)
+[iad/pill] step 3050/4000 loss_fm=0.1671 loss_total=0.1671 lr_dit=0.0000 (1.16s/step)
+[iad/grid] step 2200/4000 loss_fm=0.1854 loss_total=0.1854 lr_dit=0.0001 (1.06s/step)
+[iad/bottle] step 2700/4000 loss_fm=0.0880 loss_total=0.0880 lr_dit=0.0000 (1.04s/step)
+[iad/pill] step 3100/4000 loss_fm=0.1668 loss_total=0.1668 lr_dit=0.0000 (1.01s/step)
+[iad/grid] step 2250/4000 loss_fm=0.1784 loss_total=0.1784 lr_dit=0.0001 (0.96s/step)
+[iad/grid] step 2250 val_fm=0.1965 val_total=0.1965
+[iad/bottle] step 2750/4000 loss_fm=0.0852 loss_total=0.0852 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 2750 val_fm=0.0904 val_total=0.0904
+[iad/grid] new best val_fm=0.1965 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] new best val_fm=0.0904 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 3150/4000 loss_fm=0.1597 loss_total=0.1597 lr_dit=0.0000 (0.95s/step)
+[iad/grid] step 2300/4000 loss_fm=0.1745 loss_total=0.1745 lr_dit=0.0001 (1.25s/step)
+[iad/bottle] step 2800/4000 loss_fm=0.0867 loss_total=0.0867 lr_dit=0.0000 (1.23s/step)
+[iad/pill] step 3200/4000 loss_fm=0.1597 loss_total=0.1597 lr_dit=0.0000 (1.01s/step)
+[iad/grid] step 2350/4000 loss_fm=0.1736 loss_total=0.1736 lr_dit=0.0001 (0.95s/step)
+[iad/bottle] step 2850/4000 loss_fm=0.0852 loss_total=0.0852 lr_dit=0.0000 (0.93s/step)
+[iad/pill] step 3250/4000 loss_fm=0.1626 loss_total=0.1626 lr_dit=0.0000 (0.96s/step)
+[iad/pill] step 3250 val_fm=0.1816 val_total=0.1816
+[iad/pill] new best val_fm=0.1816 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 2400/4000 loss_fm=0.1722 loss_total=0.1722 lr_dit=0.0001 (1.05s/step)
+[iad/bottle] step 2900/4000 loss_fm=0.0860 loss_total=0.0860 lr_dit=0.0000 (1.03s/step)
+[iad/pill] step 3300/4000 loss_fm=0.1612 loss_total=0.1612 lr_dit=0.0000 (1.20s/step)
+[iad/grid] step 2450/4000 loss_fm=0.1649 loss_total=0.1649 lr_dit=0.0000 (0.95s/step)
+[iad/bottle] step 2950/4000 loss_fm=0.0859 loss_total=0.0859 lr_dit=0.0000 (0.93s/step)
+[iad/pill] step 3350/4000 loss_fm=0.1580 loss_total=0.1580 lr_dit=0.0000 (0.94s/step)
+[iad/grid] step 2500/4000 loss_fm=0.1677 loss_total=0.1677 lr_dit=0.0000 (1.02s/step)
+[iad/grid] step 2500 val_fm=0.1878 val_total=0.1878
+[iad/bottle] step 3000/4000 loss_fm=0.0837 loss_total=0.0837 lr_dit=0.0000 (1.05s/step)
+[iad/bottle] step 3000 val_fm=0.0896 val_total=0.0896
+[iad/grid] new best val_fm=0.1878 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] new best val_fm=0.0896 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 3400/4000 loss_fm=0.1616 loss_total=0.1616 lr_dit=0.0000 (1.04s/step)
+[iad/grid] step 2550/4000 loss_fm=0.1688 loss_total=0.1688 lr_dit=0.0000 (1.16s/step)
+[iad/bottle] step 3050/4000 loss_fm=0.0844 loss_total=0.0844 lr_dit=0.0000 (1.15s/step)
+[iad/pill] step 3450/4000 loss_fm=0.1595 loss_total=0.1595 lr_dit=0.0000 (0.95s/step)
+[iad/grid] step 2600/4000 loss_fm=0.1616 loss_total=0.1616 lr_dit=0.0000 (1.01s/step)
+[iad/bottle] step 3100/4000 loss_fm=0.0853 loss_total=0.0853 lr_dit=0.0000 (1.04s/step)
+[iad/pill] step 3500/4000 loss_fm=0.1653 loss_total=0.1653 lr_dit=0.0000 (1.04s/step)
+[iad/pill] step 3500 val_fm=0.1806 val_total=0.1806
+[iad/pill] new best val_fm=0.1806 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 2650/4000 loss_fm=0.1617 loss_total=0.1617 lr_dit=0.0000 (0.95s/step)
+[iad/bottle] step 3150/4000 loss_fm=0.0802 loss_total=0.0802 lr_dit=0.0000 (0.93s/step)
+[iad/pill] step 3550/4000 loss_fm=0.1588 loss_total=0.1588 lr_dit=0.0000 (1.15s/step)
+[iad/grid] step 2700/4000 loss_fm=0.1567 loss_total=0.1567 lr_dit=0.0000 (1.05s/step)
+[iad/bottle] step 3200/4000 loss_fm=0.0796 loss_total=0.0796 lr_dit=0.0000 (1.03s/step)
+[iad/pill] step 3600/4000 loss_fm=0.1577 loss_total=0.1577 lr_dit=0.0000 (1.05s/step)
+[iad/grid] step 2750/4000 loss_fm=0.1527 loss_total=0.1527 lr_dit=0.0000 (0.96s/step)
+[iad/grid] step 2750 val_fm=0.1802 val_total=0.1802
+[iad/bottle] step 3250/4000 loss_fm=0.0823 loss_total=0.0823 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 3250 val_fm=0.0887 val_total=0.0887
+[iad/grid] new best val_fm=0.1802 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] new best val_fm=0.0887 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 3650/4000 loss_fm=0.1547 loss_total=0.1547 lr_dit=0.0000 (0.94s/step)
+[iad/grid] step 2800/4000 loss_fm=0.1526 loss_total=0.1526 lr_dit=0.0000 (1.26s/step)
+[iad/bottle] step 3300/4000 loss_fm=0.0813 loss_total=0.0813 lr_dit=0.0000 (1.22s/step)
+[iad/pill] step 3700/4000 loss_fm=0.1607 loss_total=0.1607 lr_dit=0.0000 (1.04s/step)
+[iad/grid] step 2850/4000 loss_fm=0.1494 loss_total=0.1494 lr_dit=0.0000 (0.95s/step)
+[iad/bottle] step 3350/4000 loss_fm=0.0791 loss_total=0.0791 lr_dit=0.0000 (0.95s/step)
+[iad/pill] step 3750/4000 loss_fm=0.1569 loss_total=0.1569 lr_dit=0.0000 (0.95s/step)
+[iad/pill] step 3750 val_fm=0.1800 val_total=0.1800
+[iad/pill] new best val_fm=0.1800 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/grid] step 2900/4000 loss_fm=0.1595 loss_total=0.1595 lr_dit=0.0000 (1.05s/step)
+[iad/bottle] step 3400/4000 loss_fm=0.0813 loss_total=0.0813 lr_dit=0.0000 (1.03s/step)
+[iad/pill] step 3800/4000 loss_fm=0.1532 loss_total=0.1532 lr_dit=0.0000 (1.25s/step)
+[iad/bottle] step 3450/4000 loss_fm=0.0805 loss_total=0.0805 lr_dit=0.0000 (0.95s/step)
+[iad/grid] step 2950/4000 loss_fm=0.1495 loss_total=0.1495 lr_dit=0.0000 (0.95s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/zipper] 220 train / 20 val normal images (cats: zipper)
+[iad/zipper] batch 2 x 4 accumulation = effective 8
+[iad/pill] step 3850/4000 loss_fm=0.1559 loss_total=0.1559 lr_dit=0.0000 (0.96s/step)
+[iad/zipper] encoder offloaded to CPU (latents cached)
+[iad/zipper] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/zipper] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/zipper] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/grid] step 3000/4000 loss_fm=0.1515 loss_total=0.1515 lr_dit=0.0000 (1.04s/step)
+[iad/bottle] step 3500/4000 loss_fm=0.0805 loss_total=0.0805 lr_dit=0.0000 (1.06s/step)
+[iad/grid] step 3000 val_fm=0.1745 val_total=0.1745
+[iad/bottle] step 3500 val_fm=0.0881 val_total=0.0881
+[iad/grid] new best val_fm=0.1745 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/bottle] new best val_fm=0.0881 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/pill] step 3900/4000 loss_fm=0.1582 loss_total=0.1582 lr_dit=0.0000 (1.06s/step)
+[iad/zipper] step 50/4000 loss_fm=2.1770 loss_total=2.1770 lr_dit=0.0000 (0.97s/step)
+[iad/grid] step 3050/4000 loss_fm=0.1468 loss_total=0.1468 lr_dit=0.0000 (1.23s/step)
+[iad/bottle] step 3550/4000 loss_fm=0.0786 loss_total=0.0786 lr_dit=0.0000 (1.23s/step)
+[iad/pill] step 3950/4000 loss_fm=0.1558 loss_total=0.1558 lr_dit=0.0000 (0.97s/step)
+[iad/zipper] step 100/4000 loss_fm=1.5109 loss_total=1.5109 lr_dit=0.0000 (1.10s/step)
+[iad/grid] step 3100/4000 loss_fm=0.1456 loss_total=0.1456 lr_dit=0.0000 (1.07s/step)
+[iad/bottle] step 3600/4000 loss_fm=0.0793 loss_total=0.0793 lr_dit=0.0000 (1.06s/step)
+[iad/pill] step 4000/4000 loss_fm=0.1560 loss_total=0.1560 lr_dit=0.0000 (1.04s/step)
+[iad/pill] step 4000 val_fm=0.1794 val_total=0.1794
+[iad/zipper] step 150/4000 loss_fm=1.2984 loss_total=1.2984 lr_dit=0.0000 (0.94s/step)
+[iad/pill] new best val_fm=0.1794 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt
+[iad/pill] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.17935580015182495
+[iad/pill] eval-only checkpoint pill_best.pt: 3.4 GB (not resumable)
+[iad/pill] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "pill",
+      "steps": 4000,
+      "best_val": 0.17935580015182495,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/pill_best.pt"
+    }
+  ]
+}
+[iad/bottle] step 3650/4000 loss_fm=0.0766 loss_total=0.0766 lr_dit=0.0000 (0.95s/step)
+[iad/grid] step 3150/4000 loss_fm=0.1366 loss_total=0.1366 lr_dit=0.0000 (0.98s/step)
+[iad/zipper] step 200/4000 loss_fm=0.7588 loss_total=0.7588 lr_dit=0.0001 (1.07s/step)
+[iad/bottle] step 3700/4000 loss_fm=0.0793 loss_total=0.0793 lr_dit=0.0000 (1.05s/step)
+[iad/grid] step 3200/4000 loss_fm=0.1371 loss_total=0.1371 lr_dit=0.0000 (1.05s/step)
+[iad/zipper] step 250/4000 loss_fm=0.4105 loss_total=0.4105 lr_dit=0.0001 (0.92s/step)
+[iad/zipper] step 250 val_fm=0.3866 val_total=0.3866
+[iad/zipper] new best val_fm=0.3866 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/bottle] step 3750/4000 loss_fm=0.0784 loss_total=0.0784 lr_dit=0.0000 (0.94s/step)
+[iad/grid] step 3250/4000 loss_fm=0.1402 loss_total=0.1402 lr_dit=0.0000 (0.94s/step)
+[iad/bottle] step 3750 val_fm=0.0877 val_total=0.0877
+[iad/grid] step 3250 val_fm=0.1684 val_total=0.1684
+[iad/bottle] new best val_fm=0.0877 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/grid] new best val_fm=0.1684 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/zipper] step 300/4000 loss_fm=0.3311 loss_total=0.3311 lr_dit=0.0001 (1.22s/step)
+[iad/grid] step 3300/4000 loss_fm=0.1396 loss_total=0.1396 lr_dit=0.0000 (1.26s/step)
+[iad/bottle] step 3800/4000 loss_fm=0.0766 loss_total=0.0766 lr_dit=0.0000 (1.30s/step)
+[iad/zipper] step 350/4000 loss_fm=0.2867 loss_total=0.2867 lr_dit=0.0001 (0.93s/step)
+[iad/grid] step 3350/4000 loss_fm=0.1304 loss_total=0.1304 lr_dit=0.0000 (0.96s/step)
+[iad/bottle] step 3850/4000 loss_fm=0.0755 loss_total=0.0755 lr_dit=0.0000 (0.94s/step)
+[iad/zipper] step 400/4000 loss_fm=0.2642 loss_total=0.2642 lr_dit=0.0001 (1.03s/step)
+[iad/grid] step 3400/4000 loss_fm=0.1382 loss_total=0.1382 lr_dit=0.0000 (1.03s/step)
+[iad/bottle] step 3900/4000 loss_fm=0.0777 loss_total=0.0777 lr_dit=0.0000 (1.04s/step)
+[iad/zipper] step 450/4000 loss_fm=0.2461 loss_total=0.2461 lr_dit=0.0001 (0.94s/step)
+[iad/grid] step 3450/4000 loss_fm=0.1343 loss_total=0.1343 lr_dit=0.0000 (0.95s/step)
+[iad/bottle] step 3950/4000 loss_fm=0.0765 loss_total=0.0765 lr_dit=0.0000 (0.95s/step)
+[iad/zipper] step 500/4000 loss_fm=0.2324 loss_total=0.2324 lr_dit=0.0001 (1.02s/step)
+[iad/zipper] step 500 val_fm=0.2239 val_total=0.2239
+[iad/zipper] new best val_fm=0.2239 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/bottle] step 4000/4000 loss_fm=0.0759 loss_total=0.0759 lr_dit=0.0000 (0.99s/step)
+[iad/bottle] step 4000 val_fm=0.0875 val_total=0.0875
+[iad/grid] step 3500/4000 loss_fm=0.1381 loss_total=0.1381 lr_dit=0.0000 (1.04s/step)
+[iad/grid] step 3500 val_fm=0.1644 val_total=0.1644
+[iad/bottle] new best val_fm=0.0875 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt
+[iad/bottle] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.0875131756067276
+[iad/bottle] eval-only checkpoint bottle_best.pt: 3.4 GB (not resumable)
+[iad/bottle] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "bottle",
+      "steps": 4000,
+      "best_val": 0.0875131756067276,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/bottle_best.pt"
+    }
+  ]
+}
+[iad/grid] new best val_fm=0.1644 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/zipper] step 550/4000 loss_fm=0.2219 loss_total=0.2219 lr_dit=0.0001 (1.11s/step)
+[iad/grid] step 3550/4000 loss_fm=0.1298 loss_total=0.1298 lr_dit=0.0000 (1.15s/step)
+[iad/zipper] step 600/4000 loss_fm=0.2143 loss_total=0.2143 lr_dit=0.0001 (0.99s/step)
+[iad/grid] step 3600/4000 loss_fm=0.1260 loss_total=0.1260 lr_dit=0.0000 (1.01s/step)
+[iad/zipper] step 650/4000 loss_fm=0.2055 loss_total=0.2055 lr_dit=0.0001 (0.91s/step)
+[iad/grid] step 3650/4000 loss_fm=0.1237 loss_total=0.1237 lr_dit=0.0000 (0.93s/step)
+[iad/zipper] step 700/4000 loss_fm=0.2044 loss_total=0.2044 lr_dit=0.0001 (0.95s/step)
+[iad/grid] step 3700/4000 loss_fm=0.1336 loss_total=0.1336 lr_dit=0.0000 (1.00s/step)
+[iad/zipper] step 750/4000 loss_fm=0.1904 loss_total=0.1904 lr_dit=0.0001 (0.90s/step)
+[iad/zipper] step 750 val_fm=0.1911 val_total=0.1911
+[iad/zipper] new best val_fm=0.1911 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/grid] step 3750/4000 loss_fm=0.1287 loss_total=0.1287 lr_dit=0.0000 (0.91s/step)
+[iad/grid] step 3750 val_fm=0.1610 val_total=0.1610
+[iad/grid] new best val_fm=0.1610 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/zipper] step 800/4000 loss_fm=0.1880 loss_total=0.1880 lr_dit=0.0001 (1.15s/step)
+[iad/grid] step 3800/4000 loss_fm=0.1215 loss_total=0.1215 lr_dit=0.0000 (1.18s/step)
+[iad/zipper] step 850/4000 loss_fm=0.1884 loss_total=0.1884 lr_dit=0.0001 (0.92s/step)
+[iad/grid] step 3850/4000 loss_fm=0.1205 loss_total=0.1205 lr_dit=0.0000 (0.92s/step)
+[iad/zipper] step 900/4000 loss_fm=0.1839 loss_total=0.1839 lr_dit=0.0001 (0.96s/step)
+[iad/grid] step 3900/4000 loss_fm=0.1241 loss_total=0.1241 lr_dit=0.0000 (0.97s/step)
+[iad/zipper] step 950/4000 loss_fm=0.1783 loss_total=0.1783 lr_dit=0.0001 (0.92s/step)
+[iad/grid] step 3950/4000 loss_fm=0.1211 loss_total=0.1211 lr_dit=0.0000 (0.92s/step)
+[iad/zipper] step 1000/4000 loss_fm=0.1740 loss_total=0.1740 lr_dit=0.0001 (0.98s/step)
+[iad/zipper] step 1000 val_fm=0.1779 val_total=0.1779
+[iad/zipper] new best val_fm=0.1779 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/grid] step 4000/4000 loss_fm=0.1228 loss_total=0.1228 lr_dit=0.0000 (0.96s/step)
+[iad/grid] step 4000 val_fm=0.1582 val_total=0.1582
+[iad/grid] new best val_fm=0.1582 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt
+[iad/grid] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.15815629586577415
+[iad/grid] eval-only checkpoint grid_best.pt: 3.4 GB (not resumable)
+[iad/grid] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "grid",
+      "steps": 4000,
+      "best_val": 0.15815629586577415,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/grid_best.pt"
+    }
+  ]
+}
+[iad/zipper] step 1050/4000 loss_fm=0.1739 loss_total=0.1739 lr_dit=0.0001 (1.08s/step)
+[iad/zipper] step 1100/4000 loss_fm=0.1757 loss_total=0.1757 lr_dit=0.0001 (0.95s/step)
+[iad/zipper] step 1150/4000 loss_fm=0.1675 loss_total=0.1675 lr_dit=0.0001 (0.88s/step)
+[iad/zipper] step 1200/4000 loss_fm=0.1659 loss_total=0.1659 lr_dit=0.0001 (0.97s/step)
+[iad/zipper] step 1250/4000 loss_fm=0.1687 loss_total=0.1687 lr_dit=0.0001 (0.88s/step)
+[iad/zipper] step 1250 val_fm=0.1703 val_total=0.1703
+[iad/zipper] new best val_fm=0.1703 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/zipper] step 1300/4000 loss_fm=0.1624 loss_total=0.1624 lr_dit=0.0001 (1.17s/step)
+[iad/zipper] step 1350/4000 loss_fm=0.1627 loss_total=0.1627 lr_dit=0.0001 (0.88s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/cable] 204 train / 20 val normal images (cats: cable)
+[iad/cable] batch 2 x 4 accumulation = effective 8
+[iad/zipper] step 1400/4000 loss_fm=0.1585 loss_total=0.1585 lr_dit=0.0001 (0.98s/step)
+[iad/cable] encoder offloaded to CPU (latents cached)
+[iad/cable] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/cable] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/cable] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/zipper] step 1450/4000 loss_fm=0.1560 loss_total=0.1560 lr_dit=0.0001 (0.91s/step)
+[iad/cable] step 50/4000 loss_fm=2.1463 loss_total=2.1463 lr_dit=0.0000 (0.96s/step)
+[iad/zipper] step 1500/4000 loss_fm=0.1561 loss_total=0.1561 lr_dit=0.0001 (1.01s/step)
+[iad/zipper] step 1500 val_fm=0.1648 val_total=0.1648
+[iad/cable] step 100/4000 loss_fm=1.6019 loss_total=1.6019 lr_dit=0.0000 (1.06s/step)
+[iad/zipper] new best val_fm=0.1648 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 150/4000 loss_fm=1.3834 loss_total=1.3834 lr_dit=0.0000 (0.91s/step)
+[iad/zipper] step 1550/4000 loss_fm=0.1562 loss_total=0.1562 lr_dit=0.0001 (1.13s/step)
+[iad/zipper] step 1600/4000 loss_fm=0.1559 loss_total=0.1559 lr_dit=0.0001 (1.00s/step)
+[iad/cable] step 200/4000 loss_fm=0.8461 loss_total=0.8461 lr_dit=0.0001 (1.04s/step)
+[iad/zipper] step 1650/4000 loss_fm=0.1536 loss_total=0.1536 lr_dit=0.0001 (0.91s/step)
+[iad/cable] step 250/4000 loss_fm=0.5594 loss_total=0.5594 lr_dit=0.0001 (0.92s/step)
+[iad/cable] step 250 val_fm=0.5106 val_total=0.5106
+[iad/cable] new best val_fm=0.5106 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/zipper] step 1700/4000 loss_fm=0.1549 loss_total=0.1549 lr_dit=0.0001 (1.00s/step)
+[iad/cable] step 300/4000 loss_fm=0.4925 loss_total=0.4925 lr_dit=0.0001 (1.20s/step)
+[iad/zipper] step 1750/4000 loss_fm=0.1506 loss_total=0.1506 lr_dit=0.0001 (0.90s/step)
+[iad/zipper] step 1750 val_fm=0.1613 val_total=0.1613
+[iad/zipper] new best val_fm=0.1613 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 350/4000 loss_fm=0.4565 loss_total=0.4565 lr_dit=0.0001 (0.91s/step)
+[iad/zipper] step 1800/4000 loss_fm=0.1514 loss_total=0.1514 lr_dit=0.0001 (1.21s/step)
+[iad/cable] step 400/4000 loss_fm=0.4299 loss_total=0.4299 lr_dit=0.0001 (1.01s/step)
+[iad/zipper] step 1850/4000 loss_fm=0.1475 loss_total=0.1475 lr_dit=0.0001 (0.92s/step)
+[iad/cable] step 450/4000 loss_fm=0.4135 loss_total=0.4135 lr_dit=0.0001 (0.92s/step)
+[iad/zipper] step 1900/4000 loss_fm=0.1510 loss_total=0.1510 lr_dit=0.0001 (1.01s/step)
+[iad/cable] step 500/4000 loss_fm=0.3861 loss_total=0.3861 lr_dit=0.0001 (1.00s/step)
+[iad/cable] step 500 val_fm=0.3483 val_total=0.3483
+[iad/cable] new best val_fm=0.3483 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/zipper] step 1950/4000 loss_fm=0.1479 loss_total=0.1479 lr_dit=0.0001 (0.90s/step)
+[iad/cable] step 550/4000 loss_fm=0.3746 loss_total=0.3746 lr_dit=0.0001 (1.10s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/hazelnut] 371 train / 20 val normal images (cats: hazelnut)
+[iad/hazelnut] batch 2 x 4 accumulation = effective 8
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[iad/zipper] step 2000/4000 loss_fm=0.1475 loss_total=0.1475 lr_dit=0.0001 (1.00s/step)
+[iad/zipper] step 2000 val_fm=0.1587 val_total=0.1587
+[iad/cable] step 600/4000 loss_fm=0.3600 loss_total=0.3600 lr_dit=0.0001 (1.01s/step)
+[iad/zipper] new best val_fm=0.1587 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/screw] 300 train / 20 val normal images (cats: screw)
+[iad/screw] batch 2 x 4 accumulation = effective 8
+[iad/hazelnut] encoder offloaded to CPU (latents cached)
+[iad/hazelnut] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/hazelnut] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/hazelnut] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/screw] encoder offloaded to CPU (latents cached)
+[iad/screw] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/screw] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/screw] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/cable] step 650/4000 loss_fm=0.3493 loss_total=0.3493 lr_dit=0.0001 (0.95s/step)
+[iad/zipper] step 2050/4000 loss_fm=0.1450 loss_total=0.1450 lr_dit=0.0001 (1.17s/step)
+[iad/hazelnut] step 50/4000 loss_fm=2.1870 loss_total=2.1870 lr_dit=0.0000 (1.00s/step)
+[iad/screw] step 50/4000 loss_fm=2.1750 loss_total=2.1750 lr_dit=0.0000 (1.01s/step)
+[iad/cable] step 700/4000 loss_fm=0.3397 loss_total=0.3397 lr_dit=0.0001 (1.03s/step)
+[iad/zipper] step 2100/4000 loss_fm=0.1443 loss_total=0.1443 lr_dit=0.0001 (1.04s/step)
+[iad/hazelnut] step 100/4000 loss_fm=1.6018 loss_total=1.6018 lr_dit=0.0000 (1.12s/step)
+[iad/screw] step 100/4000 loss_fm=1.4890 loss_total=1.4890 lr_dit=0.0000 (1.13s/step)
+[iad/zipper] step 2150/4000 loss_fm=0.1405 loss_total=0.1405 lr_dit=0.0001 (0.94s/step)
+[iad/cable] step 750/4000 loss_fm=0.3294 loss_total=0.3294 lr_dit=0.0001 (0.96s/step)
+[iad/cable] step 750 val_fm=0.2995 val_total=0.2995
+[iad/cable] new best val_fm=0.2995 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 150/4000 loss_fm=1.3434 loss_total=1.3434 lr_dit=0.0000 (0.98s/step)
+[iad/screw] step 150/4000 loss_fm=1.3073 loss_total=1.3073 lr_dit=0.0000 (0.97s/step)
+[iad/zipper] step 2200/4000 loss_fm=0.1470 loss_total=0.1470 lr_dit=0.0001 (1.03s/step)
+[iad/cable] step 800/4000 loss_fm=0.3186 loss_total=0.3186 lr_dit=0.0001 (1.21s/step)
+[iad/hazelnut] step 200/4000 loss_fm=0.7660 loss_total=0.7660 lr_dit=0.0001 (1.13s/step)
+[iad/screw] step 200/4000 loss_fm=0.7889 loss_total=0.7889 lr_dit=0.0001 (1.16s/step)
+[iad/zipper] step 2250/4000 loss_fm=0.1415 loss_total=0.1415 lr_dit=0.0001 (0.94s/step)
+[iad/zipper] step 2250 val_fm=0.1571 val_total=0.1571
+[iad/cable] step 850/4000 loss_fm=0.3183 loss_total=0.3183 lr_dit=0.0001 (0.95s/step)
+[iad/zipper] new best val_fm=0.1571 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/hazelnut] step 250/4000 loss_fm=0.4872 loss_total=0.4872 lr_dit=0.0001 (0.97s/step)
+[iad/hazelnut] step 250 val_fm=0.4724 val_total=0.4724
+[iad/hazelnut] new best val_fm=0.4724 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 250/4000 loss_fm=0.4471 loss_total=0.4471 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 250 val_fm=0.4182 val_total=0.4182
+[iad/screw] new best val_fm=0.4182 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/cable] step 900/4000 loss_fm=0.3080 loss_total=0.3080 lr_dit=0.0001 (1.05s/step)
+[iad/zipper] step 2300/4000 loss_fm=0.1406 loss_total=0.1406 lr_dit=0.0001 (1.26s/step)
+[iad/hazelnut] step 300/4000 loss_fm=0.4331 loss_total=0.4331 lr_dit=0.0001 (1.26s/step)
+[iad/screw] step 300/4000 loss_fm=0.3729 loss_total=0.3729 lr_dit=0.0001 (1.26s/step)
+[iad/zipper] step 2350/4000 loss_fm=0.1429 loss_total=0.1429 lr_dit=0.0001 (0.95s/step)
+[iad/cable] step 950/4000 loss_fm=0.2984 loss_total=0.2984 lr_dit=0.0001 (0.96s/step)
+[iad/hazelnut] step 350/4000 loss_fm=0.4041 loss_total=0.4041 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 350/4000 loss_fm=0.3344 loss_total=0.3344 lr_dit=0.0001 (0.98s/step)
+[iad/zipper] step 2400/4000 loss_fm=0.1387 loss_total=0.1387 lr_dit=0.0001 (1.05s/step)
+[iad/cable] step 1000/4000 loss_fm=0.2942 loss_total=0.2942 lr_dit=0.0001 (1.06s/step)
+[iad/cable] step 1000 val_fm=0.2747 val_total=0.2747
+[iad/cable] new best val_fm=0.2747 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 400/4000 loss_fm=0.3798 loss_total=0.3798 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 400/4000 loss_fm=0.3140 loss_total=0.3140 lr_dit=0.0001 (1.04s/step)
+[iad/zipper] step 2450/4000 loss_fm=0.1382 loss_total=0.1382 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 1050/4000 loss_fm=0.2939 loss_total=0.2939 lr_dit=0.0001 (1.18s/step)
+[iad/hazelnut] step 450/4000 loss_fm=0.3580 loss_total=0.3580 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 450/4000 loss_fm=0.2832 loss_total=0.2832 lr_dit=0.0001 (1.01s/step)
+[iad/zipper] step 2500/4000 loss_fm=0.1372 loss_total=0.1372 lr_dit=0.0000 (1.04s/step)
+[iad/zipper] step 2500 val_fm=0.1552 val_total=0.1552
+[iad/zipper] new best val_fm=0.1552 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 1100/4000 loss_fm=0.2942 loss_total=0.2942 lr_dit=0.0001 (1.04s/step)
+[iad/hazelnut] step 500/4000 loss_fm=0.3359 loss_total=0.3359 lr_dit=0.0001 (1.09s/step)
+[iad/hazelnut] step 500 val_fm=0.3225 val_total=0.3225
+[iad/screw] step 500/4000 loss_fm=0.2669 loss_total=0.2669 lr_dit=0.0001 (1.10s/step)
+[iad/hazelnut] new best val_fm=0.3225 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 500 val_fm=0.2438 val_total=0.2438
+[iad/zipper] step 2550/4000 loss_fm=0.1375 loss_total=0.1375 lr_dit=0.0000 (1.19s/step)
+[iad/cable] step 1150/4000 loss_fm=0.2852 loss_total=0.2852 lr_dit=0.0001 (0.96s/step)
+[iad/screw] new best val_fm=0.2438 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 550/4000 loss_fm=0.3235 loss_total=0.3235 lr_dit=0.0001 (1.19s/step)
+[iad/screw] step 550/4000 loss_fm=0.2486 loss_total=0.2486 lr_dit=0.0001 (1.18s/step)
+[iad/zipper] step 2600/4000 loss_fm=0.1363 loss_total=0.1363 lr_dit=0.0000 (1.04s/step)
+[iad/cable] step 1200/4000 loss_fm=0.2801 loss_total=0.2801 lr_dit=0.0001 (1.02s/step)
+[iad/hazelnut] step 600/4000 loss_fm=0.3097 loss_total=0.3097 lr_dit=0.0001 (1.07s/step)
+[iad/zipper] step 2650/4000 loss_fm=0.1372 loss_total=0.1372 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 1250/4000 loss_fm=0.2808 loss_total=0.2808 lr_dit=0.0001 (0.96s/step)
+[iad/cable] step 1250 val_fm=0.2605 val_total=0.2605
+[iad/screw] step 600/4000 loss_fm=0.2385 loss_total=0.2385 lr_dit=0.0001 (1.09s/step)
+[iad/cable] new best val_fm=0.2605 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 650/4000 loss_fm=0.2994 loss_total=0.2994 lr_dit=0.0001 (0.98s/step)
+[iad/zipper] step 2700/4000 loss_fm=0.1373 loss_total=0.1373 lr_dit=0.0000 (1.03s/step)
+[iad/screw] step 650/4000 loss_fm=0.2255 loss_total=0.2255 lr_dit=0.0001 (0.98s/step)
+[iad/cable] step 1300/4000 loss_fm=0.2674 loss_total=0.2674 lr_dit=0.0001 (1.22s/step)
+[iad/hazelnut] step 700/4000 loss_fm=0.2959 loss_total=0.2959 lr_dit=0.0001 (1.05s/step)
+[iad/zipper] step 2750/4000 loss_fm=0.1362 loss_total=0.1362 lr_dit=0.0000 (0.94s/step)
+[iad/zipper] step 2750 val_fm=0.1537 val_total=0.1537
+[iad/screw] step 700/4000 loss_fm=0.2225 loss_total=0.2225 lr_dit=0.0001 (1.05s/step)
+[iad/zipper] new best val_fm=0.1537 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 1350/4000 loss_fm=0.2668 loss_total=0.2668 lr_dit=0.0001 (0.96s/step)
+[iad/hazelnut] step 750/4000 loss_fm=0.2803 loss_total=0.2803 lr_dit=0.0001 (0.97s/step)
+[iad/hazelnut] step 750 val_fm=0.2687 val_total=0.2687
+[iad/hazelnut] new best val_fm=0.2687 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 750/4000 loss_fm=0.2137 loss_total=0.2137 lr_dit=0.0001 (0.97s/step)
+[iad/screw] step 750 val_fm=0.2007 val_total=0.2007
+[iad/zipper] step 2800/4000 loss_fm=0.1337 loss_total=0.1337 lr_dit=0.0000 (1.24s/step)
+[iad/cable] step 1400/4000 loss_fm=0.2675 loss_total=0.2675 lr_dit=0.0001 (1.02s/step)
+[iad/screw] new best val_fm=0.2007 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 800/4000 loss_fm=0.2721 loss_total=0.2721 lr_dit=0.0001 (1.26s/step)
+[iad/zipper] step 2850/4000 loss_fm=0.1323 loss_total=0.1323 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 1450/4000 loss_fm=0.2601 loss_total=0.2601 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 800/4000 loss_fm=0.2022 loss_total=0.2022 lr_dit=0.0001 (1.26s/step)
+[iad/hazelnut] step 850/4000 loss_fm=0.2725 loss_total=0.2725 lr_dit=0.0001 (0.98s/step)
+[iad/cable] step 1500/4000 loss_fm=0.2585 loss_total=0.2585 lr_dit=0.0001 (1.02s/step)
+[iad/cable] step 1500 val_fm=0.2512 val_total=0.2512
+[iad/zipper] step 2900/4000 loss_fm=0.1373 loss_total=0.1373 lr_dit=0.0000 (1.06s/step)
+[iad/screw] step 850/4000 loss_fm=0.2106 loss_total=0.2106 lr_dit=0.0001 (0.97s/step)
+[iad/cable] new best val_fm=0.2512 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/zipper] step 2950/4000 loss_fm=0.1327 loss_total=0.1327 lr_dit=0.0000 (0.93s/step)
+[iad/hazelnut] step 900/4000 loss_fm=0.2660 loss_total=0.2660 lr_dit=0.0001 (1.04s/step)
+[iad/cable] step 1550/4000 loss_fm=0.2562 loss_total=0.2562 lr_dit=0.0001 (1.18s/step)
+[iad/screw] step 900/4000 loss_fm=0.2004 loss_total=0.2004 lr_dit=0.0001 (1.05s/step)
+[iad/hazelnut] step 950/4000 loss_fm=0.2508 loss_total=0.2508 lr_dit=0.0001 (0.99s/step)
+[iad/zipper] step 3000/4000 loss_fm=0.1324 loss_total=0.1324 lr_dit=0.0000 (1.05s/step)
+[iad/zipper] step 3000 val_fm=0.1528 val_total=0.1528
+[iad/screw] step 950/4000 loss_fm=0.1865 loss_total=0.1865 lr_dit=0.0001 (0.98s/step)
+[iad/zipper] new best val_fm=0.1528 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 1600/4000 loss_fm=0.2574 loss_total=0.2574 lr_dit=0.0001 (1.06s/step)
+[iad/hazelnut] step 1000/4000 loss_fm=0.2553 loss_total=0.2553 lr_dit=0.0001 (1.03s/step)
+[iad/hazelnut] step 1000 val_fm=0.2455 val_total=0.2455
+[iad/zipper] step 3050/4000 loss_fm=0.1329 loss_total=0.1329 lr_dit=0.0000 (1.17s/step)
+[iad/cable] step 1650/4000 loss_fm=0.2543 loss_total=0.2543 lr_dit=0.0001 (0.97s/step)
+[iad/screw] step 1000/4000 loss_fm=0.1851 loss_total=0.1851 lr_dit=0.0001 (1.03s/step)
+[iad/hazelnut] new best val_fm=0.2455 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 1000 val_fm=0.1719 val_total=0.1719
+[iad/screw] new best val_fm=0.1719 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 1050/4000 loss_fm=0.2535 loss_total=0.2535 lr_dit=0.0001 (1.19s/step)
+[iad/zipper] step 3100/4000 loss_fm=0.1323 loss_total=0.1323 lr_dit=0.0000 (1.04s/step)
+[iad/cable] step 1700/4000 loss_fm=0.2552 loss_total=0.2552 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 1050/4000 loss_fm=0.1834 loss_total=0.1834 lr_dit=0.0001 (1.20s/step)
+[iad/zipper] step 3150/4000 loss_fm=0.1279 loss_total=0.1279 lr_dit=0.0000 (0.94s/step)
+[iad/cable] step 1750/4000 loss_fm=0.2459 loss_total=0.2459 lr_dit=0.0001 (0.96s/step)
+[iad/cable] step 1750 val_fm=0.2448 val_total=0.2448
+[iad/hazelnut] step 1100/4000 loss_fm=0.2525 loss_total=0.2525 lr_dit=0.0001 (1.07s/step)
+[iad/cable] new best val_fm=0.2448 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/screw] step 1100/4000 loss_fm=0.1907 loss_total=0.1907 lr_dit=0.0001 (1.06s/step)
+[iad/zipper] step 3200/4000 loss_fm=0.1272 loss_total=0.1272 lr_dit=0.0000 (1.04s/step)
+[iad/hazelnut] step 1150/4000 loss_fm=0.2435 loss_total=0.2435 lr_dit=0.0001 (0.99s/step)
+[iad/cable] step 1800/4000 loss_fm=0.2488 loss_total=0.2488 lr_dit=0.0001 (1.24s/step)
+[iad/screw] step 1150/4000 loss_fm=0.1804 loss_total=0.1804 lr_dit=0.0001 (0.99s/step)
+[iad/zipper] step 3250/4000 loss_fm=0.1301 loss_total=0.1301 lr_dit=0.0000 (0.94s/step)
+[iad/zipper] step 3250 val_fm=0.1520 val_total=0.1520
+[iad/hazelnut] step 1200/4000 loss_fm=0.2450 loss_total=0.2450 lr_dit=0.0001 (1.10s/step)
+[iad/zipper] new best val_fm=0.1520 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 1850/4000 loss_fm=0.2422 loss_total=0.2422 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 1200/4000 loss_fm=0.1763 loss_total=0.1763 lr_dit=0.0001 (1.06s/step)
+[iad/hazelnut] step 1250/4000 loss_fm=0.2432 loss_total=0.2432 lr_dit=0.0001 (0.99s/step)
+[iad/hazelnut] step 1250 val_fm=0.2352 val_total=0.2352
+[iad/zipper] step 3300/4000 loss_fm=0.1278 loss_total=0.1278 lr_dit=0.0000 (1.26s/step)
+[iad/cable] step 1900/4000 loss_fm=0.2434 loss_total=0.2434 lr_dit=0.0001 (1.04s/step)
+[iad/screw] step 1250/4000 loss_fm=0.1764 loss_total=0.1764 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1250 val_fm=0.1579 val_total=0.1579
+[iad/hazelnut] new best val_fm=0.2352 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] new best val_fm=0.1579 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/zipper] step 3350/4000 loss_fm=0.1256 loss_total=0.1256 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 1950/4000 loss_fm=0.2405 loss_total=0.2405 lr_dit=0.0001 (0.95s/step)
+[iad/hazelnut] step 1300/4000 loss_fm=0.2330 loss_total=0.2330 lr_dit=0.0001 (1.26s/step)
+[iad/screw] step 1300/4000 loss_fm=0.1686 loss_total=0.1686 lr_dit=0.0001 (1.30s/step)
+[iad/zipper] step 3400/4000 loss_fm=0.1288 loss_total=0.1288 lr_dit=0.0000 (1.05s/step)
+[iad/cable] step 2000/4000 loss_fm=0.2370 loss_total=0.2370 lr_dit=0.0001 (1.01s/step)
+[iad/cable] step 2000 val_fm=0.2398 val_total=0.2398
+[iad/hazelnut] step 1350/4000 loss_fm=0.2333 loss_total=0.2333 lr_dit=0.0001 (0.98s/step)
+[iad/cable] new best val_fm=0.2398 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/screw] step 1350/4000 loss_fm=0.1682 loss_total=0.1682 lr_dit=0.0001 (0.97s/step)
+[iad/zipper] step 3450/4000 loss_fm=0.1267 loss_total=0.1267 lr_dit=0.0000 (0.94s/step)
+[iad/cable] step 2050/4000 loss_fm=0.2384 loss_total=0.2384 lr_dit=0.0001 (1.18s/step)
+[iad/hazelnut] step 1400/4000 loss_fm=0.2313 loss_total=0.2313 lr_dit=0.0001 (1.09s/step)
+[iad/screw] step 1400/4000 loss_fm=0.1707 loss_total=0.1707 lr_dit=0.0001 (1.13s/step)
+[iad/zipper] step 3500/4000 loss_fm=0.1309 loss_total=0.1309 lr_dit=0.0000 (1.06s/step)
+[iad/zipper] step 3500 val_fm=0.1514 val_total=0.1514
+[iad/zipper] new best val_fm=0.1514 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/hazelnut] step 1450/4000 loss_fm=0.2232 loss_total=0.2232 lr_dit=0.0001 (0.98s/step)
+[iad/cable] step 2100/4000 loss_fm=0.2318 loss_total=0.2318 lr_dit=0.0001 (1.07s/step)
+[iad/screw] step 1450/4000 loss_fm=0.1601 loss_total=0.1601 lr_dit=0.0001 (0.98s/step)
+[iad/zipper] step 3550/4000 loss_fm=0.1243 loss_total=0.1243 lr_dit=0.0000 (1.18s/step)
+[iad/cable] step 2150/4000 loss_fm=0.2274 loss_total=0.2274 lr_dit=0.0001 (0.98s/step)
+[iad/hazelnut] step 1500/4000 loss_fm=0.2234 loss_total=0.2234 lr_dit=0.0001 (1.09s/step)
+[iad/hazelnut] step 1500 val_fm=0.2241 val_total=0.2241
+[iad/hazelnut] new best val_fm=0.2241 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 1500/4000 loss_fm=0.1603 loss_total=0.1603 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 1500 val_fm=0.1503 val_total=0.1503
+[iad/screw] new best val_fm=0.1503 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/zipper] step 3600/4000 loss_fm=0.1251 loss_total=0.1251 lr_dit=0.0000 (1.04s/step)
+[iad/cable] step 2200/4000 loss_fm=0.2342 loss_total=0.2342 lr_dit=0.0001 (1.06s/step)
+[iad/hazelnut] step 1550/4000 loss_fm=0.2261 loss_total=0.2261 lr_dit=0.0001 (1.20s/step)
+[iad/screw] step 1550/4000 loss_fm=0.1626 loss_total=0.1626 lr_dit=0.0001 (1.20s/step)
+[iad/zipper] step 3650/4000 loss_fm=0.1232 loss_total=0.1232 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 2250/4000 loss_fm=0.2239 loss_total=0.2239 lr_dit=0.0001 (0.96s/step)
+[iad/cable] step 2250 val_fm=0.2351 val_total=0.2351
+[iad/cable] new best val_fm=0.2351 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 1600/4000 loss_fm=0.2296 loss_total=0.2296 lr_dit=0.0001 (1.11s/step)
+[iad/screw] step 1600/4000 loss_fm=0.1635 loss_total=0.1635 lr_dit=0.0001 (1.12s/step)
+[iad/zipper] step 3700/4000 loss_fm=0.1291 loss_total=0.1291 lr_dit=0.0000 (1.05s/step)
+[iad/cable] step 2300/4000 loss_fm=0.2230 loss_total=0.2230 lr_dit=0.0001 (1.27s/step)
+[iad/hazelnut] step 1650/4000 loss_fm=0.2202 loss_total=0.2202 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1650/4000 loss_fm=0.1569 loss_total=0.1569 lr_dit=0.0001 (0.97s/step)
+[iad/zipper] step 3750/4000 loss_fm=0.1252 loss_total=0.1252 lr_dit=0.0000 (0.95s/step)
+[iad/zipper] step 3750 val_fm=0.1511 val_total=0.1511
+[iad/zipper] new best val_fm=0.1511 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/cable] step 2350/4000 loss_fm=0.2245 loss_total=0.2245 lr_dit=0.0001 (0.95s/step)
+[iad/hazelnut] step 1700/4000 loss_fm=0.2226 loss_total=0.2226 lr_dit=0.0001 (1.06s/step)
+[iad/screw] step 1700/4000 loss_fm=0.1583 loss_total=0.1583 lr_dit=0.0001 (1.08s/step)
+[iad/zipper] step 3800/4000 loss_fm=0.1211 loss_total=0.1211 lr_dit=0.0000 (1.27s/step)
+[iad/cable] step 2400/4000 loss_fm=0.2230 loss_total=0.2230 lr_dit=0.0001 (1.06s/step)
+[iad/hazelnut] step 1750/4000 loss_fm=0.2148 loss_total=0.2148 lr_dit=0.0001 (0.98s/step)
+[iad/hazelnut] step 1750 val_fm=0.2176 val_total=0.2176
+[iad/hazelnut] new best val_fm=0.2176 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 1750/4000 loss_fm=0.1552 loss_total=0.1552 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 1750 val_fm=0.1454 val_total=0.1454
+[iad/screw] new best val_fm=0.1454 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/zipper] step 3850/4000 loss_fm=0.1239 loss_total=0.1239 lr_dit=0.0000 (0.94s/step)
+[iad/cable] step 2450/4000 loss_fm=0.2195 loss_total=0.2195 lr_dit=0.0000 (0.95s/step)
+[iad/hazelnut] step 1800/4000 loss_fm=0.2148 loss_total=0.2148 lr_dit=0.0001 (1.25s/step)
+[iad/screw] step 1800/4000 loss_fm=0.1602 loss_total=0.1602 lr_dit=0.0001 (1.32s/step)
+[iad/zipper] step 3900/4000 loss_fm=0.1246 loss_total=0.1246 lr_dit=0.0000 (1.05s/step)
+[iad/cable] step 2500/4000 loss_fm=0.2161 loss_total=0.2161 lr_dit=0.0000 (1.06s/step)
+[iad/cable] step 2500 val_fm=0.2318 val_total=0.2318
+[iad/cable] new best val_fm=0.2318 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 1850/4000 loss_fm=0.2129 loss_total=0.2129 lr_dit=0.0001 (0.97s/step)
+[iad/screw] step 1850/4000 loss_fm=0.1523 loss_total=0.1523 lr_dit=0.0001 (0.97s/step)
+[iad/zipper] step 3950/4000 loss_fm=0.1240 loss_total=0.1240 lr_dit=0.0000 (0.93s/step)
+[iad/cable] step 2550/4000 loss_fm=0.2187 loss_total=0.2187 lr_dit=0.0000 (1.17s/step)
+[iad/hazelnut] step 1900/4000 loss_fm=0.2183 loss_total=0.2183 lr_dit=0.0001 (1.04s/step)
+[iad/screw] step 1900/4000 loss_fm=0.1551 loss_total=0.1551 lr_dit=0.0001 (1.09s/step)
+[iad/zipper] step 4000/4000 loss_fm=0.1228 loss_total=0.1228 lr_dit=0.0000 (1.01s/step)
+[iad/zipper] step 4000 val_fm=0.1510 val_total=0.1510
+[iad/zipper] new best val_fm=0.1510 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt
+[iad/zipper] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1510105013847351
+[iad/zipper] eval-only checkpoint zipper_best.pt: 3.4 GB (not resumable)
+[iad/zipper] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "zipper",
+      "steps": 4000,
+      "best_val": 0.1510105013847351,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/zipper_best.pt"
+    }
+  ]
+}
+[iad/cable] step 2600/4000 loss_fm=0.2157 loss_total=0.2157 lr_dit=0.0000 (1.07s/step)
+[iad/hazelnut] step 1950/4000 loss_fm=0.2108 loss_total=0.2108 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1950/4000 loss_fm=0.1507 loss_total=0.1507 lr_dit=0.0001 (0.97s/step)
+[iad/cable] step 2650/4000 loss_fm=0.2165 loss_total=0.2165 lr_dit=0.0000 (0.96s/step)
+[iad/hazelnut] step 2000/4000 loss_fm=0.2107 loss_total=0.2107 lr_dit=0.0001 (1.04s/step)
+[iad/hazelnut] step 2000 val_fm=0.2152 val_total=0.2152
+[iad/hazelnut] new best val_fm=0.2152 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 2000/4000 loss_fm=0.1484 loss_total=0.1484 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 2000 val_fm=0.1413 val_total=0.1413
+[iad/screw] new best val_fm=0.1413 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/cable] step 2700/4000 loss_fm=0.2135 loss_total=0.2135 lr_dit=0.0000 (1.02s/step)
+[iad/hazelnut] step 2050/4000 loss_fm=0.2106 loss_total=0.2106 lr_dit=0.0001 (1.14s/step)
+[iad/screw] step 2050/4000 loss_fm=0.1454 loss_total=0.1454 lr_dit=0.0001 (1.15s/step)
+[iad/cable] step 2750/4000 loss_fm=0.2123 loss_total=0.2123 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 2750 val_fm=0.2294 val_total=0.2294
+[iad/cable] new best val_fm=0.2294 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 2100/4000 loss_fm=0.2091 loss_total=0.2091 lr_dit=0.0001 (1.02s/step)
+[iad/screw] step 2100/4000 loss_fm=0.1464 loss_total=0.1464 lr_dit=0.0001 (1.05s/step)
+[iad/cable] step 2800/4000 loss_fm=0.2107 loss_total=0.2107 lr_dit=0.0000 (1.22s/step)
+[iad/hazelnut] step 2150/4000 loss_fm=0.1987 loss_total=0.1987 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 2150/4000 loss_fm=0.1415 loss_total=0.1415 lr_dit=0.0001 (0.95s/step)
+[iad/cable] step 2850/4000 loss_fm=0.2082 loss_total=0.2082 lr_dit=0.0000 (0.94s/step)
+[iad/hazelnut] step 2200/4000 loss_fm=0.2105 loss_total=0.2105 lr_dit=0.0001 (1.02s/step)
+[iad/screw] step 2200/4000 loss_fm=0.1503 loss_total=0.1503 lr_dit=0.0001 (1.05s/step)
+[iad/cable] step 2900/4000 loss_fm=0.2120 loss_total=0.2120 lr_dit=0.0000 (1.00s/step)
+[iad/hazelnut] step 2250/4000 loss_fm=0.2055 loss_total=0.2055 lr_dit=0.0001 (0.97s/step)
+[iad/hazelnut] step 2250 val_fm=0.2120 val_total=0.2120
+[iad/hazelnut] new best val_fm=0.2120 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 2250/4000 loss_fm=0.1472 loss_total=0.1472 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 2250 val_fm=0.1372 val_total=0.1372
+[iad/screw] new best val_fm=0.1372 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/cable] step 2950/4000 loss_fm=0.2084 loss_total=0.2084 lr_dit=0.0000 (0.95s/step)
+[iad/hazelnut] step 2300/4000 loss_fm=0.2000 loss_total=0.2000 lr_dit=0.0001 (1.25s/step)
+[iad/screw] step 2300/4000 loss_fm=0.1436 loss_total=0.1436 lr_dit=0.0001 (1.26s/step)
+[iad/cable] step 3000/4000 loss_fm=0.2079 loss_total=0.2079 lr_dit=0.0000 (0.99s/step)
+[iad/cable] step 3000 val_fm=0.2270 val_total=0.2270
+[iad/cable] new best val_fm=0.2270 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 2350/4000 loss_fm=0.2026 loss_total=0.2026 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 2350/4000 loss_fm=0.1415 loss_total=0.1415 lr_dit=0.0001 (0.96s/step)
+[iad/cable] step 3050/4000 loss_fm=0.2045 loss_total=0.2045 lr_dit=0.0000 (1.12s/step)
+[iad/hazelnut] step 2400/4000 loss_fm=0.1983 loss_total=0.1983 lr_dit=0.0001 (1.06s/step)
+[iad/screw] step 2400/4000 loss_fm=0.1414 loss_total=0.1414 lr_dit=0.0001 (1.02s/step)
+[iad/cable] step 3100/4000 loss_fm=0.2089 loss_total=0.2089 lr_dit=0.0000 (0.98s/step)
+[iad/hazelnut] step 2450/4000 loss_fm=0.1990 loss_total=0.1990 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 2450/4000 loss_fm=0.1395 loss_total=0.1395 lr_dit=0.0000 (0.96s/step)
+[iad/cable] step 3150/4000 loss_fm=0.1978 loss_total=0.1978 lr_dit=0.0000 (0.95s/step)
+[iad/hazelnut] step 2500/4000 loss_fm=0.1974 loss_total=0.1974 lr_dit=0.0000 (1.05s/step)
+[iad/hazelnut] step 2500 val_fm=0.2092 val_total=0.2092
+[iad/hazelnut] new best val_fm=0.2092 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 2500/4000 loss_fm=0.1375 loss_total=0.1375 lr_dit=0.0000 (1.03s/step)
+[iad/screw] step 2500 val_fm=0.1335 val_total=0.1335
+[iad/cable] step 3200/4000 loss_fm=0.1987 loss_total=0.1987 lr_dit=0.0000 (0.99s/step)
+[iad/screw] new best val_fm=0.1335 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 2550/4000 loss_fm=0.2006 loss_total=0.2006 lr_dit=0.0000 (1.15s/step)
+[iad/cable] step 3250/4000 loss_fm=0.1983 loss_total=0.1983 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 3250 val_fm=0.2256 val_total=0.2256
+[iad/screw] step 2550/4000 loss_fm=0.1385 loss_total=0.1385 lr_dit=0.0000 (1.15s/step)
+[iad/cable] new best val_fm=0.2256 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 2600/4000 loss_fm=0.1981 loss_total=0.1981 lr_dit=0.0000 (1.05s/step)
+[iad/screw] step 2600/4000 loss_fm=0.1391 loss_total=0.1391 lr_dit=0.0000 (1.04s/step)
+[iad/cable] step 3300/4000 loss_fm=0.1984 loss_total=0.1984 lr_dit=0.0000 (1.18s/step)
+[iad/hazelnut] step 2650/4000 loss_fm=0.1974 loss_total=0.1974 lr_dit=0.0000 (0.96s/step)
+[iad/screw] step 2650/4000 loss_fm=0.1362 loss_total=0.1362 lr_dit=0.0000 (0.96s/step)
+[iad/cable] step 3350/4000 loss_fm=0.1932 loss_total=0.1932 lr_dit=0.0000 (0.96s/step)
+[iad/hazelnut] step 2700/4000 loss_fm=0.1971 loss_total=0.1971 lr_dit=0.0000 (1.07s/step)
+[iad/screw] step 2700/4000 loss_fm=0.1362 loss_total=0.1362 lr_dit=0.0000 (1.07s/step)
+[iad/cable] step 3400/4000 loss_fm=0.1985 loss_total=0.1985 lr_dit=0.0000 (1.05s/step)
+[iad/hazelnut] step 2750/4000 loss_fm=0.1947 loss_total=0.1947 lr_dit=0.0000 (0.96s/step)
+[iad/hazelnut] step 2750 val_fm=0.2062 val_total=0.2062
+[iad/hazelnut] new best val_fm=0.2062 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 2750/4000 loss_fm=0.1330 loss_total=0.1330 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 3450/4000 loss_fm=0.1941 loss_total=0.1941 lr_dit=0.0000 (0.94s/step)
+[iad/screw] step 2750 val_fm=0.1317 val_total=0.1317
+[iad/screw] new best val_fm=0.1317 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 2800/4000 loss_fm=0.1913 loss_total=0.1913 lr_dit=0.0000 (1.20s/step)
+[iad/cable] step 3500/4000 loss_fm=0.2013 loss_total=0.2013 lr_dit=0.0000 (1.04s/step)
+[iad/cable] step 3500 val_fm=0.2250 val_total=0.2250
+[iad/screw] step 2800/4000 loss_fm=0.1339 loss_total=0.1339 lr_dit=0.0000 (1.24s/step)
+[iad/cable] new best val_fm=0.2250 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 2850/4000 loss_fm=0.1892 loss_total=0.1892 lr_dit=0.0000 (0.96s/step)
+[iad/cable] step 3550/4000 loss_fm=0.1939 loss_total=0.1939 lr_dit=0.0000 (1.15s/step)
+[iad/screw] step 2850/4000 loss_fm=0.1296 loss_total=0.1296 lr_dit=0.0000 (0.95s/step)
+[iad/hazelnut] step 2900/4000 loss_fm=0.1974 loss_total=0.1974 lr_dit=0.0000 (1.06s/step)
+[iad/cable] step 3600/4000 loss_fm=0.1938 loss_total=0.1938 lr_dit=0.0000 (1.03s/step)
+[iad/screw] step 2900/4000 loss_fm=0.1345 loss_total=0.1345 lr_dit=0.0000 (1.06s/step)
+[iad/hazelnut] step 2950/4000 loss_fm=0.1935 loss_total=0.1935 lr_dit=0.0000 (0.96s/step)
+[iad/cable] step 3650/4000 loss_fm=0.1890 loss_total=0.1890 lr_dit=0.0000 (0.94s/step)
+[iad/screw] step 2950/4000 loss_fm=0.1316 loss_total=0.1316 lr_dit=0.0000 (0.94s/step)
+[iad/hazelnut] step 3000/4000 loss_fm=0.1921 loss_total=0.1921 lr_dit=0.0000 (1.05s/step)
+[iad/hazelnut] step 3000 val_fm=0.2052 val_total=0.2052
+[iad/hazelnut] new best val_fm=0.2052 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 3000/4000 loss_fm=0.1303 loss_total=0.1303 lr_dit=0.0000 (1.01s/step)
+[iad/cable] step 3700/4000 loss_fm=0.1921 loss_total=0.1921 lr_dit=0.0000 (1.03s/step)
+[iad/screw] step 3000 val_fm=0.1298 val_total=0.1298
+[iad/screw] new best val_fm=0.1298 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 3050/4000 loss_fm=0.1926 loss_total=0.1926 lr_dit=0.0000 (1.13s/step)
+[iad/cable] step 3750/4000 loss_fm=0.1894 loss_total=0.1894 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 3750 val_fm=0.2250 val_total=0.2250
+[iad/screw] step 3050/4000 loss_fm=0.1311 loss_total=0.1311 lr_dit=0.0000 (1.13s/step)
+[iad/cable] new best val_fm=0.2250 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt
+[iad/hazelnut] step 3100/4000 loss_fm=0.1911 loss_total=0.1911 lr_dit=0.0000 (1.05s/step)
+[iad/screw] step 3100/4000 loss_fm=0.1354 loss_total=0.1354 lr_dit=0.0000 (1.04s/step)
+[iad/cable] step 3800/4000 loss_fm=0.1841 loss_total=0.1841 lr_dit=0.0000 (1.23s/step)
+[iad/hazelnut] step 3150/4000 loss_fm=0.1832 loss_total=0.1832 lr_dit=0.0000 (0.95s/step)
+[iad/cable] step 3850/4000 loss_fm=0.1854 loss_total=0.1854 lr_dit=0.0000 (0.93s/step)
+[iad/screw] step 3150/4000 loss_fm=0.1270 loss_total=0.1270 lr_dit=0.0000 (0.95s/step)
+[iad/hazelnut] step 3200/4000 loss_fm=0.1815 loss_total=0.1815 lr_dit=0.0000 (1.02s/step)
+[iad/cable] step 3900/4000 loss_fm=0.1876 loss_total=0.1876 lr_dit=0.0000 (1.03s/step)
+[iad/screw] step 3200/4000 loss_fm=0.1261 loss_total=0.1261 lr_dit=0.0000 (1.05s/step)
+[iad/hazelnut] step 3250/4000 loss_fm=0.1856 loss_total=0.1856 lr_dit=0.0000 (0.96s/step)
+[iad/hazelnut] step 3250 val_fm=0.2031 val_total=0.2031
+[iad/hazelnut] new best val_fm=0.2031 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/cable] step 3950/4000 loss_fm=0.1874 loss_total=0.1874 lr_dit=0.0000 (0.94s/step)
+[iad/screw] step 3250/4000 loss_fm=0.1276 loss_total=0.1276 lr_dit=0.0000 (0.95s/step)
+[iad/screw] step 3250 val_fm=0.1299 val_total=0.1299
+[iad/hazelnut] step 3300/4000 loss_fm=0.1854 loss_total=0.1854 lr_dit=0.0000 (1.26s/step)
+[iad/cable] step 4000/4000 loss_fm=0.1841 loss_total=0.1841 lr_dit=0.0000 (1.00s/step)
+[iad/cable] step 4000 val_fm=0.2254 val_total=0.2254
+[iad/cable] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.22501050978899
+[iad/cable] eval-only checkpoint cable_best.pt: 3.4 GB (not resumable)
+[iad/cable] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "cable",
+      "steps": 4000,
+      "best_val": 0.22501050978899,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/cable_best.pt"
+    }
+  ]
+}
+[iad/screw] step 3300/4000 loss_fm=0.1268 loss_total=0.1268 lr_dit=0.0000 (1.02s/step)
+[iad/hazelnut] step 3350/4000 loss_fm=0.1797 loss_total=0.1797 lr_dit=0.0000 (0.95s/step)
+[iad/screw] step 3350/4000 loss_fm=0.1253 loss_total=0.1253 lr_dit=0.0000 (0.95s/step)
+[iad/hazelnut] step 3400/4000 loss_fm=0.1841 loss_total=0.1841 lr_dit=0.0000 (1.04s/step)
+[iad/screw] step 3400/4000 loss_fm=0.1265 loss_total=0.1265 lr_dit=0.0000 (1.01s/step)
+[iad/hazelnut] step 3450/4000 loss_fm=0.1836 loss_total=0.1836 lr_dit=0.0000 (0.93s/step)
+[iad/screw] step 3450/4000 loss_fm=0.1245 loss_total=0.1245 lr_dit=0.0000 (0.93s/step)
+[iad/hazelnut] step 3500/4000 loss_fm=0.1873 loss_total=0.1873 lr_dit=0.0000 (0.98s/step)
+[iad/hazelnut] step 3500 val_fm=0.2027 val_total=0.2027
+[iad/screw] step 3500/4000 loss_fm=0.1304 loss_total=0.1304 lr_dit=0.0000 (1.02s/step)
+[iad/screw] step 3500 val_fm=0.1294 val_total=0.1294
+[iad/hazelnut] new best val_fm=0.2027 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] new best val_fm=0.1294 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 3550/4000 loss_fm=0.1821 loss_total=0.1821 lr_dit=0.0000 (1.13s/step)
+[iad/screw] step 3550/4000 loss_fm=0.1234 loss_total=0.1234 lr_dit=0.0000 (1.15s/step)
+[iad/hazelnut] step 3600/4000 loss_fm=0.1809 loss_total=0.1809 lr_dit=0.0000 (1.02s/step)
+[iad/screw] step 3600/4000 loss_fm=0.1244 loss_total=0.1244 lr_dit=0.0000 (1.05s/step)
+[iad/hazelnut] step 3650/4000 loss_fm=0.1776 loss_total=0.1776 lr_dit=0.0000 (0.96s/step)
+[iad/screw] step 3650/4000 loss_fm=0.1225 loss_total=0.1225 lr_dit=0.0000 (0.97s/step)
+[iad/hazelnut] step 3700/4000 loss_fm=0.1849 loss_total=0.1849 lr_dit=0.0000 (1.07s/step)
+[iad/screw] step 3700/4000 loss_fm=0.1251 loss_total=0.1251 lr_dit=0.0000 (1.06s/step)
+[iad/hazelnut] step 3750/4000 loss_fm=0.1813 loss_total=0.1813 lr_dit=0.0000 (0.97s/step)
+[iad/hazelnut] step 3750 val_fm=0.2021 val_total=0.2021
+[iad/hazelnut] new best val_fm=0.2021 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/screw] step 3750/4000 loss_fm=0.1245 loss_total=0.1245 lr_dit=0.0000 (0.98s/step)
+[iad/screw] step 3750 val_fm=0.1282 val_total=0.1282
+[iad/screw] new best val_fm=0.1282 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/hazelnut] step 3800/4000 loss_fm=0.1737 loss_total=0.1737 lr_dit=0.0000 (1.24s/step)
+[iad/screw] step 3800/4000 loss_fm=0.1179 loss_total=0.1179 lr_dit=0.0000 (1.27s/step)
+[iad/hazelnut] step 3850/4000 loss_fm=0.1767 loss_total=0.1767 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 3850/4000 loss_fm=0.1218 loss_total=0.1218 lr_dit=0.0000 (0.96s/step)
+[iad/hazelnut] step 3900/4000 loss_fm=0.1807 loss_total=0.1807 lr_dit=0.0000 (1.05s/step)
+[iad/screw] step 3900/4000 loss_fm=0.1206 loss_total=0.1206 lr_dit=0.0000 (1.06s/step)
+[iad/hazelnut] step 3950/4000 loss_fm=0.1770 loss_total=0.1770 lr_dit=0.0000 (0.95s/step)
+[iad/screw] step 3950/4000 loss_fm=0.1187 loss_total=0.1187 lr_dit=0.0000 (0.96s/step)
+[iad/hazelnut] step 4000/4000 loss_fm=0.1751 loss_total=0.1751 lr_dit=0.0000 (1.00s/step)
+[iad/hazelnut] step 4000 val_fm=0.2011 val_total=0.2011
+[iad/hazelnut] new best val_fm=0.2011 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt
+[iad/hazelnut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.20110607594251634
+[iad/hazelnut] eval-only checkpoint hazelnut_best.pt: 3.4 GB (not resumable)
+[iad/hazelnut] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "hazelnut",
+      "steps": 4000,
+      "best_val": 0.20110607594251634,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/hazelnut_best.pt"
+    }
+  ]
+}
+[iad/screw] step 4000/4000 loss_fm=0.1203 loss_total=0.1203 lr_dit=0.0000 (1.04s/step)
+[iad/screw] step 4000 val_fm=0.1280 val_total=0.1280
+[iad/screw] new best val_fm=0.1280 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1279529668390751
+[iad/screw] eval-only checkpoint screw_best.pt: 3.4 GB (not resumable)
+[iad/screw] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "screw",
+      "steps": 4000,
+      "best_val": 0.1279529668390751,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/screw_best.pt"
+    }
+  ]
+}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/capsule] 199 train / 20 val normal images (cats: capsule)
+[iad/capsule] batch 2 x 4 accumulation = effective 8
+[iad/capsule] encoder offloaded to CPU (latents cached)
+[iad/capsule] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/capsule] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/capsule] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/capsule] step 50/4000 loss_fm=2.1424 loss_total=2.1424 lr_dit=0.0000 (0.96s/step)
+[iad/capsule] step 100/4000 loss_fm=1.5919 loss_total=1.5919 lr_dit=0.0000 (1.08s/step)
+[iad/capsule] step 150/4000 loss_fm=1.2896 loss_total=1.2896 lr_dit=0.0000 (0.91s/step)
+[iad/capsule] step 200/4000 loss_fm=0.6915 loss_total=0.6915 lr_dit=0.0001 (1.06s/step)
+[iad/capsule] step 250/4000 loss_fm=0.4128 loss_total=0.4128 lr_dit=0.0001 (0.92s/step)
+[iad/capsule] step 250 val_fm=0.3828 val_total=0.3828
+[iad/capsule] new best val_fm=0.3828 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/capsule] step 300/4000 loss_fm=0.3287 loss_total=0.3287 lr_dit=0.0001 (1.20s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/leather] 225 train / 20 val normal images (cats: leather)
+[iad/leather] batch 2 x 4 accumulation = effective 8
+[iad/capsule] step 350/4000 loss_fm=0.2839 loss_total=0.2839 lr_dit=0.0001 (0.93s/step)
+[iad/leather] encoder offloaded to CPU (latents cached)
+[iad/leather] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/leather] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/leather] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/capsule] step 400/4000 loss_fm=0.2548 loss_total=0.2548 lr_dit=0.0001 (0.99s/step)
+[iad/leather] step 50/4000 loss_fm=2.1327 loss_total=2.1327 lr_dit=0.0000 (0.98s/step)
+[iad/capsule] step 450/4000 loss_fm=0.2325 loss_total=0.2325 lr_dit=0.0001 (0.96s/step)
+[iad/leather] step 100/4000 loss_fm=1.4199 loss_total=1.4199 lr_dit=0.0000 (1.09s/step)
+[iad/capsule] step 500/4000 loss_fm=0.2220 loss_total=0.2220 lr_dit=0.0001 (1.04s/step)
+[iad/capsule] step 500 val_fm=0.2018 val_total=0.2018
+[iad/capsule] new best val_fm=0.2018 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 150/4000 loss_fm=1.2555 loss_total=1.2555 lr_dit=0.0000 (0.94s/step)
+[iad/capsule] step 550/4000 loss_fm=0.2037 loss_total=0.2037 lr_dit=0.0001 (1.16s/step)
+[iad/leather] step 200/4000 loss_fm=0.7308 loss_total=0.7308 lr_dit=0.0001 (1.08s/step)
+[iad/capsule] step 600/4000 loss_fm=0.1938 loss_total=0.1938 lr_dit=0.0001 (1.04s/step)
+[iad/leather] step 250/4000 loss_fm=0.3982 loss_total=0.3982 lr_dit=0.0001 (0.95s/step)
+[iad/leather] step 250 val_fm=0.3680 val_total=0.3680
+[iad/leather] new best val_fm=0.3680 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/capsule] step 650/4000 loss_fm=0.1914 loss_total=0.1914 lr_dit=0.0001 (0.93s/step)
+[iad/leather] step 300/4000 loss_fm=0.3349 loss_total=0.3349 lr_dit=0.0001 (1.23s/step)
+[iad/capsule] step 700/4000 loss_fm=0.1820 loss_total=0.1820 lr_dit=0.0001 (1.04s/step)
+[iad/leather] step 350/4000 loss_fm=0.3049 loss_total=0.3049 lr_dit=0.0001 (0.95s/step)
+[iad/capsule] step 750/4000 loss_fm=0.1776 loss_total=0.1776 lr_dit=0.0001 (0.95s/step)
+[iad/capsule] step 750 val_fm=0.1701 val_total=0.1701
+[iad/capsule] new best val_fm=0.1701 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 400/4000 loss_fm=0.2816 loss_total=0.2816 lr_dit=0.0001 (1.04s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/tile] 210 train / 20 val normal images (cats: tile)
+[iad/tile] batch 2 x 4 accumulation = effective 8
+[iad/capsule] step 800/4000 loss_fm=0.1740 loss_total=0.1740 lr_dit=0.0001 (1.24s/step)
+[iad/leather] step 450/4000 loss_fm=0.2723 loss_total=0.2723 lr_dit=0.0001 (0.95s/step)
+[iad/tile] encoder offloaded to CPU (latents cached)
+[iad/tile] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/tile] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/tile] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/capsule] step 850/4000 loss_fm=0.1737 loss_total=0.1737 lr_dit=0.0001 (0.95s/step)
+[iad/leather] step 500/4000 loss_fm=0.2674 loss_total=0.2674 lr_dit=0.0001 (1.02s/step)
+[iad/leather] step 500 val_fm=0.2538 val_total=0.2538
+[iad/leather] new best val_fm=0.2538 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 50/4000 loss_fm=2.0612 loss_total=2.0612 lr_dit=0.0000 (0.98s/step)
+[iad/capsule] step 900/4000 loss_fm=0.1670 loss_total=0.1670 lr_dit=0.0001 (1.05s/step)
+[iad/leather] step 550/4000 loss_fm=0.2579 loss_total=0.2579 lr_dit=0.0001 (1.19s/step)
+[iad/tile] step 100/4000 loss_fm=1.3981 loss_total=1.3981 lr_dit=0.0000 (1.17s/step)
+[iad/capsule] step 950/4000 loss_fm=0.1631 loss_total=0.1631 lr_dit=0.0001 (0.96s/step)
+[iad/leather] step 600/4000 loss_fm=0.2485 loss_total=0.2485 lr_dit=0.0001 (1.04s/step)
+[iad/tile] step 150/4000 loss_fm=1.2628 loss_total=1.2628 lr_dit=0.0000 (0.98s/step)
+[iad/capsule] step 1000/4000 loss_fm=0.1623 loss_total=0.1623 lr_dit=0.0001 (1.06s/step)
+[iad/capsule] step 1000 val_fm=0.1582 val_total=0.1582
+[iad/capsule] new best val_fm=0.1582 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 650/4000 loss_fm=0.2466 loss_total=0.2466 lr_dit=0.0001 (0.98s/step)
+[iad/tile] step 200/4000 loss_fm=0.7903 loss_total=0.7903 lr_dit=0.0001 (1.12s/step)
+[iad/capsule] step 1050/4000 loss_fm=0.1582 loss_total=0.1582 lr_dit=0.0001 (1.19s/step)
+[iad/leather] step 700/4000 loss_fm=0.2401 loss_total=0.2401 lr_dit=0.0001 (1.04s/step)
+[iad/tile] step 250/4000 loss_fm=0.4333 loss_total=0.4333 lr_dit=0.0001 (0.99s/step)
+[iad/tile] step 250 val_fm=0.4173 val_total=0.4173
+[iad/tile] new best val_fm=0.4173 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 1100/4000 loss_fm=0.1618 loss_total=0.1618 lr_dit=0.0001 (1.09s/step)
+[iad/leather] step 750/4000 loss_fm=0.2330 loss_total=0.2330 lr_dit=0.0001 (1.00s/step)
+[iad/leather] step 750 val_fm=0.2328 val_total=0.2328
+[iad/leather] new best val_fm=0.2328 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 300/4000 loss_fm=0.3755 loss_total=0.3755 lr_dit=0.0001 (1.36s/step)
+[iad/capsule] step 1150/4000 loss_fm=0.1546 loss_total=0.1546 lr_dit=0.0001 (0.96s/step)
+[iad/leather] step 800/4000 loss_fm=0.2293 loss_total=0.2293 lr_dit=0.0001 (1.25s/step)
+[iad/tile] step 350/4000 loss_fm=0.3501 loss_total=0.3501 lr_dit=0.0001 (0.99s/step)
+[iad/capsule] step 1200/4000 loss_fm=0.1540 loss_total=0.1540 lr_dit=0.0001 (1.08s/step)
+[iad/leather] step 850/4000 loss_fm=0.2313 loss_total=0.2313 lr_dit=0.0001 (0.99s/step)
+[iad/tile] step 400/4000 loss_fm=0.3330 loss_total=0.3330 lr_dit=0.0001 (1.11s/step)
+[iad/capsule] step 1250/4000 loss_fm=0.1541 loss_total=0.1541 lr_dit=0.0001 (0.96s/step)
+[iad/capsule] step 1250 val_fm=0.1518 val_total=0.1518
+[iad/capsule] new best val_fm=0.1518 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 900/4000 loss_fm=0.2250 loss_total=0.2250 lr_dit=0.0001 (1.05s/step)
+[iad/tile] step 450/4000 loss_fm=0.3269 loss_total=0.3269 lr_dit=0.0001 (0.99s/step)
+[iad/capsule] step 1300/4000 loss_fm=0.1466 loss_total=0.1466 lr_dit=0.0001 (1.26s/step)
+[iad/leather] step 950/4000 loss_fm=0.2223 loss_total=0.2223 lr_dit=0.0001 (0.98s/step)
+[iad/tile] step 500/4000 loss_fm=0.3131 loss_total=0.3131 lr_dit=0.0001 (1.10s/step)
+[iad/tile] step 500 val_fm=0.3062 val_total=0.3062
+[iad/tile] new best val_fm=0.3062 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 1350/4000 loss_fm=0.1516 loss_total=0.1516 lr_dit=0.0001 (0.96s/step)
+[iad/leather] step 1000/4000 loss_fm=0.2187 loss_total=0.2187 lr_dit=0.0001 (1.03s/step)
+[iad/leather] step 1000 val_fm=0.2231 val_total=0.2231
+[iad/leather] new best val_fm=0.2231 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 550/4000 loss_fm=0.3072 loss_total=0.3072 lr_dit=0.0001 (1.17s/step)
+[iad/capsule] step 1400/4000 loss_fm=0.1471 loss_total=0.1471 lr_dit=0.0001 (1.03s/step)
+[iad/leather] step 1050/4000 loss_fm=0.2154 loss_total=0.2154 lr_dit=0.0001 (1.19s/step)
+[iad/tile] step 600/4000 loss_fm=0.2958 loss_total=0.2958 lr_dit=0.0001 (1.09s/step)
+[iad/capsule] step 1450/4000 loss_fm=0.1429 loss_total=0.1429 lr_dit=0.0001 (0.96s/step)
+[iad/leather] step 1100/4000 loss_fm=0.2186 loss_total=0.2186 lr_dit=0.0001 (1.04s/step)
+[iad/tile] step 650/4000 loss_fm=0.2965 loss_total=0.2965 lr_dit=0.0001 (0.99s/step)
+[iad/capsule] step 1500/4000 loss_fm=0.1435 loss_total=0.1435 lr_dit=0.0001 (1.02s/step)
+[iad/capsule] step 1500 val_fm=0.1468 val_total=0.1468
+[iad/capsule] new best val_fm=0.1468 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 1150/4000 loss_fm=0.2131 loss_total=0.2131 lr_dit=0.0001 (0.98s/step)
+[iad/tile] step 700/4000 loss_fm=0.2858 loss_total=0.2858 lr_dit=0.0001 (1.07s/step)
+[iad/capsule] step 1550/4000 loss_fm=0.1448 loss_total=0.1448 lr_dit=0.0001 (1.16s/step)
+[iad/leather] step 1200/4000 loss_fm=0.2084 loss_total=0.2084 lr_dit=0.0001 (1.04s/step)
+[iad/tile] step 750/4000 loss_fm=0.2793 loss_total=0.2793 lr_dit=0.0001 (0.98s/step)
+[iad/tile] step 750 val_fm=0.2761 val_total=0.2761
+[iad/tile] new best val_fm=0.2761 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 1600/4000 loss_fm=0.1469 loss_total=0.1469 lr_dit=0.0001 (1.03s/step)
+[iad/leather] step 1250/4000 loss_fm=0.2173 loss_total=0.2173 lr_dit=0.0001 (0.98s/step)
+[iad/leather] step 1250 val_fm=0.2171 val_total=0.2171
+[iad/leather] new best val_fm=0.2171 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/capsule] step 1650/4000 loss_fm=0.1427 loss_total=0.1427 lr_dit=0.0001 (0.97s/step)
+[iad/tile] step 800/4000 loss_fm=0.2702 loss_total=0.2702 lr_dit=0.0001 (1.29s/step)
+[iad/leather] step 1300/4000 loss_fm=0.2058 loss_total=0.2058 lr_dit=0.0001 (1.25s/step)
+[iad/capsule] step 1700/4000 loss_fm=0.1429 loss_total=0.1429 lr_dit=0.0001 (1.02s/step)
+[iad/tile] step 850/4000 loss_fm=0.2704 loss_total=0.2704 lr_dit=0.0001 (0.98s/step)
+[iad/leather] step 1350/4000 loss_fm=0.2064 loss_total=0.2064 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 1750/4000 loss_fm=0.1391 loss_total=0.1391 lr_dit=0.0001 (0.95s/step)
+[iad/capsule] step 1750 val_fm=0.1426 val_total=0.1426
+[iad/tile] step 900/4000 loss_fm=0.2664 loss_total=0.2664 lr_dit=0.0001 (1.09s/step)
+[iad/capsule] new best val_fm=0.1426 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 1400/4000 loss_fm=0.2042 loss_total=0.2042 lr_dit=0.0001 (1.05s/step)
+[iad/tile] step 950/4000 loss_fm=0.2581 loss_total=0.2581 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 1800/4000 loss_fm=0.1385 loss_total=0.1385 lr_dit=0.0001 (1.23s/step)
+[iad/leather] step 1450/4000 loss_fm=0.1983 loss_total=0.1983 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 1850/4000 loss_fm=0.1357 loss_total=0.1357 lr_dit=0.0001 (0.97s/step)
+[iad/tile] step 1000/4000 loss_fm=0.2564 loss_total=0.2564 lr_dit=0.0001 (1.08s/step)
+[iad/tile] step 1000 val_fm=0.2605 val_total=0.2605
+[iad/tile] new best val_fm=0.2605 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/leather] step 1500/4000 loss_fm=0.2027 loss_total=0.2027 lr_dit=0.0001 (1.07s/step)
+[iad/leather] step 1500 val_fm=0.2126 val_total=0.2126
+[iad/leather] new best val_fm=0.2126 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/capsule] step 1900/4000 loss_fm=0.1381 loss_total=0.1381 lr_dit=0.0001 (1.05s/step)
+[iad/tile] step 1050/4000 loss_fm=0.2561 loss_total=0.2561 lr_dit=0.0001 (1.19s/step)
+[iad/leather] step 1550/4000 loss_fm=0.2022 loss_total=0.2022 lr_dit=0.0001 (1.21s/step)
+[iad/capsule] step 1950/4000 loss_fm=0.1336 loss_total=0.1336 lr_dit=0.0001 (0.96s/step)
+[iad/tile] step 1100/4000 loss_fm=0.2551 loss_total=0.2551 lr_dit=0.0001 (1.05s/step)
+[iad/leather] step 1600/4000 loss_fm=0.2059 loss_total=0.2059 lr_dit=0.0001 (1.09s/step)
+[iad/capsule] step 2000/4000 loss_fm=0.1332 loss_total=0.1332 lr_dit=0.0001 (1.04s/step)
+[iad/capsule] step 2000 val_fm=0.1390 val_total=0.1390
+[iad/tile] step 1150/4000 loss_fm=0.2503 loss_total=0.2503 lr_dit=0.0001 (0.97s/step)
+[iad/capsule] new best val_fm=0.1390 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 1650/4000 loss_fm=0.1978 loss_total=0.1978 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 2050/4000 loss_fm=0.1331 loss_total=0.1331 lr_dit=0.0001 (1.18s/step)
+[iad/tile] step 1200/4000 loss_fm=0.2490 loss_total=0.2490 lr_dit=0.0001 (1.04s/step)
+[iad/leather] step 1700/4000 loss_fm=0.2002 loss_total=0.2002 lr_dit=0.0001 (1.07s/step)
+[iad/tile] step 1250/4000 loss_fm=0.2473 loss_total=0.2473 lr_dit=0.0001 (0.98s/step)
+[iad/tile] step 1250 val_fm=0.2543 val_total=0.2543
+[iad/capsule] step 2100/4000 loss_fm=0.1321 loss_total=0.1321 lr_dit=0.0001 (1.08s/step)
+[iad/tile] new best val_fm=0.2543 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/leather] step 1750/4000 loss_fm=0.1947 loss_total=0.1947 lr_dit=0.0001 (0.98s/step)
+[iad/leather] step 1750 val_fm=0.2098 val_total=0.2098
+[iad/leather] new best val_fm=0.2098 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/capsule] step 2150/4000 loss_fm=0.1284 loss_total=0.1284 lr_dit=0.0001 (0.96s/step)
+[iad/tile] step 1300/4000 loss_fm=0.2438 loss_total=0.2438 lr_dit=0.0001 (1.25s/step)
+[iad/leather] step 1800/4000 loss_fm=0.1990 loss_total=0.1990 lr_dit=0.0001 (1.29s/step)
+[iad/capsule] step 2200/4000 loss_fm=0.1337 loss_total=0.1337 lr_dit=0.0001 (1.05s/step)
+[iad/tile] step 1350/4000 loss_fm=0.2445 loss_total=0.2445 lr_dit=0.0001 (0.98s/step)
+[iad/leather] step 1850/4000 loss_fm=0.1928 loss_total=0.1928 lr_dit=0.0001 (0.99s/step)
+[iad/capsule] step 2250/4000 loss_fm=0.1275 loss_total=0.1275 lr_dit=0.0001 (0.96s/step)
+[iad/capsule] step 2250 val_fm=0.1358 val_total=0.1358
+[iad/capsule] new best val_fm=0.1358 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/tile] step 1400/4000 loss_fm=0.2430 loss_total=0.2430 lr_dit=0.0001 (1.05s/step)
+[iad/leather] step 1900/4000 loss_fm=0.1989 loss_total=0.1989 lr_dit=0.0001 (1.08s/step)
+[iad/tile] step 1450/4000 loss_fm=0.2381 loss_total=0.2381 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 2300/4000 loss_fm=0.1277 loss_total=0.1277 lr_dit=0.0001 (1.27s/step)
+[iad/leather] step 1950/4000 loss_fm=0.1935 loss_total=0.1935 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 2350/4000 loss_fm=0.1276 loss_total=0.1276 lr_dit=0.0001 (0.96s/step)
+[iad/tile] step 1500/4000 loss_fm=0.2373 loss_total=0.2373 lr_dit=0.0001 (1.06s/step)
+[iad/tile] step 1500 val_fm=0.2495 val_total=0.2495
+[iad/tile] new best val_fm=0.2495 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/leather] step 2000/4000 loss_fm=0.1928 loss_total=0.1928 lr_dit=0.0001 (1.08s/step)
+[iad/leather] step 2000 val_fm=0.2081 val_total=0.2081
+[iad/leather] new best val_fm=0.2081 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/capsule] step 2400/4000 loss_fm=0.1263 loss_total=0.1263 lr_dit=0.0001 (1.04s/step)
+[iad/tile] step 1550/4000 loss_fm=0.2390 loss_total=0.2390 lr_dit=0.0001 (1.18s/step)
+[iad/leather] step 2050/4000 loss_fm=0.1925 loss_total=0.1925 lr_dit=0.0001 (1.17s/step)
+[iad/capsule] step 2450/4000 loss_fm=0.1234 loss_total=0.1234 lr_dit=0.0000 (0.96s/step)
+[iad/tile] step 1600/4000 loss_fm=0.2391 loss_total=0.2391 lr_dit=0.0001 (1.08s/step)
+[iad/leather] step 2100/4000 loss_fm=0.1890 loss_total=0.1890 lr_dit=0.0001 (1.08s/step)
+[iad/capsule] step 2500/4000 loss_fm=0.1248 loss_total=0.1248 lr_dit=0.0000 (1.01s/step)
+[iad/capsule] step 2500 val_fm=0.1324 val_total=0.1324
+[iad/capsule] new best val_fm=0.1324 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/tile] step 1650/4000 loss_fm=0.2357 loss_total=0.2357 lr_dit=0.0001 (0.98s/step)
+[iad/leather] step 2150/4000 loss_fm=0.1842 loss_total=0.1842 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 2550/4000 loss_fm=0.1263 loss_total=0.1263 lr_dit=0.0000 (1.16s/step)
+[iad/tile] step 1700/4000 loss_fm=0.2355 loss_total=0.2355 lr_dit=0.0001 (1.08s/step)
+[iad/leather] step 2200/4000 loss_fm=0.1931 loss_total=0.1931 lr_dit=0.0001 (1.07s/step)
+[iad/capsule] step 2600/4000 loss_fm=0.1212 loss_total=0.1212 lr_dit=0.0000 (1.02s/step)
+[iad/tile] step 1750/4000 loss_fm=0.2313 loss_total=0.2313 lr_dit=0.0001 (0.96s/step)
+[iad/tile] step 1750 val_fm=0.2466 val_total=0.2466
+[iad/tile] new best val_fm=0.2466 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/leather] step 2250/4000 loss_fm=0.1879 loss_total=0.1879 lr_dit=0.0001 (0.97s/step)
+[iad/leather] step 2250 val_fm=0.2065 val_total=0.2065
+[iad/leather] new best val_fm=0.2065 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/capsule] step 2650/4000 loss_fm=0.1242 loss_total=0.1242 lr_dit=0.0000 (0.95s/step)
+[iad/tile] step 1800/4000 loss_fm=0.2331 loss_total=0.2331 lr_dit=0.0001 (1.26s/step)
+[iad/leather] step 2300/4000 loss_fm=0.1861 loss_total=0.1861 lr_dit=0.0001 (1.25s/step)
+[iad/capsule] step 2700/4000 loss_fm=0.1223 loss_total=0.1223 lr_dit=0.0000 (1.01s/step)
+[iad/tile] step 1850/4000 loss_fm=0.2273 loss_total=0.2273 lr_dit=0.0001 (0.96s/step)
+[iad/capsule] step 2750/4000 loss_fm=0.1201 loss_total=0.1201 lr_dit=0.0000 (0.94s/step)
+[iad/leather] step 2350/4000 loss_fm=0.1897 loss_total=0.1897 lr_dit=0.0001 (0.98s/step)
+[iad/capsule] step 2750 val_fm=0.1298 val_total=0.1298
+[iad/capsule] new best val_fm=0.1298 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/tile] step 1900/4000 loss_fm=0.2305 loss_total=0.2305 lr_dit=0.0001 (1.08s/step)
+[iad/leather] step 2400/4000 loss_fm=0.1871 loss_total=0.1871 lr_dit=0.0001 (1.05s/step)
+[iad/capsule] step 2800/4000 loss_fm=0.1209 loss_total=0.1209 lr_dit=0.0000 (1.17s/step)
+[iad/tile] step 1950/4000 loss_fm=0.2275 loss_total=0.2275 lr_dit=0.0001 (0.95s/step)
+[iad/leather] step 2450/4000 loss_fm=0.1824 loss_total=0.1824 lr_dit=0.0000 (0.97s/step)
+[iad/capsule] step 2850/4000 loss_fm=0.1191 loss_total=0.1191 lr_dit=0.0000 (0.94s/step)
+[iad/tile] step 2000/4000 loss_fm=0.2258 loss_total=0.2258 lr_dit=0.0001 (1.06s/step)
+[iad/tile] step 2000 val_fm=0.2441 val_total=0.2441
+[iad/tile] new best val_fm=0.2441 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 2900/4000 loss_fm=0.1218 loss_total=0.1218 lr_dit=0.0000 (0.99s/step)
+[iad/leather] step 2500/4000 loss_fm=0.1846 loss_total=0.1846 lr_dit=0.0000 (1.06s/step)
+[iad/leather] step 2500 val_fm=0.2053 val_total=0.2053
+[iad/leather] new best val_fm=0.2053 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 2050/4000 loss_fm=0.2237 loss_total=0.2237 lr_dit=0.0001 (1.15s/step)
+[iad/capsule] step 2950/4000 loss_fm=0.1199 loss_total=0.1199 lr_dit=0.0000 (0.94s/step)
+[iad/leather] step 2550/4000 loss_fm=0.1884 loss_total=0.1884 lr_dit=0.0000 (1.16s/step)
+[iad/tile] step 2100/4000 loss_fm=0.2245 loss_total=0.2245 lr_dit=0.0001 (1.02s/step)
+[iad/capsule] step 3000/4000 loss_fm=0.1204 loss_total=0.1204 lr_dit=0.0000 (1.01s/step)
+[iad/capsule] step 3000 val_fm=0.1281 val_total=0.1281
+[iad/capsule] new best val_fm=0.1281 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 2600/4000 loss_fm=0.1848 loss_total=0.1848 lr_dit=0.0000 (1.05s/step)
+[iad/tile] step 2150/4000 loss_fm=0.2197 loss_total=0.2197 lr_dit=0.0001 (0.94s/step)
+[iad/capsule] step 3050/4000 loss_fm=0.1184 loss_total=0.1184 lr_dit=0.0000 (1.15s/step)
+[iad/leather] step 2650/4000 loss_fm=0.1861 loss_total=0.1861 lr_dit=0.0000 (0.96s/step)
+[iad/tile] step 2200/4000 loss_fm=0.2258 loss_total=0.2258 lr_dit=0.0001 (1.00s/step)
+[iad/capsule] step 3100/4000 loss_fm=0.1203 loss_total=0.1203 lr_dit=0.0000 (1.04s/step)
+[iad/leather] step 2700/4000 loss_fm=0.1850 loss_total=0.1850 lr_dit=0.0000 (1.03s/step)
+[iad/tile] step 2250/4000 loss_fm=0.2208 loss_total=0.2208 lr_dit=0.0001 (0.94s/step)
+[iad/tile] step 2250 val_fm=0.2428 val_total=0.2428
+[iad/tile] new best val_fm=0.2428 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 3150/4000 loss_fm=0.1135 loss_total=0.1135 lr_dit=0.0000 (0.94s/step)
+[iad/leather] step 2750/4000 loss_fm=0.1811 loss_total=0.1811 lr_dit=0.0000 (0.96s/step)
+[iad/leather] step 2750 val_fm=0.2041 val_total=0.2041
+[iad/leather] new best val_fm=0.2041 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 2300/4000 loss_fm=0.2195 loss_total=0.2195 lr_dit=0.0001 (1.20s/step)
+[iad/capsule] step 3200/4000 loss_fm=0.1132 loss_total=0.1132 lr_dit=0.0000 (1.04s/step)
+[iad/leather] step 2800/4000 loss_fm=0.1833 loss_total=0.1833 lr_dit=0.0000 (1.20s/step)
+[iad/tile] step 2350/4000 loss_fm=0.2205 loss_total=0.2205 lr_dit=0.0001 (0.95s/step)
+[iad/capsule] step 3250/4000 loss_fm=0.1157 loss_total=0.1157 lr_dit=0.0000 (0.95s/step)
+[iad/capsule] step 3250 val_fm=0.1261 val_total=0.1261
+[iad/capsule] new best val_fm=0.1261 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 2850/4000 loss_fm=0.1776 loss_total=0.1776 lr_dit=0.0000 (0.96s/step)
+[iad/tile] step 2400/4000 loss_fm=0.2184 loss_total=0.2184 lr_dit=0.0001 (1.01s/step)
+[iad/capsule] step 3300/4000 loss_fm=0.1130 loss_total=0.1130 lr_dit=0.0000 (1.19s/step)
+[iad/leather] step 2900/4000 loss_fm=0.1867 loss_total=0.1867 lr_dit=0.0000 (1.01s/step)
+[iad/tile] step 2450/4000 loss_fm=0.2161 loss_total=0.2161 lr_dit=0.0000 (0.95s/step)
+[iad/capsule] step 3350/4000 loss_fm=0.1112 loss_total=0.1112 lr_dit=0.0000 (0.97s/step)
+[iad/leather] step 2950/4000 loss_fm=0.1807 loss_total=0.1807 lr_dit=0.0000 (0.97s/step)
+[iad/tile] step 2500/4000 loss_fm=0.2161 loss_total=0.2161 lr_dit=0.0000 (1.03s/step)
+[iad/tile] step 2500 val_fm=0.2417 val_total=0.2417
+[iad/tile] new best val_fm=0.2417 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 3400/4000 loss_fm=0.1149 loss_total=0.1149 lr_dit=0.0000 (1.00s/step)
+[iad/leather] step 3000/4000 loss_fm=0.1833 loss_total=0.1833 lr_dit=0.0000 (1.02s/step)
+[iad/leather] step 3000 val_fm=0.2033 val_total=0.2033
+[iad/leather] new best val_fm=0.2033 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 2550/4000 loss_fm=0.2172 loss_total=0.2172 lr_dit=0.0000 (1.14s/step)
+[iad/capsule] step 3450/4000 loss_fm=0.1119 loss_total=0.1119 lr_dit=0.0000 (0.94s/step)
+[iad/leather] step 3050/4000 loss_fm=0.1831 loss_total=0.1831 lr_dit=0.0000 (1.15s/step)
+[iad/tile] step 2600/4000 loss_fm=0.2162 loss_total=0.2162 lr_dit=0.0000 (1.06s/step)
+[iad/capsule] step 3500/4000 loss_fm=0.1157 loss_total=0.1157 lr_dit=0.0000 (1.01s/step)
+[iad/capsule] step 3500 val_fm=0.1244 val_total=0.1244
+[iad/capsule] new best val_fm=0.1244 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 3100/4000 loss_fm=0.1817 loss_total=0.1817 lr_dit=0.0000 (1.03s/step)
+[iad/tile] step 2650/4000 loss_fm=0.2152 loss_total=0.2152 lr_dit=0.0000 (0.97s/step)
+[iad/capsule] step 3550/4000 loss_fm=0.1107 loss_total=0.1107 lr_dit=0.0000 (1.16s/step)
+[iad/leather] step 3150/4000 loss_fm=0.1741 loss_total=0.1741 lr_dit=0.0000 (1.00s/step)
+[iad/tile] step 2700/4000 loss_fm=0.2139 loss_total=0.2139 lr_dit=0.0000 (1.10s/step)
+[iad/capsule] step 3600/4000 loss_fm=0.1113 loss_total=0.1113 lr_dit=0.0000 (1.06s/step)
+[iad/leather] step 3200/4000 loss_fm=0.1780 loss_total=0.1780 lr_dit=0.0000 (1.06s/step)
+[iad/tile] step 2750/4000 loss_fm=0.2149 loss_total=0.2149 lr_dit=0.0000 (0.99s/step)
+[iad/tile] step 2750 val_fm=0.2406 val_total=0.2406
+[iad/tile] new best val_fm=0.2406 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 3650/4000 loss_fm=0.1088 loss_total=0.1088 lr_dit=0.0000 (0.96s/step)
+[iad/leather] step 3250/4000 loss_fm=0.1798 loss_total=0.1798 lr_dit=0.0000 (0.98s/step)
+[iad/leather] step 3250 val_fm=0.2029 val_total=0.2029
+[iad/leather] new best val_fm=0.2029 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 2800/4000 loss_fm=0.2129 loss_total=0.2129 lr_dit=0.0000 (1.28s/step)
+[iad/capsule] step 3700/4000 loss_fm=0.1134 loss_total=0.1134 lr_dit=0.0000 (1.06s/step)
+[iad/leather] step 3300/4000 loss_fm=0.1765 loss_total=0.1765 lr_dit=0.0000 (1.27s/step)
+[iad/tile] step 2850/4000 loss_fm=0.2086 loss_total=0.2086 lr_dit=0.0000 (0.98s/step)
+[iad/capsule] step 3750/4000 loss_fm=0.1112 loss_total=0.1112 lr_dit=0.0000 (0.96s/step)
+[iad/capsule] step 3750 val_fm=0.1234 val_total=0.1234
+[iad/capsule] new best val_fm=0.1234 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/leather] step 3350/4000 loss_fm=0.1738 loss_total=0.1738 lr_dit=0.0000 (0.99s/step)
+[iad/tile] step 2900/4000 loss_fm=0.2148 loss_total=0.2148 lr_dit=0.0000 (1.08s/step)
+[iad/capsule] step 3800/4000 loss_fm=0.1067 loss_total=0.1067 lr_dit=0.0000 (1.28s/step)
+[iad/leather] step 3400/4000 loss_fm=0.1795 loss_total=0.1795 lr_dit=0.0000 (1.07s/step)
+[iad/tile] step 2950/4000 loss_fm=0.2132 loss_total=0.2132 lr_dit=0.0000 (0.98s/step)
+[iad/capsule] step 3850/4000 loss_fm=0.1097 loss_total=0.1097 lr_dit=0.0000 (0.96s/step)
+[iad/leather] step 3450/4000 loss_fm=0.1752 loss_total=0.1752 lr_dit=0.0000 (0.99s/step)
+[iad/tile] step 3000/4000 loss_fm=0.2105 loss_total=0.2105 lr_dit=0.0000 (1.09s/step)
+[iad/tile] step 3000 val_fm=0.2403 val_total=0.2403
+[iad/tile] new best val_fm=0.2403 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt
+[iad/capsule] step 3900/4000 loss_fm=0.1113 loss_total=0.1113 lr_dit=0.0000 (1.06s/step)
+[iad/leather] step 3500/4000 loss_fm=0.1833 loss_total=0.1833 lr_dit=0.0000 (1.07s/step)
+[iad/leather] step 3500 val_fm=0.2027 val_total=0.2027
+[iad/leather] new best val_fm=0.2027 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 3050/4000 loss_fm=0.2113 loss_total=0.2113 lr_dit=0.0000 (1.18s/step)
+[iad/capsule] step 3950/4000 loss_fm=0.1084 loss_total=0.1084 lr_dit=0.0000 (0.96s/step)
+[iad/leather] step 3550/4000 loss_fm=0.1735 loss_total=0.1735 lr_dit=0.0000 (1.19s/step)
+[iad/tile] step 3100/4000 loss_fm=0.2109 loss_total=0.2109 lr_dit=0.0000 (1.08s/step)
+[iad/capsule] step 4000/4000 loss_fm=0.1081 loss_total=0.1081 lr_dit=0.0000 (1.06s/step)
+[iad/capsule] step 4000 val_fm=0.1225 val_total=0.1225
+[iad/capsule] new best val_fm=0.1225 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt
+[iad/capsule] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.12250567749142646
+[iad/capsule] eval-only checkpoint capsule_best.pt: 3.4 GB (not resumable)
+[iad/capsule] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "capsule",
+      "steps": 4000,
+      "best_val": 0.12250567749142646,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/capsule_best.pt"
+    }
+  ]
+}
+[iad/leather] step 3600/4000 loss_fm=0.1730 loss_total=0.1730 lr_dit=0.0000 (1.06s/step)
+[iad/tile] step 3150/4000 loss_fm=0.2046 loss_total=0.2046 lr_dit=0.0000 (0.97s/step)
+[iad/leather] step 3650/4000 loss_fm=0.1704 loss_total=0.1704 lr_dit=0.0000 (0.96s/step)
+[iad/tile] step 3200/4000 loss_fm=0.2080 loss_total=0.2080 lr_dit=0.0000 (1.05s/step)
+[iad/leather] step 3700/4000 loss_fm=0.1793 loss_total=0.1793 lr_dit=0.0000 (1.04s/step)
+[iad/tile] step 3250/4000 loss_fm=0.2088 loss_total=0.2088 lr_dit=0.0000 (0.96s/step)
+[iad/tile] step 3250 val_fm=0.2404 val_total=0.2404
+[iad/leather] step 3750/4000 loss_fm=0.1755 loss_total=0.1755 lr_dit=0.0000 (0.94s/step)
+[iad/leather] step 3750 val_fm=0.2024 val_total=0.2024
+[iad/leather] new best val_fm=0.2024 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/tile] step 3300/4000 loss_fm=0.2044 loss_total=0.2044 lr_dit=0.0000 (1.07s/step)
+[iad/leather] step 3800/4000 loss_fm=0.1700 loss_total=0.1700 lr_dit=0.0000 (1.25s/step)
+[iad/tile] step 3350/4000 loss_fm=0.2024 loss_total=0.2024 lr_dit=0.0000 (0.96s/step)
+[iad/leather] step 3850/4000 loss_fm=0.1727 loss_total=0.1727 lr_dit=0.0000 (0.95s/step)
+[iad/tile] step 3400/4000 loss_fm=0.2065 loss_total=0.2065 lr_dit=0.0000 (1.04s/step)
+[iad/leather] step 3900/4000 loss_fm=0.1743 loss_total=0.1743 lr_dit=0.0000 (1.05s/step)
+[iad/tile] step 3450/4000 loss_fm=0.2042 loss_total=0.2042 lr_dit=0.0000 (0.94s/step)
+[iad/leather] step 3950/4000 loss_fm=0.1728 loss_total=0.1728 lr_dit=0.0000 (0.95s/step)
+[iad/tile] step 3500/4000 loss_fm=0.2089 loss_total=0.2089 lr_dit=0.0000 (1.04s/step)
+[iad/tile] step 3500 val_fm=0.2405 val_total=0.2405
+[iad/leather] step 4000/4000 loss_fm=0.1736 loss_total=0.1736 lr_dit=0.0000 (1.05s/step)
+[iad/leather] step 4000 val_fm=0.2022 val_total=0.2022
+[iad/leather] new best val_fm=0.2022 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt
+[iad/leather] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.20220286548137664
+[iad/leather] eval-only checkpoint leather_best.pt: 3.4 GB (not resumable)
+[iad/leather] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "leather",
+      "steps": 4000,
+      "best_val": 0.20220286548137664,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/leather_best.pt"
+    }
+  ]
+}
+[iad/tile] step 3550/4000 loss_fm=0.2023 loss_total=0.2023 lr_dit=0.0000 (0.97s/step)
+[iad/tile] step 3600/4000 loss_fm=0.2031 loss_total=0.2031 lr_dit=0.0000 (1.01s/step)
+[iad/tile] step 3650/4000 loss_fm=0.2003 loss_total=0.2003 lr_dit=0.0000 (0.93s/step)
+[iad/tile] step 3700/4000 loss_fm=0.2063 loss_total=0.2063 lr_dit=0.0000 (1.02s/step)
+[iad/tile] step 3750/4000 loss_fm=0.2022 loss_total=0.2022 lr_dit=0.0000 (0.92s/step)
+[iad/tile] step 3750 val_fm=0.2408 val_total=0.2408
+[iad/tile] step 3800/4000 loss_fm=0.1980 loss_total=0.1980 lr_dit=0.0000 (1.03s/step)
+[iad/tile] step 3850/4000 loss_fm=0.1998 loss_total=0.1998 lr_dit=0.0000 (0.93s/step)
+[iad/tile] step 3900/4000 loss_fm=0.2028 loss_total=0.2028 lr_dit=0.0000 (1.01s/step)
+[iad/tile] step 3950/4000 loss_fm=0.2007 loss_total=0.2007 lr_dit=0.0000 (0.93s/step)
+[iad/tile] step 4000/4000 loss_fm=0.2005 loss_total=0.2005 lr_dit=0.0000 (1.03s/step)
+[iad/tile] step 4000 val_fm=0.2412 val_total=0.2412
+[iad/tile] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.24029562920331954
+[iad/tile] eval-only checkpoint tile_best.pt: 3.4 GB (not resumable)
+[iad/tile] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "tile",
+      "steps": 4000,
+      "best_val": 0.24029562920331954,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/tile_best.pt"
+    }
+  ]
+}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/carpet] 260 train / 20 val normal images (cats: carpet)
+[iad/carpet] batch 2 x 4 accumulation = effective 8
+[iad/carpet] encoder offloaded to CPU (latents cached)
+[iad/carpet] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/carpet] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/carpet] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/carpet] step 50/4000 loss_fm=2.0987 loss_total=2.0987 lr_dit=0.0000 (0.95s/step)
+[iad/carpet] step 100/4000 loss_fm=1.3665 loss_total=1.3665 lr_dit=0.0000 (1.03s/step)
+[iad/carpet] step 150/4000 loss_fm=1.2407 loss_total=1.2407 lr_dit=0.0000 (0.90s/step)
+[iad/carpet] step 200/4000 loss_fm=0.7672 loss_total=0.7672 lr_dit=0.0001 (1.04s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[iad/carpet] step 250/4000 loss_fm=0.3967 loss_total=0.3967 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 250 val_fm=0.3767 val_total=0.3767
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/metal_nut] 200 train / 20 val normal images (cats: metal_nut)
+[iad/metal_nut] batch 2 x 4 accumulation = effective 8
+[iad/carpet] new best val_fm=0.3767 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/metal_nut] encoder offloaded to CPU (latents cached)
+[iad/metal_nut] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/metal_nut] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/metal_nut] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/carpet] step 300/4000 loss_fm=0.3244 loss_total=0.3244 lr_dit=0.0001 (1.24s/step)
+[iad/metal_nut] step 50/4000 loss_fm=2.0960 loss_total=2.0960 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] step 350/4000 loss_fm=0.2932 loss_total=0.2932 lr_dit=0.0001 (0.96s/step)
+[iad/metal_nut] step 100/4000 loss_fm=1.5557 loss_total=1.5557 lr_dit=0.0000 (1.10s/step)
+[iad/carpet] step 400/4000 loss_fm=0.2829 loss_total=0.2829 lr_dit=0.0001 (1.03s/step)
+[iad/metal_nut] step 150/4000 loss_fm=1.3030 loss_total=1.3030 lr_dit=0.0000 (0.95s/step)
+[iad/carpet] step 450/4000 loss_fm=0.2738 loss_total=0.2738 lr_dit=0.0001 (0.95s/step)
+[iad/metal_nut] step 200/4000 loss_fm=0.7554 loss_total=0.7554 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 500/4000 loss_fm=0.2690 loss_total=0.2690 lr_dit=0.0001 (1.03s/step)
+[iad/carpet] step 500 val_fm=0.2563 val_total=0.2563
+[iad/carpet] new best val_fm=0.2563 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/metal_nut] step 250/4000 loss_fm=0.4527 loss_total=0.4527 lr_dit=0.0001 (0.95s/step)
+[iad/metal_nut] step 250 val_fm=0.4253 val_total=0.4253
+[iad/metal_nut] new best val_fm=0.4253 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 550/4000 loss_fm=0.2604 loss_total=0.2604 lr_dit=0.0001 (1.13s/step)
+[iad/metal_nut] step 300/4000 loss_fm=0.3877 loss_total=0.3877 lr_dit=0.0001 (1.24s/step)
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/toothbrush] 40 train / 20 val normal images (cats: toothbrush)
+[iad/toothbrush] batch 2 x 4 accumulation = effective 8
+[iad/carpet] step 600/4000 loss_fm=0.2513 loss_total=0.2513 lr_dit=0.0001 (1.04s/step)
+[iad/toothbrush] encoder offloaded to CPU (latents cached)
+[iad/toothbrush] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/toothbrush] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/toothbrush] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/metal_nut] step 350/4000 loss_fm=0.3575 loss_total=0.3575 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 650/4000 loss_fm=0.2492 loss_total=0.2492 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 50/4000 loss_fm=2.1794 loss_total=2.1794 lr_dit=0.0000 (0.99s/step)
+[iad/metal_nut] step 400/4000 loss_fm=0.3313 loss_total=0.3313 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 700/4000 loss_fm=0.2410 loss_total=0.2410 lr_dit=0.0001 (1.06s/step)
+[iad/toothbrush] step 100/4000 loss_fm=1.5800 loss_total=1.5800 lr_dit=0.0000 (1.13s/step)
+[iad/metal_nut] step 450/4000 loss_fm=0.3145 loss_total=0.3145 lr_dit=0.0001 (0.99s/step)
+[iad/carpet] step 750/4000 loss_fm=0.2389 loss_total=0.2389 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 750 val_fm=0.2354 val_total=0.2354
+[iad/carpet] new best val_fm=0.2354 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 150/4000 loss_fm=1.3451 loss_total=1.3451 lr_dit=0.0000 (0.98s/step)
+[iad/metal_nut] step 500/4000 loss_fm=0.2993 loss_total=0.2993 lr_dit=0.0001 (1.09s/step)
+[iad/metal_nut] step 500 val_fm=0.2788 val_total=0.2788
+[iad/metal_nut] new best val_fm=0.2788 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 800/4000 loss_fm=0.2321 loss_total=0.2321 lr_dit=0.0001 (1.25s/step)
+[iad/toothbrush] step 200/4000 loss_fm=0.8013 loss_total=0.8013 lr_dit=0.0001 (1.12s/step)
+[iad/metal_nut] step 550/4000 loss_fm=0.2837 loss_total=0.2837 lr_dit=0.0001 (1.18s/step)
+[iad/carpet] step 850/4000 loss_fm=0.2383 loss_total=0.2383 lr_dit=0.0001 (0.97s/step)
+[iad/toothbrush] step 250/4000 loss_fm=0.4536 loss_total=0.4536 lr_dit=0.0001 (1.00s/step)
+[iad/toothbrush] step 250 val_fm=0.4264 val_total=0.4264
+[iad/toothbrush] new best val_fm=0.4264 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/metal_nut] step 600/4000 loss_fm=0.2759 loss_total=0.2759 lr_dit=0.0001 (1.09s/step)
+[iad/carpet] step 900/4000 loss_fm=0.2295 loss_total=0.2295 lr_dit=0.0001 (1.05s/step)
+[iad/toothbrush] step 300/4000 loss_fm=0.3654 loss_total=0.3654 lr_dit=0.0001 (1.26s/step)
+[iad/metal_nut] step 650/4000 loss_fm=0.2693 loss_total=0.2693 lr_dit=0.0001 (0.99s/step)
+[iad/carpet] step 950/4000 loss_fm=0.2225 loss_total=0.2225 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 350/4000 loss_fm=0.3260 loss_total=0.3260 lr_dit=0.0001 (0.99s/step)
+[iad/metal_nut] step 700/4000 loss_fm=0.2600 loss_total=0.2600 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 1000/4000 loss_fm=0.2237 loss_total=0.2237 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 1000 val_fm=0.2255 val_total=0.2255
+[iad/carpet] new best val_fm=0.2255 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 400/4000 loss_fm=0.2925 loss_total=0.2925 lr_dit=0.0001 (1.06s/step)
+[iad/metal_nut] step 750/4000 loss_fm=0.2461 loss_total=0.2461 lr_dit=0.0001 (0.99s/step)
+[iad/metal_nut] step 750 val_fm=0.2349 val_total=0.2349
+[iad/metal_nut] new best val_fm=0.2349 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 1050/4000 loss_fm=0.2215 loss_total=0.2215 lr_dit=0.0001 (1.16s/step)
+[iad/toothbrush] step 450/4000 loss_fm=0.2639 loss_total=0.2639 lr_dit=0.0001 (0.98s/step)
+[iad/metal_nut] step 800/4000 loss_fm=0.2396 loss_total=0.2396 lr_dit=0.0001 (1.25s/step)
+[iad/carpet] step 1100/4000 loss_fm=0.2226 loss_total=0.2226 lr_dit=0.0001 (1.07s/step)
+[iad/toothbrush] step 500/4000 loss_fm=0.2425 loss_total=0.2425 lr_dit=0.0001 (1.08s/step)
+[iad/toothbrush] step 500 val_fm=0.2357 val_total=0.2357
+[iad/toothbrush] new best val_fm=0.2357 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/metal_nut] step 850/4000 loss_fm=0.2357 loss_total=0.2357 lr_dit=0.0001 (0.97s/step)
+[iad/carpet] step 1150/4000 loss_fm=0.2171 loss_total=0.2171 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 550/4000 loss_fm=0.2268 loss_total=0.2268 lr_dit=0.0001 (1.17s/step)
+[iad/metal_nut] step 900/4000 loss_fm=0.2268 loss_total=0.2268 lr_dit=0.0001 (1.04s/step)
+[iad/carpet] step 1200/4000 loss_fm=0.2154 loss_total=0.2154 lr_dit=0.0001 (1.06s/step)
+[iad/toothbrush] step 600/4000 loss_fm=0.2178 loss_total=0.2178 lr_dit=0.0001 (1.08s/step)
+[iad/metal_nut] step 950/4000 loss_fm=0.2176 loss_total=0.2176 lr_dit=0.0001 (0.98s/step)
+[iad/carpet] step 1250/4000 loss_fm=0.2197 loss_total=0.2197 lr_dit=0.0001 (0.94s/step)
+[iad/carpet] step 1250 val_fm=0.2194 val_total=0.2194
+[iad/carpet] new best val_fm=0.2194 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 650/4000 loss_fm=0.2117 loss_total=0.2117 lr_dit=0.0001 (0.98s/step)
+[iad/metal_nut] step 1000/4000 loss_fm=0.2180 loss_total=0.2180 lr_dit=0.0001 (1.05s/step)
+[iad/metal_nut] step 1000 val_fm=0.2041 val_total=0.2041
+[iad/metal_nut] new best val_fm=0.2041 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 1300/4000 loss_fm=0.2090 loss_total=0.2090 lr_dit=0.0001 (1.27s/step)
+[iad/toothbrush] step 700/4000 loss_fm=0.2005 loss_total=0.2005 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 1050/4000 loss_fm=0.2095 loss_total=0.2095 lr_dit=0.0001 (1.17s/step)
+[iad/carpet] step 1350/4000 loss_fm=0.2125 loss_total=0.2125 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 750/4000 loss_fm=0.1903 loss_total=0.1903 lr_dit=0.0001 (0.98s/step)
+[iad/toothbrush] step 750 val_fm=0.1959 val_total=0.1959
+[iad/toothbrush] new best val_fm=0.1959 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/metal_nut] step 1100/4000 loss_fm=0.2096 loss_total=0.2096 lr_dit=0.0001 (1.03s/step)
+[iad/carpet] step 1400/4000 loss_fm=0.2075 loss_total=0.2075 lr_dit=0.0001 (1.01s/step)
+[iad/toothbrush] step 800/4000 loss_fm=0.1856 loss_total=0.1856 lr_dit=0.0001 (1.29s/step)
+[iad/metal_nut] step 1150/4000 loss_fm=0.2028 loss_total=0.2028 lr_dit=0.0001 (0.98s/step)
+[iad/carpet] step 1450/4000 loss_fm=0.2049 loss_total=0.2049 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 850/4000 loss_fm=0.1847 loss_total=0.1847 lr_dit=0.0001 (0.99s/step)
+[iad/metal_nut] step 1200/4000 loss_fm=0.1980 loss_total=0.1980 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 1500/4000 loss_fm=0.2055 loss_total=0.2055 lr_dit=0.0001 (1.02s/step)
+[iad/carpet] step 1500 val_fm=0.2155 val_total=0.2155
+[iad/carpet] new best val_fm=0.2155 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 900/4000 loss_fm=0.1787 loss_total=0.1787 lr_dit=0.0001 (1.08s/step)
+[iad/metal_nut] step 1250/4000 loss_fm=0.1945 loss_total=0.1945 lr_dit=0.0001 (0.97s/step)
+[iad/metal_nut] step 1250 val_fm=0.1843 val_total=0.1843
+[iad/metal_nut] new best val_fm=0.1843 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 1550/4000 loss_fm=0.2114 loss_total=0.2114 lr_dit=0.0001 (1.15s/step)
+[iad/toothbrush] step 950/4000 loss_fm=0.1710 loss_total=0.1710 lr_dit=0.0001 (0.98s/step)
+[iad/metal_nut] step 1300/4000 loss_fm=0.1860 loss_total=0.1860 lr_dit=0.0001 (1.28s/step)
+[iad/carpet] step 1600/4000 loss_fm=0.2086 loss_total=0.2086 lr_dit=0.0001 (1.02s/step)
+[iad/toothbrush] step 1000/4000 loss_fm=0.1695 loss_total=0.1695 lr_dit=0.0001 (1.05s/step)
+[iad/toothbrush] step 1000 val_fm=0.1809 val_total=0.1809
+[iad/toothbrush] new best val_fm=0.1809 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/metal_nut] step 1350/4000 loss_fm=0.1872 loss_total=0.1872 lr_dit=0.0001 (0.97s/step)
+[iad/carpet] step 1650/4000 loss_fm=0.2044 loss_total=0.2044 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 1050/4000 loss_fm=0.1638 loss_total=0.1638 lr_dit=0.0001 (1.20s/step)
+[iad/metal_nut] step 1400/4000 loss_fm=0.1838 loss_total=0.1838 lr_dit=0.0001 (1.09s/step)
+[iad/carpet] step 1700/4000 loss_fm=0.2029 loss_total=0.2029 lr_dit=0.0001 (1.02s/step)
+[iad/toothbrush] step 1100/4000 loss_fm=0.1656 loss_total=0.1656 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 1450/4000 loss_fm=0.1784 loss_total=0.1784 lr_dit=0.0001 (0.98s/step)
+[iad/carpet] step 1750/4000 loss_fm=0.1999 loss_total=0.1999 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 1750 val_fm=0.2126 val_total=0.2126
+[iad/carpet] new best val_fm=0.2126 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 1150/4000 loss_fm=0.1593 loss_total=0.1593 lr_dit=0.0001 (0.99s/step)
+[iad/metal_nut] step 1500/4000 loss_fm=0.1775 loss_total=0.1775 lr_dit=0.0001 (1.08s/step)
+[iad/metal_nut] step 1500 val_fm=0.1726 val_total=0.1726
+[iad/metal_nut] new best val_fm=0.1726 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 1800/4000 loss_fm=0.2023 loss_total=0.2023 lr_dit=0.0001 (1.22s/step)
+[iad/toothbrush] step 1200/4000 loss_fm=0.1572 loss_total=0.1572 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 1550/4000 loss_fm=0.1780 loss_total=0.1780 lr_dit=0.0001 (1.19s/step)
+[iad/carpet] step 1850/4000 loss_fm=0.1966 loss_total=0.1966 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 1250/4000 loss_fm=0.1561 loss_total=0.1561 lr_dit=0.0001 (0.98s/step)
+[iad/toothbrush] step 1250 val_fm=0.1739 val_total=0.1739
+[iad/toothbrush] new best val_fm=0.1739 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/carpet] step 1900/4000 loss_fm=0.2036 loss_total=0.2036 lr_dit=0.0001 (1.06s/step)
+[iad/metal_nut] step 1600/4000 loss_fm=0.1787 loss_total=0.1787 lr_dit=0.0001 (1.07s/step)
+[iad/toothbrush] step 1300/4000 loss_fm=0.1491 loss_total=0.1491 lr_dit=0.0001 (1.25s/step)
+[iad/carpet] step 1950/4000 loss_fm=0.1964 loss_total=0.1964 lr_dit=0.0001 (0.96s/step)
+[iad/metal_nut] step 1650/4000 loss_fm=0.1762 loss_total=0.1762 lr_dit=0.0001 (1.00s/step)
+[iad/toothbrush] step 1350/4000 loss_fm=0.1485 loss_total=0.1485 lr_dit=0.0001 (1.00s/step)
+[iad/carpet] step 2000/4000 loss_fm=0.1980 loss_total=0.1980 lr_dit=0.0001 (1.07s/step)
+[iad/carpet] step 2000 val_fm=0.2097 val_total=0.2097
+[iad/metal_nut] step 1700/4000 loss_fm=0.1723 loss_total=0.1723 lr_dit=0.0001 (1.10s/step)
+[iad/carpet] new best val_fm=0.2097 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 1400/4000 loss_fm=0.1465 loss_total=0.1465 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 1750/4000 loss_fm=0.1718 loss_total=0.1718 lr_dit=0.0001 (0.96s/step)
+[iad/metal_nut] step 1750 val_fm=0.1653 val_total=0.1653
+[iad/carpet] step 2050/4000 loss_fm=0.1948 loss_total=0.1948 lr_dit=0.0001 (1.15s/step)
+[iad/metal_nut] new best val_fm=0.1653 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/toothbrush] step 1450/4000 loss_fm=0.1390 loss_total=0.1390 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 2100/4000 loss_fm=0.1935 loss_total=0.1935 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 1800/4000 loss_fm=0.1713 loss_total=0.1713 lr_dit=0.0001 (1.24s/step)
+[iad/toothbrush] step 1500/4000 loss_fm=0.1397 loss_total=0.1397 lr_dit=0.0001 (1.03s/step)
+[iad/toothbrush] step 1500 val_fm=0.1695 val_total=0.1695
+[iad/toothbrush] new best val_fm=0.1695 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/carpet] step 2150/4000 loss_fm=0.1909 loss_total=0.1909 lr_dit=0.0001 (0.93s/step)
+[iad/metal_nut] step 1850/4000 loss_fm=0.1646 loss_total=0.1646 lr_dit=0.0001 (0.95s/step)
+[iad/toothbrush] step 1550/4000 loss_fm=0.1410 loss_total=0.1410 lr_dit=0.0001 (1.15s/step)
+[iad/carpet] step 2200/4000 loss_fm=0.1966 loss_total=0.1966 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 1900/4000 loss_fm=0.1681 loss_total=0.1681 lr_dit=0.0001 (1.06s/step)
+[iad/toothbrush] step 1600/4000 loss_fm=0.1395 loss_total=0.1395 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 2250/4000 loss_fm=0.1915 loss_total=0.1915 lr_dit=0.0001 (0.93s/step)
+[iad/carpet] step 2250 val_fm=0.2080 val_total=0.2080
+[iad/metal_nut] step 1950/4000 loss_fm=0.1653 loss_total=0.1653 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] new best val_fm=0.2080 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 1650/4000 loss_fm=0.1326 loss_total=0.1326 lr_dit=0.0001 (0.97s/step)
+[iad/metal_nut] step 2000/4000 loss_fm=0.1596 loss_total=0.1596 lr_dit=0.0001 (1.06s/step)
+[iad/metal_nut] step 2000 val_fm=0.1585 val_total=0.1585
+[iad/carpet] step 2300/4000 loss_fm=0.1920 loss_total=0.1920 lr_dit=0.0001 (1.24s/step)
+[iad/metal_nut] new best val_fm=0.1585 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/toothbrush] step 1700/4000 loss_fm=0.1327 loss_total=0.1327 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 2350/4000 loss_fm=0.1923 loss_total=0.1923 lr_dit=0.0001 (0.94s/step)
+[iad/metal_nut] step 2050/4000 loss_fm=0.1629 loss_total=0.1629 lr_dit=0.0001 (1.15s/step)
+[iad/toothbrush] step 1750/4000 loss_fm=0.1275 loss_total=0.1275 lr_dit=0.0001 (0.95s/step)
+[iad/toothbrush] step 1750 val_fm=0.1674 val_total=0.1674
+[iad/toothbrush] new best val_fm=0.1674 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/carpet] step 2400/4000 loss_fm=0.1907 loss_total=0.1907 lr_dit=0.0001 (1.04s/step)
+[iad/metal_nut] step 2100/4000 loss_fm=0.1602 loss_total=0.1602 lr_dit=0.0001 (1.02s/step)
+[iad/toothbrush] step 1800/4000 loss_fm=0.1318 loss_total=0.1318 lr_dit=0.0001 (1.23s/step)
+[iad/carpet] step 2450/4000 loss_fm=0.1876 loss_total=0.1876 lr_dit=0.0000 (0.94s/step)
+[iad/metal_nut] step 2150/4000 loss_fm=0.1579 loss_total=0.1579 lr_dit=0.0001 (0.96s/step)
+[iad/toothbrush] step 1850/4000 loss_fm=0.1230 loss_total=0.1230 lr_dit=0.0001 (0.94s/step)
+[iad/carpet] step 2500/4000 loss_fm=0.1903 loss_total=0.1903 lr_dit=0.0000 (1.00s/step)
+[iad/carpet] step 2500 val_fm=0.2063 val_total=0.2063
+[iad/carpet] new best val_fm=0.2063 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/metal_nut] step 2200/4000 loss_fm=0.1614 loss_total=0.1614 lr_dit=0.0001 (1.04s/step)
+[iad/toothbrush] step 1900/4000 loss_fm=0.1285 loss_total=0.1285 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 2550/4000 loss_fm=0.1916 loss_total=0.1916 lr_dit=0.0000 (1.15s/step)
+[iad/metal_nut] step 2250/4000 loss_fm=0.1581 loss_total=0.1581 lr_dit=0.0001 (0.96s/step)
+[iad/metal_nut] step 2250 val_fm=0.1535 val_total=0.1535
+[iad/metal_nut] new best val_fm=0.1535 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/toothbrush] step 1950/4000 loss_fm=0.1209 loss_total=0.1209 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 2600/4000 loss_fm=0.1894 loss_total=0.1894 lr_dit=0.0000 (1.02s/step)
+[iad/metal_nut] step 2300/4000 loss_fm=0.1542 loss_total=0.1542 lr_dit=0.0001 (1.25s/step)
+[iad/toothbrush] step 2000/4000 loss_fm=0.1229 loss_total=0.1229 lr_dit=0.0001 (1.05s/step)
+[iad/toothbrush] step 2000 val_fm=0.1664 val_total=0.1664
+[iad/carpet] step 2650/4000 loss_fm=0.1893 loss_total=0.1893 lr_dit=0.0000 (0.96s/step)
+[iad/toothbrush] new best val_fm=0.1664 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/metal_nut] step 2350/4000 loss_fm=0.1558 loss_total=0.1558 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 2700/4000 loss_fm=0.1905 loss_total=0.1905 lr_dit=0.0000 (1.00s/step)
+[iad/toothbrush] step 2050/4000 loss_fm=0.1190 loss_total=0.1190 lr_dit=0.0001 (1.14s/step)
+[iad/metal_nut] step 2400/4000 loss_fm=0.1527 loss_total=0.1527 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 2750/4000 loss_fm=0.1866 loss_total=0.1866 lr_dit=0.0000 (0.95s/step)
+[iad/carpet] step 2750 val_fm=0.2050 val_total=0.2050
+[iad/toothbrush] step 2100/4000 loss_fm=0.1154 loss_total=0.1154 lr_dit=0.0001 (1.04s/step)
+[iad/carpet] new best val_fm=0.2050 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/metal_nut] step 2450/4000 loss_fm=0.1517 loss_total=0.1517 lr_dit=0.0000 (0.96s/step)
+[iad/toothbrush] step 2150/4000 loss_fm=0.1103 loss_total=0.1103 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 2800/4000 loss_fm=0.1874 loss_total=0.1874 lr_dit=0.0000 (1.19s/step)
+[iad/metal_nut] step 2500/4000 loss_fm=0.1516 loss_total=0.1516 lr_dit=0.0000 (1.05s/step)
+[iad/metal_nut] step 2500 val_fm=0.1507 val_total=0.1507
+[iad/metal_nut] new best val_fm=0.1507 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/toothbrush] step 2200/4000 loss_fm=0.1168 loss_total=0.1168 lr_dit=0.0001 (1.04s/step)
+[iad/carpet] step 2850/4000 loss_fm=0.1837 loss_total=0.1837 lr_dit=0.0000 (0.95s/step)
+[iad/metal_nut] step 2550/4000 loss_fm=0.1552 loss_total=0.1552 lr_dit=0.0000 (1.17s/step)
+[iad/toothbrush] step 2250/4000 loss_fm=0.1095 loss_total=0.1095 lr_dit=0.0001 (0.99s/step)
+[iad/toothbrush] step 2250 val_fm=0.1658 val_total=0.1658
+[iad/carpet] step 2900/4000 loss_fm=0.1893 loss_total=0.1893 lr_dit=0.0000 (1.03s/step)
+[iad/toothbrush] new best val_fm=0.1658 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt
+[iad/metal_nut] step 2600/4000 loss_fm=0.1497 loss_total=0.1497 lr_dit=0.0000 (1.07s/step)
+[iad/carpet] step 2950/4000 loss_fm=0.1860 loss_total=0.1860 lr_dit=0.0000 (0.95s/step)
+[iad/toothbrush] step 2300/4000 loss_fm=0.1061 loss_total=0.1061 lr_dit=0.0001 (1.29s/step)
+[iad/metal_nut] step 2650/4000 loss_fm=0.1468 loss_total=0.1468 lr_dit=0.0000 (0.98s/step)
+[iad/carpet] step 3000/4000 loss_fm=0.1888 loss_total=0.1888 lr_dit=0.0000 (1.04s/step)
+[iad/carpet] step 3000 val_fm=0.2036 val_total=0.2036
+[iad/carpet] new best val_fm=0.2036 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 2350/4000 loss_fm=0.1083 loss_total=0.1083 lr_dit=0.0001 (0.98s/step)
+[iad/metal_nut] step 2700/4000 loss_fm=0.1473 loss_total=0.1473 lr_dit=0.0000 (1.09s/step)
+[iad/carpet] step 3050/4000 loss_fm=0.1865 loss_total=0.1865 lr_dit=0.0000 (1.14s/step)
+[iad/toothbrush] step 2400/4000 loss_fm=0.1051 loss_total=0.1051 lr_dit=0.0001 (1.09s/step)
+[iad/metal_nut] step 2750/4000 loss_fm=0.1468 loss_total=0.1468 lr_dit=0.0000 (0.99s/step)
+[iad/metal_nut] step 2750 val_fm=0.1476 val_total=0.1476
+[iad/metal_nut] new best val_fm=0.1476 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 3100/4000 loss_fm=0.1855 loss_total=0.1855 lr_dit=0.0000 (1.06s/step)
+[iad/toothbrush] step 2450/4000 loss_fm=0.1027 loss_total=0.1027 lr_dit=0.0000 (0.98s/step)
+[iad/metal_nut] step 2800/4000 loss_fm=0.1457 loss_total=0.1457 lr_dit=0.0000 (1.28s/step)
+[iad/carpet] step 3150/4000 loss_fm=0.1810 loss_total=0.1810 lr_dit=0.0000 (0.96s/step)
+[iad/toothbrush] step 2500/4000 loss_fm=0.1023 loss_total=0.1023 lr_dit=0.0000 (1.07s/step)
+[iad/toothbrush] step 2500 val_fm=0.1661 val_total=0.1661
+[iad/metal_nut] step 2850/4000 loss_fm=0.1426 loss_total=0.1426 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] step 3200/4000 loss_fm=0.1812 loss_total=0.1812 lr_dit=0.0000 (1.04s/step)
+[iad/toothbrush] step 2550/4000 loss_fm=0.1014 loss_total=0.1014 lr_dit=0.0000 (1.00s/step)
+[iad/metal_nut] step 2900/4000 loss_fm=0.1466 loss_total=0.1466 lr_dit=0.0000 (1.08s/step)
+[iad/carpet] step 3250/4000 loss_fm=0.1833 loss_total=0.1833 lr_dit=0.0000 (0.95s/step)
+[iad/carpet] step 3250 val_fm=0.2028 val_total=0.2028
+[iad/carpet] new best val_fm=0.2028 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/toothbrush] step 2600/4000 loss_fm=0.0984 loss_total=0.0984 lr_dit=0.0000 (1.03s/step)
+[iad/metal_nut] step 2950/4000 loss_fm=0.1468 loss_total=0.1468 lr_dit=0.0000 (0.98s/step)
+[iad/toothbrush] step 2650/4000 loss_fm=0.0970 loss_total=0.0970 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] step 3300/4000 loss_fm=0.1818 loss_total=0.1818 lr_dit=0.0000 (1.22s/step)
+[iad/metal_nut] step 3000/4000 loss_fm=0.1427 loss_total=0.1427 lr_dit=0.0000 (1.06s/step)
+[iad/metal_nut] step 3000 val_fm=0.1458 val_total=0.1458
+[iad/metal_nut] new best val_fm=0.1458 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 3350/4000 loss_fm=0.1784 loss_total=0.1784 lr_dit=0.0000 (0.97s/step)
+[iad/toothbrush] step 2700/4000 loss_fm=0.0944 loss_total=0.0944 lr_dit=0.0000 (1.03s/step)
+[iad/metal_nut] step 3050/4000 loss_fm=0.1437 loss_total=0.1437 lr_dit=0.0000 (1.19s/step)
+[iad/carpet] step 3400/4000 loss_fm=0.1838 loss_total=0.1838 lr_dit=0.0000 (1.01s/step)
+[iad/toothbrush] step 2750/4000 loss_fm=0.0945 loss_total=0.0945 lr_dit=0.0000 (0.98s/step)
+[iad/toothbrush] step 2750 val_fm=0.1672 val_total=0.1672
+[iad/metal_nut] step 3100/4000 loss_fm=0.1472 loss_total=0.1472 lr_dit=0.0000 (1.08s/step)
+[iad/carpet] step 3450/4000 loss_fm=0.1795 loss_total=0.1795 lr_dit=0.0000 (0.95s/step)
+[iad/toothbrush] step 2800/4000 loss_fm=0.0896 loss_total=0.0896 lr_dit=0.0000 (1.05s/step)
+[iad/metal_nut] step 3150/4000 loss_fm=0.1397 loss_total=0.1397 lr_dit=0.0000 (0.98s/step)
+[iad/carpet] step 3500/4000 loss_fm=0.1857 loss_total=0.1857 lr_dit=0.0000 (1.02s/step)
+[iad/carpet] step 3500 val_fm=0.2020 val_total=0.2020
+[iad/toothbrush] step 2850/4000 loss_fm=0.0871 loss_total=0.0871 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] new best val_fm=0.2020 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/metal_nut] step 3200/4000 loss_fm=0.1383 loss_total=0.1383 lr_dit=0.0000 (1.08s/step)
+[iad/toothbrush] step 2900/4000 loss_fm=0.0938 loss_total=0.0938 lr_dit=0.0000 (1.04s/step)
+[iad/carpet] step 3550/4000 loss_fm=0.1791 loss_total=0.1791 lr_dit=0.0000 (1.16s/step)
+[iad/metal_nut] step 3250/4000 loss_fm=0.1405 loss_total=0.1405 lr_dit=0.0000 (0.99s/step)
+[iad/metal_nut] step 3250 val_fm=0.1453 val_total=0.1453
+[iad/toothbrush] step 2950/4000 loss_fm=0.0878 loss_total=0.0878 lr_dit=0.0000 (0.98s/step)
+[iad/metal_nut] new best val_fm=0.1453 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/carpet] step 3600/4000 loss_fm=0.1783 loss_total=0.1783 lr_dit=0.0000 (1.01s/step)
+[iad/carpet] step 3650/4000 loss_fm=0.1747 loss_total=0.1747 lr_dit=0.0000 (0.97s/step)
+[iad/metal_nut] step 3300/4000 loss_fm=0.1383 loss_total=0.1383 lr_dit=0.0000 (1.27s/step)
+[iad/toothbrush] step 3000/4000 loss_fm=0.0898 loss_total=0.0898 lr_dit=0.0000 (1.08s/step)
+[iad/toothbrush] step 3000 val_fm=0.1698 val_total=0.1698
+[iad/metal_nut] step 3350/4000 loss_fm=0.1351 loss_total=0.1351 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] step 3700/4000 loss_fm=0.1828 loss_total=0.1828 lr_dit=0.0000 (1.06s/step)
+[iad/toothbrush] step 3050/4000 loss_fm=0.0874 loss_total=0.0874 lr_dit=0.0000 (1.00s/step)
+[iad/carpet] step 3750/4000 loss_fm=0.1795 loss_total=0.1795 lr_dit=0.0000 (0.97s/step)
+[iad/carpet] step 3750 val_fm=0.2016 val_total=0.2016
+[iad/metal_nut] step 3400/4000 loss_fm=0.1392 loss_total=0.1392 lr_dit=0.0000 (1.09s/step)
+[iad/toothbrush] step 3100/4000 loss_fm=0.0863 loss_total=0.0863 lr_dit=0.0000 (1.09s/step)
+[iad/carpet] new best val_fm=0.2016 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/metal_nut] step 3450/4000 loss_fm=0.1363 loss_total=0.1363 lr_dit=0.0000 (0.98s/step)
+[iad/toothbrush] step 3150/4000 loss_fm=0.0788 loss_total=0.0788 lr_dit=0.0000 (0.98s/step)
+[iad/carpet] step 3800/4000 loss_fm=0.1744 loss_total=0.1744 lr_dit=0.0000 (1.25s/step)
+[iad/metal_nut] step 3500/4000 loss_fm=0.1391 loss_total=0.1391 lr_dit=0.0000 (1.05s/step)
+[iad/metal_nut] step 3500 val_fm=0.1445 val_total=0.1445
+[iad/toothbrush] step 3200/4000 loss_fm=0.0811 loss_total=0.0811 lr_dit=0.0000 (1.05s/step)
+[iad/carpet] step 3850/4000 loss_fm=0.1773 loss_total=0.1773 lr_dit=0.0000 (0.96s/step)
+[iad/metal_nut] new best val_fm=0.1445 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/toothbrush] step 3250/4000 loss_fm=0.0787 loss_total=0.0787 lr_dit=0.0000 (0.98s/step)
+[iad/toothbrush] step 3250 val_fm=0.1722 val_total=0.1722
+[iad/carpet] step 3900/4000 loss_fm=0.1795 loss_total=0.1795 lr_dit=0.0000 (1.07s/step)
+[iad/metal_nut] step 3550/4000 loss_fm=0.1359 loss_total=0.1359 lr_dit=0.0000 (1.17s/step)
+[iad/carpet] step 3950/4000 loss_fm=0.1770 loss_total=0.1770 lr_dit=0.0000 (0.95s/step)
+[iad/toothbrush] step 3300/4000 loss_fm=0.0775 loss_total=0.0775 lr_dit=0.0000 (1.10s/step)
+[iad/metal_nut] step 3600/4000 loss_fm=0.1370 loss_total=0.1370 lr_dit=0.0000 (1.08s/step)
+[iad/toothbrush] step 3350/4000 loss_fm=0.0740 loss_total=0.0740 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] step 4000/4000 loss_fm=0.1767 loss_total=0.1767 lr_dit=0.0000 (1.06s/step)
+[iad/carpet] step 4000 val_fm=0.2012 val_total=0.2012
+[iad/metal_nut] step 3650/4000 loss_fm=0.1317 loss_total=0.1317 lr_dit=0.0000 (1.00s/step)
+[iad/carpet] new best val_fm=0.2012 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.2011530414223671
+[iad/carpet] eval-only checkpoint carpet_best.pt: 3.4 GB (not resumable)
+[iad/carpet] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "carpet",
+      "steps": 4000,
+      "best_val": 0.2011530414223671,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/carpet_best.pt"
+    }
+  ]
+}
+[iad/toothbrush] step 3400/4000 loss_fm=0.0786 loss_total=0.0786 lr_dit=0.0000 (1.08s/step)
+[iad/metal_nut] step 3700/4000 loss_fm=0.1367 loss_total=0.1367 lr_dit=0.0000 (1.07s/step)
+[iad/toothbrush] step 3450/4000 loss_fm=0.0772 loss_total=0.0772 lr_dit=0.0000 (0.95s/step)
+[iad/metal_nut] step 3750/4000 loss_fm=0.1357 loss_total=0.1357 lr_dit=0.0000 (0.94s/step)
+[iad/metal_nut] step 3750 val_fm=0.1445 val_total=0.1445
+[iad/metal_nut] new best val_fm=0.1445 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/toothbrush] step 3500/4000 loss_fm=0.0778 loss_total=0.0778 lr_dit=0.0000 (1.04s/step)
+[iad/toothbrush] step 3500 val_fm=0.1741 val_total=0.1741
+[iad/metal_nut] step 3800/4000 loss_fm=0.1313 loss_total=0.1313 lr_dit=0.0000 (1.19s/step)
+[iad/toothbrush] step 3550/4000 loss_fm=0.0707 loss_total=0.0707 lr_dit=0.0000 (0.97s/step)
+[iad/metal_nut] step 3850/4000 loss_fm=0.1328 loss_total=0.1328 lr_dit=0.0000 (0.95s/step)
+[iad/toothbrush] step 3600/4000 loss_fm=0.0707 loss_total=0.0707 lr_dit=0.0000 (1.03s/step)
+[iad/metal_nut] step 3900/4000 loss_fm=0.1372 loss_total=0.1372 lr_dit=0.0000 (1.01s/step)
+[iad/toothbrush] step 3650/4000 loss_fm=0.0693 loss_total=0.0693 lr_dit=0.0000 (0.97s/step)
+[iad/metal_nut] step 3950/4000 loss_fm=0.1307 loss_total=0.1307 lr_dit=0.0000 (0.96s/step)
+[iad/toothbrush] step 3700/4000 loss_fm=0.0719 loss_total=0.0719 lr_dit=0.0000 (1.07s/step)
+[iad/metal_nut] step 4000/4000 loss_fm=0.1316 loss_total=0.1316 lr_dit=0.0000 (1.05s/step)
+[iad/metal_nut] step 4000 val_fm=0.1445 val_total=0.1445
+[iad/metal_nut] new best val_fm=0.1445 -> /po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt
+[iad/metal_nut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1444833055138588
+[iad/metal_nut] eval-only checkpoint metal_nut_best.pt: 3.4 GB (not resumable)
+[iad/metal_nut] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "metal_nut",
+      "steps": 4000,
+      "best_val": 0.1444833055138588,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/metal_nut_best.pt"
+    }
+  ]
+}
+[iad/toothbrush] step 3750/4000 loss_fm=0.0694 loss_total=0.0694 lr_dit=0.0000 (0.94s/step)
+[iad/toothbrush] step 3750 val_fm=0.1766 val_total=0.1766
+[iad/toothbrush] step 3800/4000 loss_fm=0.0651 loss_total=0.0651 lr_dit=0.0000 (1.05s/step)
+[iad/toothbrush] step 3850/4000 loss_fm=0.0648 loss_total=0.0648 lr_dit=0.0000 (0.92s/step)
+[iad/toothbrush] step 3900/4000 loss_fm=0.0683 loss_total=0.0683 lr_dit=0.0000 (1.01s/step)
+[iad/toothbrush] step 3950/4000 loss_fm=0.0645 loss_total=0.0645 lr_dit=0.0000 (0.92s/step)
+[iad/toothbrush] step 4000/4000 loss_fm=0.0676 loss_total=0.0676 lr_dit=0.0000 (1.01s/step)
+[iad/toothbrush] step 4000 val_fm=0.1793 val_total=0.1793
+[iad/toothbrush] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1658088058233261
+[iad/toothbrush] eval-only checkpoint toothbrush_best.pt: 3.4 GB (not resumable)
+[iad/toothbrush] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "toothbrush",
+      "steps": 4000,
+      "best_val": 0.1658088058233261,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_closing/per_category/seed2/A_scratch_lr1e4/toothbrush_best.pt"
+    }
+  ]
+}
