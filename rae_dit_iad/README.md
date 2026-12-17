@@ -1210,7 +1210,7 @@ A_scratch_lr1e4 multi t0.5, J5, J5_scratch, J5_scratch_lr1e4; latent_cos unless 
 * The best image AUROC overall, 0.989 (J5_scratch_lr1e4, `fuse_disc`), comes from a
   discriminative restorer trained on synthetic anomalies, not from generative use.
 
-**`PLAN=confirm`: confirming the closing test** (not run yet; design by the research
+**`PLAN=confirm`: confirming the closing test** (job 222110; design by the research
 advisor after job 214507). The topic is closed by the stop rule. Before the write-up,
 two of its claims need checking:
 
@@ -1238,3 +1238,211 @@ PLAN=confirm sbatch --exclude=yagi39 slurm_dit_iad.sh
 
 About 20 h. Results join `results_dit_iad_closing/` (seed directories), checkpoints under
 `/po1/rakhimov/training/rae_dit_iad_closing` (deleted after evaluation).
+
+**Job 222110 (`PLAN=confirm`).** All three `A_scratch_lr1e4` seeds finished 4,000 steps in
+all 15 categories, and the spike guard never fired. `A_pretrained_lr1e4` was unstable from
+the released weights at lr 1e-4:
+* the guard skipped steps in 13 categories;
+* 7 categories (transistor, wood, pill, grid, screw, carpet, metal_nut) rolled back once
+  and ran at half lr from then on;
+* zipper diverged (non-finite gradients, 6 rollbacks) and was stopped, so it has no
+  result.
+
+Pre-declared setting (`multi`, t = 0.7, `latent_cos`, blur σ = 4), 15-category means,
+image AUROC / pixel AUROC / AUPRO:
+
+| Arm | 15 categories | AUPRO without transistor, screw, zipper |
+|---|---|---|
+| kNN, frozen 16×16 tokens | 0.979 / 0.956 / 0.879 | 0.904 |
+| A_scratch_lr1e4 seed 0 | 0.982 / 0.966 / 0.907 | 0.915 |
+| A_scratch_lr1e4 seed 1 | 0.981 / 0.966 / 0.906 | 0.914 |
+| A_scratch_lr1e4 seed 2 | 0.981 / 0.966 / 0.905 | 0.914 |
+| **A_scratch_lr1e4, 3-seed mean** | **0.981 / 0.966 / 0.906** | **0.914** |
+
+The seed sd of the 15-category mean is 0.0006 (image AUROC) and 0.0010 (AUPRO). Other
+settings, all three seeds (image AUROC / AUPRO):
+
+| Setting | All three seeds |
+|---|---|
+| multi, t = 0.5 | 0.981 / 0.900-0.902 |
+| single, t = 0.5 | 0.980-0.981 / 0.900-0.902 |
+| fm_err_avg | 0.977 / 0.890-0.891 |
+| fm_ratio_avg | 0.978-0.979 / 0.882-0.883 |
+
+Pretrained vs scratch on the same recipe, 14 categories (zipper excluded), image AUROC /
+AUPRO:
+
+| Setting | A_pretrained_lr1e4 | A_scratch_lr1e4 seed 0 | A_guard (pretrained, lr 2e-5) | kNN |
+|---|---|---|---|---|
+| multi, t = 0.7, latent_cos | 0.963 / 0.890 | 0.981 / 0.909 | 0.918 / 0.845 | 0.978 / 0.882 |
+| multi, t = 0.5, latent_cos | 0.975 / 0.896 | 0.980 / 0.903 | 0.947 / 0.865 | 0.978 / 0.882 |
+| single, t = 0.5, latent_cos | 0.976 / 0.892 | 0.980 / 0.903 | 0.937 / 0.855 | 0.978 / 0.882 |
+| fm_err_avg | 0.964 / 0.899 | 0.976 / 0.891 | 0.935 / 0.875 | 0.978 / 0.882 |
+| fm_ratio_avg | 0.977 / 0.876 | 0.978 / 0.883 | 0.973 / 0.882 | 0.978 / 0.882 |
+
+Per category, pre-declared setting: kNN; A_scratch_lr1e4 seeds 0 / 1 / 2;
+A_pretrained_lr1e4. Columns are image AUROC | AUPRO:
+
+| Category | kNN | A_scratch_lr1e4 seeds 0 / 1 / 2 | A_pretrained_lr1e4 |
+|---|---|---|---|
+| bottle | 1.000 \| 0.925 | 1.000 / 1.000 / 1.000 \| 0.942 / 0.940 / 0.940 | 1.000 \| 0.938 |
+| cable | 0.967 \| 0.864 | 0.978 / 0.977 / 0.975 \| 0.905 / 0.906 / 0.904 | 0.968 \| 0.891 |
+| capsule | 0.980 \| 0.894 | 0.962 / 0.964 / 0.965 \| 0.914 / 0.915 / 0.913 | 0.961 \| 0.912 |
+| carpet | 0.994 \| 0.907 | 0.998 / 0.999 / 0.998 \| 0.921 / 0.922 / 0.919 | 0.978 \| 0.866 |
+| grid | 1.000 \| 0.945 | 1.000 / 1.000 / 1.000 \| 0.947 / 0.946 / 0.946 | 0.997 \| 0.934 |
+| hazelnut | 0.991 \| 0.951 | 0.987 / 0.988 / 0.983 \| 0.951 / 0.952 / 0.950 | 0.955 \| 0.953 |
+| leather | 1.000 \| 0.925 | 1.000 / 1.000 / 1.000 \| 0.942 / 0.939 / 0.939 | 1.000 \| 0.939 |
+| metal_nut | 1.000 \| 0.931 | 1.000 / 1.000 / 1.000 \| 0.927 / 0.924 / 0.925 | 0.996 \| 0.924 |
+| pill | 0.981 \| 0.940 | 0.970 / 0.968 / 0.966 \| 0.947 / 0.947 / 0.945 | 0.949 \| 0.947 |
+| screw | 0.903 \| 0.757 | 0.918 / 0.905 / 0.917 \| 0.826 / 0.823 / 0.818 | 0.934 \| 0.869 |
+| tile | 1.000 \| 0.764 | 1.000 / 1.000 / 1.000 \| 0.769 / 0.769 / 0.769 | 1.000 \| 0.794 |
+| toothbrush | 0.925 \| 0.909 | 0.931 / 0.925 / 0.928 \| 0.912 / 0.909 / 0.910 | 0.975 \| 0.938 |
+| transistor | 0.959 \| 0.746 | 0.997 / 0.997 / 0.995 \| 0.914 / 0.912 / 0.907 | 0.914 \| 0.762 |
+| wood | 0.988 \| 0.890 | 0.991 / 0.990 / 0.990 \| 0.903 / 0.901 / 0.902 | 0.855 \| 0.794 |
+| zipper | 0.999 \| 0.834 | 0.995 / 0.997 / 0.995 \| 0.882 / 0.884 / 0.881 | diverged |
+
+Against kNN, the 3-seed mean of A_scratch_lr1e4 (margin 0.005):
+* image AUROC: 3 wins, 2 losses (capsule −0.017, pill −0.013);
+* AUPRO: 10 wins, 1 loss (metal_nut −0.005);
+* transistor, screw and zipper carry about 69% of the summed per-category AUPRO gain.
+
+* **Claim (a) passes.** The 3-seed mean AUPRO is 0.906 (criterion ≥ 0.899), and seeds 1
+  and 2 score 0.906 and 0.905 (≥ 0.894 each). For the write-up: a flow-matching DiT
+  trained from scratch per category in RAE's DINOv2-B latent space, scored by the cosine
+  distance between the input latent and its one-step denoised estimate (t = 0.7, 4 draws),
+  improves localization over kNN on the same frozen tokens:
+  * AUPRO 0.906 ± 0.001 vs 0.879;
+  * pixel AUROC 0.966 vs 0.956;
+  * image AUROC 0.981 vs 0.979, a tie (capsule and pill lose).
+
+  Caveats:
+  * About 69% of the AUPRO gain is in transistor, screw and zipper. Without them it is
+    +0.011 (0.914 vs 0.904), about 10 seed sd, with 7 wins and 1 loss among those 12 categories.
+  * The setting was chosen on seed 0's test metrics, so seeds 1 and 2 show robustness to
+    the training seed but are not a selection-free estimate. `multi` t = 0.5 and `single`
+    t = 0.7 also clear 0.899.
+  * The seed sd covers only the training seed, on one dataset.
+* **Claim (b): the pretrained DiT gives no benefit; "the prior hurts" is not
+  established.** By the letter of the rule the result is "still below": −0.018 image
+  AUROC and −0.019 AUPRO on 14 categories. But the arm did not run the matched recipe.
+  Initialising from the released ImageNet DiT helped under neither recipe tried, against
+  scratch 0.981 / 0.909 on the same 14 categories:
+  * lr 2e-5 (A_guard): 0.918 / 0.845;
+  * the scratch recipe at lr 1e-4: 0.963 / 0.890.
+
+  At lr 1e-4 the pretrained weights were also much harder to optimise: 7 rollbacks and
+  one divergence, against none in three scratch seeds. With one seed, a missing category
+  and this instability, harm from the prior can't be separated from optimisation failure.
+  Rollback does not track the deficit either: the largest losses (wood, carpet,
+  transistor) rolled back, but so did screw, where the pretrained arm wins (AUPRO 0.869
+  vs 0.826), and pill, where it ties. The pretrained arm's one lead is `fm_err_avg` AUPRO,
+  0.899 vs 0.891, at lower image AUROC (0.964 vs 0.976).
+* **Reading (hypothesis, not tested).** The pretrained DiT reaches the lower
+  flow-matching loss but detects worse. A better general denoiser may also restore
+  anomalous tokens faithfully, which shrinks the input-to-denoised gap the score reads.
+  The less of the prior survives (lr 2e-5, then lr 1e-4, then scratch), the better the
+  detection, though EMA and instability confound that ordering. The released DiT alone is
+  near-useless (0.69 / 0.63). What RAE contributes to anomaly detection is its latent space
+  and flow-matching recipe, not its ImageNet generative weights.
+* **Topic closed; next is the write-up** (research advisor). One optional run would
+  settle "the prior hurts". The advisor does not recommend it:
+  * arms A_pretrained_lr5e5 and A_scratch_lr5e5, seed 0, all 15 categories;
+  * the same recipe at lr 5e-5 → 5e-6;
+  * void if the pretrained arm rolls back or aborts.
+
+**`PLAN=multiclass`: the surviving method in the unified setting** (not run yet; design by
+the research advisor). In the unified setting, as in UniAD, one model is trained on the
+normal images of all 15 categories. It gets no category label at training or test time;
+the DiT always receives the null class. It is evaluated per category and reported as the
+15-category mean. Sampling is uniform over the pooled images: balancing by category would
+use category labels.
+
+| GPU | Run | Steps |
+|---|---|---|
+| 0 | `A_scratch_joint` seed 0 (G-scratch, one joint model) | 60,000 (= 15 × 4,000) |
+| 1 | `A_scratch_joint` seed 1 | 60,000 |
+| 2 | `A_scratch_joint_long` seed 0 (is the joint model budget-limited?) | 100,000 |
+| 3 | `knn_unified`, then `J5_scratch_joint` seed 0 (R-scratch, exploratory) | 60,000 |
+
+* **Configs:** `A_scratch_lr1e4` / `J5_scratch_lr1e4` with `scope: joint`, decay over the
+  full run, 2,000 warm-up steps, and validation and checkpoints every 2,000 steps. Every
+  other setting is unchanged. Joint checkpoints keep the optimizer state, so they are
+  resumable: about 27 GB per run, up to about 110 GB while all four runs train.
+* **`knn_unified`:** one bank of all 15 categories' train tokens (about 0.93 M), k = 1,
+  same map and metrics as `knn_frozen`. Each row adds `xcat_frac_good` and
+  `xcat_frac_bad`: how often a test token's nearest neighbour comes from another category.
+* **`run_dit_iad.sh`:** a config with `scope: joint` is now trained once on all categories
+  and evaluated per category from `joint_best.pt`, unless `SCOPE` is set explicitly.
+  Before this change the runner forced `per_category`.
+
+Pre-declared readout:
+* **Setting:** `A_scratch_joint`, mean of seeds 0 and 1, `multi` (4 draws), t = 0.7,
+  `latent_cos`, blur σ = 4, 15-category mean.
+* **Secondary:** everything else, including the long run and J5. Report AUPRO with and
+  without transistor, screw and zipper.
+* A seed with 3 or more rollbacks, or a divergence, is reported as void, not rescued.
+
+**(a) Drop against per-category G-scratch (0.981 / 0.906):**
+* image AUROC ≥ 0.971 and AUPRO ≥ 0.896: "transfers to the unified setting without
+  material loss";
+* either drop 0.010–0.030: "degrades moderately";
+* either drop above 0.030: "does not transfer; a one-class method".
+
+**(b) Against `knn_unified`:**
+* mean AUPRO ≥ kNN + 0.010, each seed ≥ +0.005, and image AUROC ≥ kNN − 0.005: "the
+  localization advantage over kNN holds in multi-class";
+* AUPRO within ±0.010: "ties unified kNN";
+* AUPRO below −0.010, or image AUROC below −0.005: "unified kNN is better".
+
+"Works in multi-class" means (a) is not the third outcome and (b) is the first. The long
+run is diagnostic only: a gain of 0.005 AUPRO or more over the 60k run at seed 0 means
+"budget-limited". Published unified results (UniAD, DiAD, MambaAD, Dinomaly) are context,
+not a ranking: they use other resolutions and protocols, and our t and score were chosen
+on per-category test metrics.
+
+```bash
+PLAN=multiclass sbatch --exclude=yagi39 slurm_dit_iad.sh
+```
+
+About 30 h; GPU 2 (100k steps) finishes last. Results go to `results_dit_iad_multiclass/`
+(`seed0/`, `seed1/`, and `per_category/knn/knn_unified/`). Checkpoints go under
+`/po1/rakhimov/training/rae_dit_iad_multiclass` and are deleted after evaluation.
+
+**`PLAN=dropflow`: Dinomaly's dropout as a generative forward process** (not run yet;
+design by the research advisor). Dinomaly (Guo et al., CVPR 2025) uses dropout in a feature
+bottleneck as its only corruption. That is reconstruction: the rate is fixed (about 0.2)
+and the input is clean at test time. Copied literally into RAE it would be one more
+restorer, which does not bear on the generative question. Here the dropout rate becomes
+the time variable instead: z_t = m ⊙ z0 with m ~ Bernoulli(1 − t), t ~ U(0, 1), and no
+1/(1 − t) rescale. The DiT, conditioned on t, predicts z0 directly (x0-prediction, plain
+MSE). That makes it the absorbing-state / cold-diffusion analogue of G-scratch.
+
+* **Config:** `A_dropflow_scratch` is `A_scratch_lr1e4` with only the forward process
+  changed: from scratch, lr 1e-4, 4000 steps, the spike guard, null labels. G-scratch draws
+  t from the official warped logit-normal; this arm draws t uniformly, since the keep
+  probability should be uniform.
+* **Pilot:** carpet, grid, hazelnut, screw and transistor, at seeds 0 and 1 (10 runs).
+* **Eval:**
+  * `latent_cos` in `single`, `multi` (4 masks) and `clean` modes, at t ∈ {0.2, 0.5, 0.7,
+    0.9}, blur σ ∈ {0, 2, 4, 8}.
+  * Element and whole-token masks (`--drop-unit`).
+  * `clean` is the Dinomaly-like readout: no mask, the DiT conditioned at t.
+  * `ode`, `fm` and `dec_diff` do not apply to dropout.
+* **Primary readout (pre-declared):** `multi`, t = 0.7, element masks, blur σ = 4.
+  * Promote to 15 categories × 3 seeds only if the mean AUPRO and mean image AUROC are
+    both ≥ G-scratch − 0.005, on the same 5 categories and seeds. The reference is
+    `A_scratch_lr1e4` seeds 0 and 1, already on disk.
+  * Otherwise one paragraph here, and closed: Dinomaly's noise does not transfer to
+    last-layer RAE latents.
+  * The advisor's prior is about 15% to match G-scratch and about 35% to beat kNN on
+    AUPRO. The reasons: the model can copy the input at a mild rate, and last-layer
+    DINOv2 tokens are globally mixed.
+  * The other settings are secondary. Their best values are not a result.
+
+```bash
+PLAN=dropflow sbatch --exclude=yagi39 slurm_dit_iad.sh
+```
+
+About 5–6 h; GPUs 0 and 1 have three runs each. Results go to `results_dit_iad_dropflow/`.
+Checkpoints go under `/po1/rakhimov/training/rae_dit_iad_dropflow` and are deleted after
+evaluation.

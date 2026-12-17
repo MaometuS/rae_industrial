@@ -71,9 +71,22 @@ def _eps_for(image_idx: int, shape: Tuple[int, ...], device: torch.device,
     return torch.randn(shape, generator=g, dtype=torch.float32).to(device)
 
 
+def _u_for(image_idx: int, shape: Tuple[int, ...], device: torch.device,
+           seed: int, rep: int) -> torch.Tensor:
+    """U[0, 1) mask source of ``corruption: dropout`` (its own stream, not the eps one)."""
+    g = torch.Generator(device="cpu")
+    g.manual_seed(int(seed) * 1_000_003 + int(image_idx) * 97 + int(rep) * 13 + 5_000_011)
+    return torch.rand(shape, generator=g, dtype=torch.float32).to(device)
+
+
 def _stack_eps(indices: Sequence[int], shape: Tuple[int, ...], device: torch.device,
                seed: int, rep: int) -> torch.Tensor:
     return torch.stack([_eps_for(i, shape, device, seed, rep) for i in indices])
+
+
+def _stack_u(indices: Sequence[int], shape: Tuple[int, ...], device: torch.device,
+             seed: int, rep: int) -> torch.Tensor:
+    return torch.stack([_u_for(i, shape, device, seed, rep) for i in indices])
 
 
 # ---------------------------------------------------------------------------
@@ -186,6 +199,7 @@ def reconstruct_scores(
     time_dist_shift: float = 1.0,
     adaptor: Optional[nn.Module] = None,
     disc: Optional[nn.Module] = None,
+    drop_unit: str = "element",
 ) -> Tuple[torch.Tensor, Dict[str, torch.Tensor], Dict[str, Any]]:
     """``reconstruct`` for several scores at once: ``(recon_mean, {score: map}, meta)``.
 
@@ -197,10 +211,17 @@ def reconstruct_scores(
     On the flow path the three modes are three uses of the generative model:
     ``single`` = one Euler step from ``z_t`` (the posterior-mean estimate of the
     clean latent), ``multi`` = that averaged over ``repeats`` noise draws, ``ode``
-    = a sample: the learned ODE integrated from ``z_t`` back to data (SDEdit)."""
+    = a sample: the learned ODE integrated from ``z_t`` back to data (SDEdit).
+
+    ``corruption='dropout'``: ``single`` / ``multi`` mask the latent (fresh mask per
+    draw, ``drop_unit`` element or token) and read the DiT output as ``z_hat``;
+    ``clean`` feeds the unmasked latent conditioned at ``t`` (the Dinomaly-like readout,
+    deterministic); ``ode`` is refused."""
     scores = tuple(scores)
     assert scores, "no anomaly score requested"
-    assert mode in ("single", "multi", "ode"), f"unknown inference mode {mode}"
+    assert mode in ("single", "multi", "ode", "clean"), f"unknown inference mode {mode}"
+    assert mode != "clean" or corruption == "dropout", \
+        "mode=clean (no mask, DiT conditioned at t) is defined for corruption='dropout' only"
     for score in scores:
         assert score in ("pixel", "disc", "dec_diff") + LATENT_SCORES, \
             f"unknown anomaly score {score}"
@@ -209,6 +230,7 @@ def reconstruct_scores(
         "ode integration requires corruption='flow' (linear path is the ODE the DiT was trained on)"
     if corruption == "simplenet":
         repeats = 1  # no test-time noise: every repetition would be identical
+    drop = corruption == "dropout" and mode != "clean"  # clean: nothing is masked
     reps = int(repeats) if mode == "multi" else 1
     reps = max(reps, 1)
 
@@ -239,8 +261,12 @@ def reconstruct_scores(
                for s in scores}
     dit_passes = 0
     for rep in range(reps):
-        if corruption == "simplenet":
-            zt = z0  # SimpleNet-style: the real defect is the only "corruption"
+        if corruption == "simplenet" or (corruption == "dropout" and not drop):
+            zt = z0  # SimpleNet-style / dropout `clean`: nothing is corrupted at test time
+        elif drop:
+            u = _stack_u(indices, tuple(z0.shape[1:]), x.device, seed, rep)
+            zt = corrupt_latent(z0, u, torch.full((z0.shape[0],), float(t), device=x.device),
+                                mode="dropout", drop_unit=drop_unit)
         else:
             eps = _stack_eps(indices, tuple(z0.shape[1:]), x.device, seed, rep)
             zt = corrupt_latent(z0, eps, torch.full((z0.shape[0],), float(t), device=x.device),
@@ -279,6 +305,7 @@ def reconstruct_scores(
         "decode_passes": reps,
         "adaptor": getattr(adaptor, "type", None),
         "corruption": corruption,
+        "drop_unit": drop_unit if drop else None,
         "scores": list(scores),
     }
     return recon_sum / reps, {s: m / reps for s, m in map_sum.items()}, meta

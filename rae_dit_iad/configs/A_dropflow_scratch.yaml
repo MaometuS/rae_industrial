@@ -1,0 +1,80 @@
+# A_dropflow_scratch: G-scratch (A_scratch_lr1e4) with one variable changed, the corruption.
+# Dinomaly's noisy-bottleneck dropout turned into a forward process: z_t = m * z_0 with
+# m ~ Bernoulli(1 - t) element-wise, no rescale, t ~ U[0, 1] (t = 1: all-zero latent). It is
+# the absorbing-state / cold-diffusion analogue of the Gaussian flow of G-scratch: the DiT is
+# conditioned on t and predicts the clean latent (x0-prediction, loss = MSE(z_hat, z_0)),
+# since a velocity target does not exist on this path. Same DiT from random init, lr,
+# spike guard, steps and null class as G-scratch. A 5-category pilot (PLAN=dropflow).
+experiment:
+  id: A_dropflow_scratch
+  loss: flow_matching  # calls official transport.training_losses internally
+  lambda_fm: 0.0
+  decoder_finetune: false
+  corruption: dropout  # x0-prediction: z_hat = DiT output (iad/core.py)
+  clamp_recon: false
+  best_metric: fm  # selects val_fm (official FM loss on val; lower = better)
+
+init:
+  from_pretrained: false  # random DiT weights: the released ImageNet checkpoint is not loaded
+
+rae_config: configs/stage2/training/ImageNet256/DiTDH-XL_DINOv2-B.yaml
+rae_config_overrides:
+  stage_2:
+    ckpt: "models/DiTs/Dinov2/wReg_base/ImageNet256/DiTDH-XL/stage2_model.pt"
+
+noise:
+  # corruption=dropout draws t itself (no official transport, no time warp): uniform keep
+  # probability 1 - t on [0, 1]
+  time_dist: uniform
+  warp: false
+  drop_unit: element  # element | token (token = whole 768-d tokens; an eval-time option)
+
+size: 256
+seed: 42
+scope: per_category  # one DiT per category (standard one-class setting); joint = multi-class
+
+training:
+  steps: 4000
+  batch_size: 2        # micro-batch (DiT-XL + decoder must fit in GPU memory)
+  grad_accum_steps: 4  # effective batch = 2 x 4 = 8
+  precision: fp32
+  clip_grad: 1.0
+  log_every: 50
+  val_every: 250
+  save_every: 500
+  n_val: 20
+  use_ema: true
+  ema_decay: 0.9995
+  # --- memory/speed knobs: defaults are the fastest (full-speed) settings ---
+  grad_checkpoint: false  # true = recompute activations in backward (slower step, much less VRAM)
+  ema_device: cuda        # cuda = fastest; cpu = keeps EMA off the GPU (frees ~4 bytes/param)
+  cache_latents: true
+  decoder_lr_ratio: 0.1  # unused when decoder_finetune=false
+  spike_guard:          # iad/train.py SpikeGuard: skip loss spikes, roll back when they persist
+    enabled: true
+    factor: 10.0          # spike = step loss > 10 x median of the last 50 accepted steps
+    window: 50
+    snapshot_every: 100   # CPU snapshot of DiT + head (+ decoder) + AdamW moments
+    patience: 3           # 3 bad steps in a row -> restore the snapshot ...
+    lr_drop: 0.5          # ... and halve the lr for the rest of the run
+    max_rollbacks: 5
+  ema_warmup_dit: true  # the DiT's EMA forgets its random init (decay min(d, (1+n)/(10+n)))
+  optimizer:
+    lr: 1.0e-4         # a from-scratch lr (the fine-tuning arms use 2e-5)
+    betas: [0.9, 0.95]
+    weight_decay: 0.0
+    eps: 1.0e-8
+  scheduler:
+    type: linear
+    base_lr: 1.0e-4
+    final_lr: 1.0e-5
+    warmup_steps: 400  # linear ramp from 0 to base_lr (10% of steps)
+    decay_end_steps: 4000
+    warmup_from_zero: true   # false = official "warmup" holds the full lr from step 1
+
+inference:
+  mode: single
+  t: 0.5
+  reps: 1
+  ode_steps: 50
+  blur_sigma: 4.0

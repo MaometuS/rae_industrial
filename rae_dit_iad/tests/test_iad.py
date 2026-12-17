@@ -2235,3 +2235,222 @@ def test_v_cmd_eval_routes_a_flow_checkpoint_through_the_generative_eval(tmp_pat
             "--device", "cpu", "--score", "fm", "--batch-size", "3", "--viz", "0"])
     assert "needs a flow-path checkpoint" in capsys.readouterr().out
     assert not (out2 / "results.csv").exists()
+
+
+def test_joint_configs_differ_from_their_bases_only_in_the_intended_keys():
+    omegaconf = pytest.importorskip("omegaconf")
+    root = Path(__file__).resolve().parents[1] / "configs"
+    load = lambda n: omegaconf.OmegaConf.to_container(omegaconf.OmegaConf.load(str(root / f"{n}.yaml")))
+    for arm, base, steps in (("A_scratch_joint", "A_scratch_lr1e4", 60000),
+                             ("A_scratch_joint_long", "A_scratch_lr1e4", 100000),
+                             ("J5_scratch_joint", "J5_scratch_lr1e4", 60000)):
+        a, b = load(base), load(arm)
+        assert b["experiment"]["id"] == arm and b["scope"] == "joint" and a["scope"] == "per_category"
+        t, s = b["training"], b["training"]["scheduler"]
+        assert (t["steps"], s["decay_end_steps"], s["warmup_steps"]) == (steps, steps, 2000)
+        assert (t["val_every"], t["save_every"]) == (2000, 2000) and s["warmup_from_zero"] is True
+        b["experiment"]["id"], b["scope"] = a["experiment"]["id"], a["scope"]
+        a["training"].update(steps=steps, val_every=2000, save_every=2000)
+        a["training"]["scheduler"].update(decay_end_steps=steps, warmup_steps=2000)
+        assert a == b
+
+
+def test_joint_split_train_val_is_the_union_of_the_per_category_splits(tmp_path):
+    from PIL import Image
+    cats = ["carpet", "grid", "wood"]
+    for c in cats:
+        d = tmp_path / c / "train" / "good"
+        d.mkdir(parents=True)
+        for i in range(7):
+            Image.fromarray(np.zeros((8, 8, 3), np.uint8)).save(d / f"{i:03d}.png")
+    tr, va, per_cat = T.split_train_val(tmp_path, cats, 16, 3)
+    parts = [T.split_train_val(tmp_path, [c], 16, 3) for c in cats]
+    assert tr == [p for t, _v, _pc in parts for p in t]
+    assert va == [p for _t, v, _pc in parts for p in v]
+    assert all(len(v) == 3 and len(t) == 4 for t, v, _pc in parts) and len(va) == 9
+    assert per_cat == {c: pc[c] for _t, _v, pc in parts for c in pc} and not set(tr) & set(va)
+
+
+def test_nearest_token_matches_knn_maps_for_a_one_category_bank():
+    from latent_draem import knn_maps
+    R = _load_cli()
+    g = torch.Generator().manual_seed(0)
+    bank_z, test_z = torch.randn(5, 12, 4, 4, generator=g), torch.randn(7, 12, 4, 4, generator=g)
+    for chunk in (1024, 20, 7):   # 7 x 16 = 112 query tokens: a multiple of none of them but 7
+        maps, img = R.nearest_token(R.unit_tokens(bank_z), test_z, chunk=chunk)
+        assert maps.shape == (7, 1, 4, 4) and img.shape == (7, 4, 4)
+        torch.testing.assert_close(maps, knn_maps(bank_z, test_z, k=1), atol=1e-5, rtol=0)
+        assert 0 <= int(img.min()) and int(img.max()) < 5
+    # the returned image is the bank image holding the best-matching token
+    flat_b = R.unit_tokens(bank_z)
+    q0 = F.normalize(test_z[0].flatten(1).T[:1], dim=1)
+    assert int((q0 @ flat_b.T).argmax()) // 16 == int(img[0, 0, 0])
+
+
+def test_cross_category_fractions_on_a_known_example():
+    R = _load_cli()
+    nn_cat = np.zeros((3, 2, 2), int)         # category 0 is the query's own
+    nn_cat[0, 0, 0] = 1                       # good image: 1 of 4 tokens from elsewhere
+    nn_cat[1] = 2                             # good image: all 4
+    nn_cat[2, :, 0] = 1                       # anomalous image: 2 of 4
+    good, bad = R.cross_category_fractions(nn_cat, 0, np.array([0, 0, 1]))
+    assert good == pytest.approx((0.25 + 1.0) / 2) and bad == pytest.approx(0.5)
+    assert R.cross_category_fractions(nn_cat[:2], 0, np.array([0, 0]))[1] != R.cross_category_fractions(
+        nn_cat[:2], 0, np.array([0, 0]))[1]   # no anomalous image: nan, not a crash
+    assert R.cross_category_fractions(nn_cat, 1, np.array([0, 0, 1]))[0] == pytest.approx((0.75 + 1.0) / 2)
+
+
+def test_plan_multiclass_names_the_joint_configs_and_the_unified_knn():
+    here = Path(__file__).resolve().parents[1]
+    sl = (here / "slurm_dit_iad.sh").read_text()
+    block = sl[sl.index("  multiclass)"):sl.index("  stab)")]
+    for tok in ("A_scratch_joint@0", "A_scratch_joint@1", "A_scratch_joint_long@0",
+                "knn_unified J5_scratch_joint@0", "OUT_MULTICLASS", "rae_dit_iad_multiclass",
+                "KEEP_RESULTS=1", "CLOSING_RES_SCORES", "CONFIRM_SCORES"):
+        assert tok in block
+    assert block.count("QUEUES=(") == 1 and "multiclass |" in sl and "PLAN=multiclass sbatch" in sl
+    # a joint config is trained once (not per category) by the runner
+    run = (here / "run_dit_iad.sh").read_text()
+    assert 'grep -q "^scope: *joint" "$CFG"' in run and "knn_unified" in run
+    for cfg in ("A_scratch_joint", "A_scratch_joint_long", "J5_scratch_joint"):
+        assert (here / "configs" / f"{cfg}.yaml").exists()
+
+
+# ---------------------------------------------------------------------------
+# dropout flow (corruption: dropout, A_dropflow_scratch)
+# ---------------------------------------------------------------------------
+
+def test_dropout_corruption_masks_without_rescale():
+    g = torch.Generator().manual_seed(0)
+    z0 = torch.randn(4, 8, 32, 32, generator=g) + 3.0   # nonzero: a zeroed element is a drop
+    u = torch.rand(z0.shape, generator=g)
+    t = torch.tensor([0.0, 0.3, 0.7, 1.0])
+    zt = core.corrupt_latent(z0, u, t, mode="dropout")
+    keep = u >= t.view(-1, 1, 1, 1)
+    assert torch.equal(zt, torch.where(keep, z0, torch.zeros_like(z0)))   # no 1/(1-t)
+    frac = keep.float().mean(dim=(1, 2, 3))
+    assert frac[1] == pytest.approx(0.7, abs=0.01) and frac[2] == pytest.approx(0.3, abs=0.01)
+    assert torch.equal(zt[0], z0[0]) and float(zt[3].abs().sum()) == 0.0   # t=0 data, t=1 zeros
+
+
+def test_dropout_token_unit_masks_whole_tokens():
+    g = torch.Generator().manual_seed(1)
+    z0 = torch.randn(2, 16, 8, 8, generator=g) + 3.0
+    u = torch.rand(z0.shape, generator=g)
+    zt = core.corrupt_latent(z0, u, torch.full((2,), 0.5), mode="dropout", drop_unit="token")
+    kept = zt != 0
+    assert torch.equal(kept, kept[:, :1].expand_as(kept))        # same mask across channels
+    assert 0.2 < float(kept.float().mean()) < 0.8
+    assert torch.equal(zt[kept], z0[kept])
+    el = core.corrupt_latent(z0, u, torch.full((2,), 0.5), mode="dropout", drop_unit="element")
+    assert not torch.equal((el != 0), (el != 0)[:, :1].expand_as(el))
+    with pytest.raises(ValueError):
+        core.corrupt_latent(z0, u, torch.full((2,), 0.5), mode="dropout", drop_unit="row")
+
+
+def test_dropout_prediction_is_identity_and_conditioned_on_t():
+    zt, out, t = torch.randn(2, 3, 4, 4), torch.randn(2, 3, 4, 4), torch.tensor([0.2, 0.9])
+    assert torch.equal(core.prediction_to_clean_latent(zt, out, t, corruption="dropout"), out)
+    assert torch.equal(core.conditioning_time(t, "dropout"), t)
+
+
+def test_dropout_training_loss_is_mse_to_the_clean_latent():
+    class Record(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.w = nn.Parameter(torch.tensor(0.5))
+            self.seen = None
+
+        def forward(self, zt, t, y=None):
+            self.seen = (zt.detach().clone(), t.detach().clone())
+            return self.w * zt
+
+    dit = Record()
+    z0 = _batch(4, 8, seed=2) + 1.0
+    y = torch.full((4,), 1000, dtype=torch.long)
+    noise = {"time_dist": "uniform", "warp": False, "drop_unit": "element"}
+    kw = dict(loss_type="flow_matching", noise_cfg=noise, lambda_fm=0.0, y=y, corruption="dropout")
+    seed_all(5)
+    total, terms, zt, zhat = core.compute_losses(None, dit, None, z0, z0, **kw)
+    seen_zt, seen_t = dit.seen
+    assert torch.equal(seen_zt, zt.detach()) and ((seen_t >= 0) & (seen_t <= 1)).all()
+    assert torch.allclose(zhat, 0.5 * zt)            # x0-prediction: output is z_hat
+    assert float(total) == pytest.approx(float(((0.5 * zt - z0) ** 2).mean()), rel=1e-5)
+    assert terms["fm"] == terms["total"] == pytest.approx(float(total))   # best_metric: fm
+    total.backward()
+    assert dit.w.grad is not None
+    seed_all(5)   # validation re-seeds: the same masks and times every call
+    total2, _, _, _ = core.compute_losses(None, dit, None, z0, z0, **kw)
+    assert float(total2) == pytest.approx(float(total))
+    with pytest.raises(ValueError):
+        core.compute_losses(None, dit, None, z0, z0, **{**kw, "noise_cfg": NOISE})  # logit-normal
+
+
+def test_dropflow_config_differs_only_in_the_corruption():
+    omegaconf = pytest.importorskip("omegaconf")
+    root = Path(__file__).resolve().parents[1] / "configs"
+    load = lambda n: omegaconf.OmegaConf.to_container(omegaconf.OmegaConf.load(str(root / f"{n}.yaml")))
+    a, b = load("A_scratch_lr1e4"), load("A_dropflow_scratch")
+    assert b["experiment"]["id"] == "A_dropflow_scratch"
+    assert b["experiment"]["corruption"] == "dropout" and b["experiment"]["best_metric"] == "fm"
+    assert b["noise"] == {"time_dist": "uniform", "warp": False, "drop_unit": "element"}
+    for cfg in (a, b):
+        cfg["experiment"].pop("id"), cfg["experiment"].pop("corruption"), cfg.pop("noise")
+    assert a == b
+
+
+@pytest.mark.parametrize("mode", ["single", "multi", "clean"])
+def test_dropout_reconstruct_scores_with_identity_dit(mode):
+    class Identity(nn.Module):
+        def forward(self, zt, t, y=None):
+            self.last = zt
+            return zt
+
+    rae, dit = TinyRAE(), Identity()
+    x = _batch(2, 16, seed=4) + 0.5
+    kw = dict(mode=mode, t=0.5, repeats=3, seed=1, corruption="dropout")
+    _, maps, meta = I.reconstruct_scores(rae, dit, x, [0, 1], ("latent_cos", "latent_l2"), **kw)
+    assert meta["dit_passes"] == (3 if mode == "multi" else 1)
+    assert maps["latent_cos"].shape == (2, 16, 16)
+    if mode == "clean":   # no mask: the identity DiT restores z exactly
+        assert torch.equal(dit.last, rae.encode(x)) and float(maps["latent_l2"].abs().max()) < 1e-6
+        assert meta["drop_unit"] is None
+    else:
+        assert float(maps["latent_l2"].max()) > 0 and meta["drop_unit"] == "element"
+        _, maps2, _ = I.reconstruct_scores(rae, dit, x, [0, 1], ("latent_l2",), **kw)
+        assert torch.equal(maps["latent_l2"], maps2["latent_l2"])    # seeded masks
+        _, mt, _ = I.reconstruct_scores(rae, dit, x, [0, 1], ("latent_l2",), drop_unit="token", **kw)
+        assert dit.last.shape == rae.encode(x).shape and not torch.equal(mt["latent_l2"], maps["latent_l2"])
+    with pytest.raises(AssertionError):   # clean only exists for dropout; ode only for flow
+        I.reconstruct_scores(rae, dit, x, [0, 1], ("latent_cos",), mode="clean", corruption="flow")
+    with pytest.raises(AssertionError):
+        I.reconstruct_scores(rae, dit, x, [0, 1], ("latent_cos",), mode="ode", corruption="dropout")
+
+
+def test_dropout_result_rows_keep_drop_units_apart():
+    import rae_dit_iad as R
+    row = dict(exp="e", cat="c", seed=0, ckpt="c_best.pt", ema=1, mode="single", t=0.5, reps=1,
+               blur_sigma=4.0, score="latent_cos")
+    assert "drop_unit" in R.RESULT_FIELDS
+    assert R._row_sig(row) != R._row_sig({**row, "drop_unit": "token"})
+    assert R._row_sig({**row, "drop_unit": "token"}) != R._row_sig({**row, "drop_unit": "element"})
+    assert R._row_sig(row) == R._row_sig({**row, "drop_unit": ""})   # other arms: empty
+
+
+def test_plan_dropflow_names_the_arm_categories_and_eval_settings():
+    here = Path(__file__).resolve().parents[1]
+    sl = (here / "slurm_dit_iad.sh").read_text()
+    block = sl[sl.index("  dropflow)"):sl.index("  samelr)")]
+    for tok in ("A_dropflow_scratch@0:carpet,grid,hazelnut",
+                "A_dropflow_scratch@0:screw,transistor A_dropflow_scratch@1:carpet",
+                "A_dropflow_scratch@1:grid,hazelnut", "A_dropflow_scratch@1:screw,transistor",
+                'DROP_UNITS="element token"', "SCORES=latent_cos", "MODES=single,multi,clean",
+                "T_VALUES=0.2,0.5,0.7,0.9", "REPEATS=4", "BLUR_SWEEP=0,2,4,8",
+                "OUT_DROPFLOW", "results_dit_iad_dropflow", "rae_dit_iad_dropflow",
+                "KEEP_RESULTS=1", 'CATS="carpet grid hazelnut screw transistor"'):
+        assert tok in block
+    assert "FM_T" not in block and block.count("QUEUES=(") == 1
+    assert "dropflow |" in sl and "PLAN=dropflow sbatch" in sl
+    run = (here / "run_dit_iad.sh").read_text()
+    assert "DROP_UNITS" in run and '--drop-unit $DU' in run
+    assert (here / "configs" / "A_dropflow_scratch.yaml").exists()

@@ -356,6 +356,20 @@ def cmd_eval(args: argparse.Namespace) -> None:
                 print(f"[eval/{cat}] corruption=simplenet adds no test noise: evaluating "
                       f"mode=single only (requested {modes})", flush=True)
             cat_modes, cat_reps = ["single"], 1
+        if corruption == "dropout":
+            skipped = [m for m in modes if m == "ode"]
+            if skipped:
+                print(f"[eval/{cat}] mode=ode skipped: the dropout path has no ODE "
+                      f"({ckpt_path.name})", flush=True)
+            cat_modes = [m for m in modes if m != "ode"]
+            if not cat_modes:
+                continue
+        elif "clean" in modes:
+            print(f"[eval/{cat}] mode=clean is defined for corruption=dropout only; "
+                  f"{ckpt_path.name} is corruption={corruption}: skipped", flush=True)
+            cat_modes = [m for m in modes if m != "clean"]
+            if not cat_modes:
+                continue
         cat_score = score
         if args.score is None and "score" not in inf:  # no --config: follow the ckpt
             cat_score = str(cfg.get("inference", {}).get("score", "pixel"))
@@ -366,7 +380,16 @@ def cmd_eval(args: argparse.Namespace) -> None:
             specs = [sp for sp in specs if sp != "fm"]
             if not specs:
                 continue
-        if corruption == "flow" and (len(specs) > 1 or "fm" in specs or args.blur_sweep):
+        if corruption == "dropout" and "dec_diff" in specs:
+            print(f"[eval/{cat}] dec_diff skipped for corruption=dropout ({ckpt_path.name})",
+                  flush=True)
+            specs = [sp for sp in specs if sp != "dec_diff"]
+            if not specs:
+                continue
+        # one generative-eval path for both: the dropout checkpoint always takes it (its
+        # `clean` mode and mask unit live only there)
+        if corruption == "dropout" or (
+                corruption == "flow" and (len(specs) > 1 or "fm" in specs or args.blur_sweep)):
             # generative evaluation of a flow-path checkpoint: restoration scores of
             # every (mode, t) setting from shared passes, then the density scores
             flow_specs = [sp for sp in specs if sp in I.FLOW_SCORES]
@@ -380,7 +403,8 @@ def cmd_eval(args: argparse.Namespace) -> None:
                     used_ema=used_ema, exp_id=exp_id, seed=seed, modes=cat_modes,
                     t_values=cat_t_list, reps=cat_reps, ode_steps=ode_steps,
                     num_classes=num_classes, shift=shift, device=device,
-                    blur_sigma=blur_sigma, done=done, out_dir=out)
+                    blur_sigma=blur_sigma, done=done, out_dir=out, corruption=corruption,
+                    drop_unit=args.drop_unit if corruption == "dropout" else None)
                 new_rows.extend(rows_f)
                 per_image_rows.extend(pi_f)
             if "fm" in specs:
@@ -499,7 +523,7 @@ def cmd_eval(args: argparse.Namespace) -> None:
                     continue
                 # skip settings already in results.csv (no wasted inference)
                 cand_sig = (exp_id, cat, seed, ckpt_path.name, int(used_ema),
-                            extra_mode, extra_t, cat_reps, blur_sigma, cat_score)
+                            extra_mode, extra_t, cat_reps, blur_sigma, cat_score, "")
                 if cand_sig in done:
                     continue
                 row_x = _eval_setting(rae, dit, paths, masks, labels, size, blur_sigma,
@@ -534,6 +558,43 @@ def cmd_eval(args: argparse.Namespace) -> None:
     print(f"wrote {results_csv} ({len(new_rows)} new rows), report -> {out / 'report.md'}")
 
 
+def unit_tokens(z: torch.Tensor) -> torch.Tensor:
+    """(N, C, h, w) latents -> (N*h*w, C) unit tokens, image-major (knn_maps' layout)."""
+    return F.normalize(z.flatten(2).transpose(1, 2).reshape(-1, z.shape[1]).float(), dim=1)
+
+
+@torch.no_grad()
+def nearest_token(bank: torch.Tensor, query_z: torch.Tensor, chunk: int = 1024
+                  ) -> Tuple[torch.Tensor, torch.Tensor]:
+    """k = 1 token kNN of ``latent_draem.knn_maps`` against a pooled bank.
+
+    ``bank`` is ``unit_tokens`` of the bank latents, kept on the compute device in fp32
+    (about 0.93 M tokens for MVTec AD: fp16 would halve it but not match knn_maps on
+    CPU, and the (chunk x bank) similarity block is what bounds the memory, hence the
+    chunk).  Returns ``(maps, img)``: ``maps`` (N, 1, h, w) = 1 - max cos, ``img``
+    (N, h, w) = index of the bank image that token matched, so the caller can tell
+    which category the nearest neighbour came from.
+    """
+    n, _c, h, w = query_z.shape
+    q = query_z.flatten(2).transpose(1, 2).reshape(-1, query_z.shape[1])
+    best, arg = [], []
+    for i in range(0, q.shape[0], chunk):
+        qc = F.normalize(q[i:i + chunk].to(bank.device).float(), dim=1)
+        val, idx = (qc @ bank.T).max(dim=1)
+        best.append((1 - val).cpu())
+        arg.append((idx // (h * w)).cpu())
+    return torch.cat(best).view(n, 1, h, w), torch.cat(arg).view(n, h, w)
+
+
+def cross_category_fractions(nn_cat: np.ndarray, cat_id: int, labels: np.ndarray
+                             ) -> Tuple[float, float]:
+    """Fraction of test tokens whose nearest bank token is of another category, on good
+    and on anomalous images.  ``nn_cat`` (N, h, w) = category id of each token's match."""
+    other = (nn_cat != cat_id).reshape(len(nn_cat), -1).mean(1)
+    frac = lambda m: float(other[m].mean()) if m.any() else float("nan")  # noqa: E731
+    return frac(labels == 0), frac(labels == 1)
+
+
 def cmd_knn(args: argparse.Namespace) -> None:
     """Frozen-token kNN control (latent_draem's ``knn``, PatchCore-lite): no training.
 
@@ -541,6 +602,10 @@ def cmd_knn(args: argparse.Namespace) -> None:
     (the same tokens the DiT sees), each test token's map value is ``1 - max cos``
     to that bank, and the 16x16 map goes through the same upsampling, blur and
     metrics as the DiT arms (``latent_cos``), LOCO's per-type metrics included.
+
+    ``--unified``: one bank of all listed categories' train tokens (the multi-class
+    counterpart of the joint DiT); each row adds how often a test token's nearest
+    neighbour is of another category (``xcat_frac_good`` / ``xcat_frac_bad``).
     """
     from latent_draem import knn_maps
     from iad.train import encode_cache
@@ -550,7 +615,8 @@ def cmd_knn(args: argparse.Namespace) -> None:
     cfg = load_experiment_config(Path(args.config))
     size = int(cfg.get("size", 256))
     blur_sigma = float(args.blur_sigma)
-    exp_id = "knn_frozen"
+    unified = bool(args.unified)
+    exp_id = "knn_unified" if unified else "knn_frozen"
     out = Path(args.out) / exp_id
     out.mkdir(parents=True, exist_ok=True)
     sections = M.load_official_sections(cfg["rae_config"], rae_root,
@@ -561,17 +627,20 @@ def cmd_knn(args: argparse.Namespace) -> None:
     results_csv = out / "results.csv"
     done = _read_done(results_csv)
     new_rows: List[Dict[str, Any]] = []
-    for cat in _parse_categories(args.categories):
+
+    def encode_category(cat):
         train, _val, test_entries = DSET.split(Path(args.mvtec_root), cat)
         if not train or not test_entries:
             print(f"[knn/{cat}] no train or test images under {args.mvtec_root}", flush=True)
-            continue
+            return None
         paths = [Path(p) for p, _d, _m in test_entries]
         bank = encode_cache(rae, train, size, device)
-        train_z = torch.stack([bank[Path(p)] for p in train]).to(device)
+        train_z = torch.stack([bank[Path(p)] for p in train])
         test_c = encode_cache(rae, paths, size, device)
-        test_z = torch.stack([test_c[p] for p in paths]).to(device)
-        tok = knn_maps(train_z, test_z, k=1)                          # (N, 1, h, w)
+        return train_z, torch.stack([test_c[p] for p in paths]), test_entries
+
+    def score_category(cat, tok, test_entries, extra=None):
+        paths = [p for p, _d, _m in test_entries]
         maps_np = torch.nn.functional.interpolate(
             tok.float(), size=(size, size), mode="bilinear", align_corners=False
         )[:, 0].cpu().numpy()
@@ -580,18 +649,44 @@ def cmd_knn(args: argparse.Namespace) -> None:
         loco = _dataset_extras(Path(args.mvtec_root), cat, test_entries, size)
         row = _score_setting(maps_np, masks, labels, size, blur_sigma, loco=loco)
         row.update(exp=exp_id, cat=cat, seed=0, ckpt="none", ema=0, mode="knn", t=0.0,
-                   reps=1, score="knn", n_images=len(paths))
+                   reps=1, score="knn", n_images=len(paths), **(extra or {}))
         if args.save_maps:
             md = Path(args.save_maps) / f"{exp_id}_seed0_knn"
             DSET.save_native_maps(I.blur_maps(maps_np, blur_sigma), test_entries, md, cat)
         if _row_sig(row) not in done:
             new_rows.append(row)
             done.add(_row_sig(row))
-        print(f"[knn/{cat}] bank {len(train)} images  I-AUROC(max)={row['img_auroc_max']:.4f} "
+        print(f"[knn/{cat}] I-AUROC(max)={row['img_auroc_max']:.4f} "
               f"P-AUROC={row['px_auroc']:.4f} AUPRO={row['aupro']:.4f}"
+              + (f" xcat good/bad={extra['xcat_frac_good']:.3f}/{extra['xcat_frac_bad']:.3f}"
+                 if extra else "")
               + (f" logical={row.get('img_auroc_max_logical', float('nan')):.4f} "
                  f"structural={row.get('img_auroc_max_structural', float('nan')):.4f}"
                  if loco and "types" in loco else ""), flush=True)
+
+    cats = _parse_categories(args.categories)
+    if not unified:
+        for cat in cats:
+            enc = encode_category(cat)
+            if enc is None:
+                continue
+            train_z, test_z, test_entries = enc
+            tok = knn_maps(train_z.to(device), test_z.to(device), k=1)  # (N, 1, h, w)
+            score_category(cat, tok, test_entries)
+    else:
+        encoded = {c: e for c in cats if (e := encode_category(c)) is not None}
+        # every category's test images are scored against the pooled bank; the bank
+        # image -> category map tells which category each token's neighbour came from
+        bank_cat = torch.cat([torch.full((len(e[0]),), i) for i, e in enumerate(encoded.values())])
+        bank = unit_tokens(torch.cat([e[0] for e in encoded.values()])).to(device)
+        print(f"[knn/unified] bank {len(bank_cat)} images, {len(bank)} tokens, "
+              f"{len(encoded)} categories", flush=True)
+        for i, (cat, (_train_z, test_z, test_entries)) in enumerate(encoded.items()):
+            tok, nn_img = nearest_token(bank, test_z, chunk=1024)
+            labels = np.array([int(d != "good") for _p, d, _m in test_entries])
+            good, bad = cross_category_fractions(bank_cat[nn_img].numpy(), i, labels)
+            score_category(cat, tok, test_entries,
+                           extra=dict(xcat_frac_good=good, xcat_frac_bad=bad))
     if new_rows:
         _append_rows(results_csv, new_rows)
     write_report(results_csv, out / "report.md", exp_id)
@@ -614,7 +709,7 @@ def _build_reference_dit(cfg: Dict[str, Any], rae_root: Path, device: torch.devi
 
 def _eval_flow(rae, dit, adaptor, cfg, args, scores, *, cat, ckpt_path, used_ema, exp_id,
                seed, modes, t_values, reps, ode_steps, num_classes, shift, device,
-               blur_sigma, done, out_dir):
+               blur_sigma, done, out_dir, corruption="flow", drop_unit=None):
     """Generative evaluation of a flow-path checkpoint (arm A): for every
     ``(mode, t)`` setting, all of ``scores`` (``I.FLOW_SCORES``) from the same noise
     draws and DiT passes (``I.reconstruct_scores``); one row per score and blur
@@ -626,8 +721,10 @@ def _eval_flow(rae, dit, adaptor, cfg, args, scores, *, cat, ckpt_path, used_ema
              if args.blur_sweep else [float(blur_sigma)])
     settings = [(m, float(t), max(int(reps), 1) if m == "multi" else 1)
                 for m in modes for t in t_values]
+    # `clean` has no mask: its rows carry no drop_unit, so a token pass does not redo them
+    du = lambda m: "" if (m == "clean" or not drop_unit) else drop_unit  # noqa: E731
     key = lambda m, t, r, sc, b: (exp_id, cat, seed, ckpt_path.name, int(used_ema),  # noqa: E731
-                                  m, float(t), int(r), float(b), sc)
+                                  m, float(t), int(r), float(b), sc, du(m))
     if all(key(m, t, r, sc, b) in done
            for m, t, r in settings for sc in scores for b in blurs):
         return [], []
@@ -655,7 +752,8 @@ def _eval_flow(rae, dit, adaptor, cfg, args, scores, *, cat, ckpt_path, used_ema
             xh, maps, meta = I.reconstruct_scores(
                 rae, dit, x, list(range(start, start + len(chunk))), todo, mode=mode, t=t,
                 repeats=r_eff, ode_steps=ode_steps, num_classes=num_classes,
-                corruption="flow", seed=seed, time_dist_shift=shift, adaptor=adaptor)
+                corruption=corruption, seed=seed, time_dist_shift=shift, adaptor=adaptor,
+                drop_unit=drop_unit or str(cfg.get("noise", {}).get("drop_unit", "element")))
             passes = meta["dit_passes"]
             for sc in todo:
                 acc[sc].append(maps[sc].cpu().numpy())
@@ -666,7 +764,8 @@ def _eval_flow(rae, dit, adaptor, cfg, args, scores, *, cat, ckpt_path, used_ema
         if viz:
             I.save_viz(np.concatenate(ins), np.concatenate(recs),
                        _resize_maps(np.concatenate(acc[todo[0]], axis=0), esize), masks, labels,
-                       Path(out_dir) / "viz" / f"{cat}_{exp_id}_{mode}_t{t:g}_{todo[0]}.png",
+                       Path(out_dir) / "viz" / (f"{cat}_{exp_id}_{mode}_t{t:g}_{todo[0]}"
+                                                + (f"_{du(mode)}" if du(mode) else "") + ".png"),
                        n_normal=max(1, int(args.viz) // 3))
         for sc in todo:
             maps_np = _resize_maps(np.concatenate(acc[sc], axis=0), esize)
@@ -677,7 +776,7 @@ def _eval_flow(rae, dit, adaptor, cfg, args, scores, *, cat, ckpt_path, used_ema
                 row.update(exp=exp_id, cat=cat, seed=seed, reps=r_eff, score=sc,
                            ckpt=ckpt_path.name, ema=int(used_ema), mode=mode, t=t,
                            n_images=len(paths), infer_s_per_img=round(sec, 4),
-                           dit_passes_per_img=passes)
+                           dit_passes_per_img=passes, drop_unit=du(mode))
                 rows.append(row)
                 done.add(key(mode, t, r_eff, sc, b))
                 print(f"[eval/{cat}] {mode:<6} t={t:<4g} reps={r_eff} {sc:<10} blur={b:<4g} "
@@ -705,7 +804,7 @@ def _eval_fm(rae, dit, ref_dit, adaptor, cfg, args, *, cat, ckpt_path, used_ema,
     names = ([(f"fm_{q}", t) for t in ts for q in ("err", "ratio")]
              + [(f"fm_{q}_{a}", -1.0) for q in ("err", "ratio", "ref") for a in I.FM_AGGS])
     key = lambda nm, t, b: (exp_id, cat, seed, ckpt_path.name, int(used_ema), "fm",  # noqa: E731
-                            float(t), reps, float(b), nm)
+                            float(t), reps, float(b), nm, "")
     if all(key(nm, t, b) in done for nm, t in names for b in blurs):
         return [], []
     paths, masks, labels, loco, _entries = _test_set(Path(args.mvtec_root), cat, esize)
@@ -821,7 +920,7 @@ def _eval_multi(rae, dit, adaptor, disc, cfg, args, spec_strs, *, cat, ckpt_path
             keep.append(sp)
     specs = keep
     key = lambda sp, b: (exp_id, cat, seed, ckpt_path.name, int(used_ema), "single",  # noqa: E731
-                         float(t), 1, float(b), sp["spec"])
+                         float(t), 1, float(b), sp["spec"], "")
     specs = [sp for sp in specs if any(key(sp, b) not in done for b in blurs)]
     if not specs:
         return [], []
@@ -993,15 +1092,16 @@ RESULT_FIELDS = [
     "blur_sigma", "n_images", "img_auroc_mean", "img_auroc_max", "img_auroc_top1",
     "img_ap_mean", "img_ap_max", "img_ap_top1", "px_auroc", "px_ap", "aupro", "aupro_lin",
     "img_auroc_max_logical", "img_auroc_max_structural", "spro", "spro_logical",
-    "spro_structural", "aupro_005", "px_f1max",
-    "infer_s_per_img", "dit_passes_per_img",
+    "spro_structural", "aupro_005", "px_f1max", "xcat_frac_good", "xcat_frac_bad",
+    "infer_s_per_img", "dit_passes_per_img", "drop_unit",
 ]
 
 
 def _row_sig(row: Dict[str, Any]) -> tuple:
     return (row.get("exp"), row.get("cat"), row.get("seed"), row.get("ckpt"),
             row.get("ema"), row.get("mode"), row.get("t"), row.get("reps"),
-            row.get("blur_sigma"), row.get("score") or "pixel")
+            row.get("blur_sigma"), row.get("score") or "pixel",
+            row.get("drop_unit") or "")  # dropout arm's mask unit; empty for every other arm
 
 
 def _read_done(csv_path: Path) -> set:
@@ -1013,7 +1113,8 @@ def _read_done(csv_path: Path) -> set:
             done.add((r.get("exp"), r.get("cat"), int(r.get("seed", 0)), r.get("ckpt"),
                       int(r.get("ema", 0)), r.get("mode"), float(r.get("t", 0)),
                       int(r.get("reps", 1)), float(r.get("blur_sigma", 0)),
-                      r.get("score") or "pixel"))  # rows from before 'score' = pixel
+                      r.get("score") or "pixel",  # rows from before 'score' = pixel
+                      r.get("drop_unit") or ""))
     return done
 
 
@@ -1207,7 +1308,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="'all' | 'pilot' | 'loco' | category names (space or comma separated)")
     ev.add_argument("--seed", type=int, default=None)
     ev.add_argument("--mode", default=None,
-                    help="single | multi | ode (comma list for sweeps)")
+                    help="single | multi | ode | clean (comma list for sweeps); clean = "
+                         "no mask, dropout checkpoints only")
     ev.add_argument("--t", default=None, help="noise level(s), comma list")
     ev.add_argument("--repeats", type=int, default=None, help="repetitions for mode=multi")
     ev.add_argument("--ode-steps", type=int, default=None)
@@ -1227,6 +1329,10 @@ def build_parser() -> argparse.ArgumentParser:
                          "plus their aggregates; --repeats noise draws)")
     ev.add_argument("--fm-t", default=None, metavar="T1,T2,..",
                     help="noise levels of the density scores (score fm); default: --t")
+    ev.add_argument("--drop-unit", choices=["element", "token"], default=None,
+                    help="mask unit of the test-time dropout (dropout checkpoints only; "
+                         "default: the checkpoint's noise.drop_unit). When given it is "
+                         "recorded in the drop_unit column of the result rows")
     ev.add_argument("--blur-sweep", default=None, metavar="S1,S2,..",
                     help="score every map at each of these blur sigmas (one row each)")
     ev.add_argument("--save-maps", default=None, metavar="DIR",
@@ -1243,7 +1349,10 @@ def build_parser() -> argparse.ArgumentParser:
     kn.add_argument("--mvtec-root",
                     default="/home/maometus/Documents/datasets/mvtec_anomaly_detection")
     kn.add_argument("--out", default=str(HERE / "results_dit_iad"),
-                    help="results go to <out>/knn_frozen/")
+                    help="results go to <out>/knn_frozen/ (<out>/knn_unified/ with --unified)")
+    kn.add_argument("--unified", action="store_true",
+                    help="one bank of all --categories' train tokens instead of one per "
+                         "category (multi-class setting)")
     kn.add_argument("--categories", nargs="+", default=["all"])
     kn.add_argument("--blur-sigma", type=float, default=4.0)
     kn.add_argument("--save-maps", default=None, metavar="DIR")

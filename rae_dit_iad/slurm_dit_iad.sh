@@ -23,6 +23,8 @@
 #   sbatch slurm_dit_iad.sh                           # PLAN=ad2: MVTec AD 2, J5 J5_grid32 kNN
 #   PLAN=closing sbatch slurm_dit_iad.sh              # closing test: generative A + from-scratch controls
 #   PLAN=confirm sbatch slurm_dit_iad.sh              # closing-test confirmation: A_scratch seeds 1-2, A_pretrained_lr1e4
+#   PLAN=multiclass sbatch slurm_dit_iad.sh           # unified (one model, 15 categories): joint A, J5 + unified kNN
+#   PLAN=dropflow sbatch slurm_dit_iad.sh             # dropout flow (A_dropflow_scratch), 5 categories x seeds 0, 1
 #   PLAN=stab sbatch slurm_dit_iad.sh                 # spike guard / lr 1e-5 on the diverged runs
 #   PLAN=full15 sbatch slurm_dit_iad.sh               # J5_grid32_guard + kNN, 15 MVTec AD cats
 #   SEEDS="1 2" PLAN=full15 sbatch slurm_dit_iad.sh   # the same at seeds 1 and 2 (no kNN)
@@ -103,6 +105,26 @@ export STEPS=${STEPS:-""}                        # empty = config default (4000)
 #               otherwise the ImageNet init hurts. Results join results_dit_iad_closing/
 #               (seed dirs), checkpoints in CKPT_ROOT/../rae_dit_iad_closing. Expected run
 #               time: about 20 h (three 15-category runs on 4 GPUs).
+#   PLAN=multiclass  the multi-class (unified) setting on all 15 MVTec AD categories: ONE
+#               label-free model per run on the pooled train images (scope: joint, the DiT
+#               always gets the null class), evaluated per category from joint_best.pt.
+#               GPU 0: A_scratch_joint seed 0 (60000 steps); GPU 1: seed 1; GPU 2:
+#               A_scratch_joint_long (100000 steps); GPU 3: the unified kNN (one bank of all
+#               15 categories' train tokens; adds how often a token's neighbour is of another
+#               category), then J5_scratch_joint (60000 steps). A queues are evaluated as in
+#               PLAN=confirm, the J5 queue as J5_scratch_lr1e4 of PLAN=closing. Results in
+#               results_dit_iad_multiclass/seed*/ (joint layout), checkpoints in
+#               CKPT_ROOT/../rae_dit_iad_multiclass.
+#   PLAN=dropflow  the dropout-flow pilot: A_dropflow_scratch (Dinomaly's noisy-bottleneck
+#               dropout as a forward process, z_t = m * z_0 with m ~ Bernoulli(1 - t), the DiT
+#               predicting the clean latent; G-scratch with only the corruption changed) on
+#               carpet, grid, hazelnut, screw, transistor at seeds 0 and 1, one DiT per
+#               category (10 runs, 3 / 3 / 2 / 2 per GPU). Scored with latent_cos at
+#               single, multi and clean (no mask: the Dinomaly-like readout), t = 0.2, 0.5,
+#               0.7, 0.9, blur sweep; every checkpoint is evaluated once per mask unit
+#               (DROP_UNITS="element token"; the token pass adds single and multi rows with
+#               whole-token masks). Results in results_dit_iad_dropflow/, checkpoints in
+#               CKPT_ROOT/../rae_dit_iad_dropflow.
 #   PLAN=stab   training stability on the two runs that diverged around step 750: AD 2
 #               fruit_jelly (J5_grid32, job 184312) and MVTec transistor (DR_draem, job
 #               184325). Arms: J5_grid32_guard and DR_draem_guard (loss-spike guard:
@@ -214,6 +236,18 @@ case "$PLAN" in
               export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_closing}
               CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
               export KEEP_RESULTS=1 ;;
+  multiclass) # run_dit_iad.sh trains a scope: joint config once on all CATS and evaluates
+              # every category from joint_best.pt; the queue entries carry no :CATS
+              QUEUES=("A_scratch_joint@0" "A_scratch_joint@1" "A_scratch_joint_long@0"
+                      "knn_unified J5_scratch_joint@0")
+              AENV="SCORES=$CONFIRM_SCORES MODES=$CONFIRM_MODES T_VALUES=$CONFIRM_T"
+              AENV="$AENV FM_T=$CONFIRM_FM_T REPEATS=$CONFIRM_REPEATS BLUR_SWEEP=$CONFIRM_BLURS"
+              RESENV="SCORES=$CLOSING_RES_SCORES BLUR_SWEEP=$CLOSING_BLURS"
+              QENV=("$AENV" "$AENV" "$AENV" "$RESENV")
+              export OUT=${OUT_MULTICLASS:-$HERE/results_dit_iad_multiclass}
+              export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_multiclass}
+              CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
+              export KEEP_RESULTS=1 ;;
   stab)       QUEUES=("J5_grid32_guard:fruit_jelly" "J5_grid32_lr1e5:fruit_jelly"
                       "DR_draem_guard:transistor" "J5_grid32_lr1e5:transistor,cable")
               AD2ENV="MVTEC_ROOT=$AD2_ROOT OUT=${OUT_AD2:-$HERE/results_dit_iad_ad2}"
@@ -274,6 +308,16 @@ case "$PLAN" in
               CATS="carpet screw bottle cable capsule grid hazelnut leather metal_nut pill tile toothbrush transistor wood zipper"
               export KEEP_RESULTS=1 ;;
   seeds)      QUEUES=("J5@1" "J5@2" "K5@1" "K5@2") ;;
+  dropflow)   QUEUES=("A_dropflow_scratch@0:carpet,grid,hazelnut"
+                      "A_dropflow_scratch@0:screw,transistor A_dropflow_scratch@1:carpet"
+                      "A_dropflow_scratch@1:grid,hazelnut"
+                      "A_dropflow_scratch@1:screw,transistor")
+              export SCORES=latent_cos MODES=single,multi,clean T_VALUES=0.2,0.5,0.7,0.9
+              export REPEATS=4 BLUR_SWEEP=0,2,4,8 DROP_UNITS="element token"
+              export OUT=${OUT_DROPFLOW:-$HERE/results_dit_iad_dropflow}
+              export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_dropflow}
+              CATS="carpet grid hazelnut screw transistor"
+              export KEEP_RESULTS=1 ;;
   samelr)     QUEUES=("A@2" "J" "J3" "K5") ;;
   retry)      QUEUES=("A@0 J4" "A@1 J5" "K J2" "K2") ;;
   all)        QUEUES=("A J B C D"
@@ -283,7 +327,7 @@ case "$PLAN" in
   structured) QUEUES=("J3 A" "J4 J2" "J5" "K5") ;;
   next)       QUEUES=("J2" "K2" "A@1" "A@2") ;;
   matrix)     QUEUES=("A B noise_sigma005" "C D noise_sigma02" "E F noise_mask_all" "G J K") ;;
-  *) echo "unknown PLAN '$PLAN' (ad2 | closing | confirm | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
+  *) echo "unknown PLAN '$PLAN' (ad2 | closing | confirm | multiclass | dropflow | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
 esac
 
 # ---- conda env: use it if complete, otherwise create / complete it -----------

@@ -34,7 +34,11 @@ SEEDS=${SEEDS:-"0"}
 # per_category (default): one DiT per category, the standard one-class MVTec setting;
 # joint: one model for all categories (multi-class setting; jobs 152776 / 153649).
 # per_category results go to $OUT/per_category/seed<S>/, joint ones to $OUT/seed<S>/.
+# An experiment whose config says scope: joint (A_scratch_joint, ...) is trained once on all
+# CATS and evaluated per category from joint_best.pt, unless SCOPE is set explicitly.
+SCOPE_SET=${SCOPE+set}
 SCOPE=${SCOPE:-per_category}
+SCOPE_ENV=$SCOPE
 # Heavy files (checkpoints) live outside the repo, mirroring the results layout:
 #   results:     $OUT/[per_category/]seed<S>/<exp_id>/   (CSVs, reports, logs, viz)
 #   checkpoints: $CKPT_ROOT/[per_category/]seed<S>/<exp_id>/
@@ -75,6 +79,7 @@ SCORES=${SCORES:-"pixel latent_cos disc"}  # each arm scored with each: pixel | 
 # MODES x T_VALUES setting from shared passes; fm adds the density scores (flow-matching
 # error of the fine-tuned DiT, and minus the released DiT's) at the FM_T noise levels.
 BLUR_SWEEP=${BLUR_SWEEP:-""}      # e.g. "0,2,4,8": one row per blur sigma
+DROP_UNITS=${DROP_UNITS:-""}      # dropout arm: "element token" evals every checkpoint once per mask unit
 FM_T=${FM_T:-""}                  # noise levels of score fm (empty = T_VALUES), REPEATS draws each
 
 # letter -> config file
@@ -128,19 +133,23 @@ echo "memory preset: MEM=$MEM (grad_checkpoint=$([ "$MEM" = low ] && echo on || 
 mkdir -p "$OUT"
 
 for exp in $EXPT; do
-  if [ "$exp" = knn ]; then
+  if [ "$exp" = knn ] || [ "$exp" = knn_unified ]; then
     # frozen-token kNN control: no training, no seeds; results in $OUT/<scope>/knn/knn_frozen/
+    # (knn_unified: one bank of all CATS, results in .../knn/knn_unified/)
     if [ "$SCOPE" = joint ]; then KD="$OUT/knn"; else KD="$OUT/$SCOPE/knn"; fi
     mkdir -p "$KD"
     echo "=== knn control cats=$CATS ==="
     # shellcheck disable=SC2086
     python "$HERE/rae_dit_iad.py" knn --config "$(config_for J5)" --rae-root "$RAE_ROOT" \
       --mvtec-root "$MVTEC_ROOT" --out "$KD" --categories $CATS \
+      $([ "$exp" = knn_unified ] && echo --unified) \
       2>&1 | tee -a "$KD/knn.log"
     continue
   fi
   CFG=$(config_for "$exp")
   [ -f "$CFG" ] || { echo "unknown experiment '$exp' (no $CFG)"; exit 1; }
+  SCOPE=$SCOPE_ENV
+  if [ -z "$SCOPE_SET" ] && grep -q "^scope: *joint" "$CFG"; then SCOPE=joint; fi
   for SEED in $SEEDS; do
     # one directory per seed: checkpoints/config of different seeds never collide
     if [ "$SCOPE" = joint ]; then REL="seed${SEED}"; else REL="$SCOPE/seed${SEED}"; fi
@@ -188,16 +197,21 @@ for exp in $EXPT; do
       if [ -z "$T_USER" ] && grep -q "^  corruption: simplenet" "$CFG"; then
         T_ARG=""; T_SHOW="trained sigma"
       fi
+      # one eval per drop unit (dropout arm), all on the one checkpoint trained above;
+      # without DROP_UNITS a single eval and no --drop-unit
+      for DU in ${DROP_UNITS:-_}; do
+      DU_ARG=""; [ "$DU" = _ ] || DU_ARG="--drop-unit $DU"
       for SC in $SCORES; do
-        echo "=== eval exp=$exp seed=$SEED (mode=$MODES t=$T_SHOW score=$SC) ==="
+        echo "=== eval exp=$exp seed=$SEED (mode=$MODES t=$T_SHOW score=$SC${DU_ARG:+ $DU_ARG}) ==="
         # shellcheck disable=SC2086
         python "$HERE/rae_dit_iad.py" eval \
           --config "$CFG" --rae-root "$RAE_ROOT" --mvtec-root "$MVTEC_ROOT" \
           --out "$RUN_DIR" --ckpt-dir "$CK_DIR" --categories $PCATS --seed "$SEED" \
           --mode "$MODES" $T_ARG --score "$SC" --repeats "$REPEATS" \
           --ode-steps "$ODE_STEPS" --batch-size "$EVAL_BATCH" --viz "$VIZ" \
-          ${BLUR_SWEEP:+--blur-sweep "$BLUR_SWEEP"} ${FM_T:+--fm-t "$FM_T"} \
+          ${BLUR_SWEEP:+--blur-sweep "$BLUR_SWEEP"} ${FM_T:+--fm-t "$FM_T"} $DU_ARG \
           2>&1 | tee -a "$RUN_DIR/eval_${exp}.log"
+      done
       done
     fi
 

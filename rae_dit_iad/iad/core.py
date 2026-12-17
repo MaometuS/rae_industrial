@@ -18,6 +18,11 @@ All equations are derived from the official RAE implementation
 
   At ``v = v*`` both are algebraically exact (unit-tested in ``tests/test_iad.py``).
 
+*Dropout flow* (``corruption: dropout``, the absorbing-state / cold-diffusion analogue of
+the flow path): ``z_t = m * z_0`` with ``m ~ Bernoulli(1 - t)`` and no ``1/(1-t)`` rescale,
+``t = 0`` the data and ``t = 1`` the all-zero latent.  The DiT predicts the clean latent
+directly (x0-prediction), so ``z_hat`` is its output and the loss is the plain MSE.
+
 An optional *additive* corruption ``z_t = z_0 + sigma * eps`` is provided for
 noise ablations; its conditioning time is the flow-equivalent noise fraction
 ``t_cond = sigma / (1 + sigma)`` (see README "Known limitations").
@@ -50,6 +55,8 @@ import torch.nn.functional as F
 
 # Time-distribution names accepted in configs.
 TIME_DISTS = ("logit-normal_0_1", "uniform", "range", "fixed")
+# mask granularity of ``corruption: dropout``
+DROP_UNITS = ("element", "token")
 
 
 def time_dist_shift_from_misc(misc: Dict[str, Any]) -> float:
@@ -118,6 +125,7 @@ def corrupt_latent(
     eps: torch.Tensor,
     t: torch.Tensor,
     mode: str = "flow",
+    drop_unit: str = "element",
 ) -> torch.Tensor:
     """Corrupt the clean latent.
 
@@ -125,22 +133,52 @@ def corrupt_latent(
         ``z_t = (1 - t) * z0 + t * eps``
     ``additive`` (noise ablation only):
         ``z_t = z0 + t * eps`` where ``t`` is the raw sigma ``sigma``.
+    ``dropout``:
+        ``z_t = m * z0``, ``m ~ Bernoulli(1 - t)``, no rescale.  ``eps`` is here a
+        U[0, 1) draw (the mask source, same shape as ``z0``): kept where ``eps >= t``,
+        which makes t = 0 keep everything and t = 1 nothing.  ``drop_unit='token'``
+        drops whole tokens: the mask is read off channel 0, shared across channels.
     """
     tb = t.view(-1, *([1] * (z0.dim() - 1)))
     if mode == "flow":
         return (1.0 - tb) * z0 + tb * eps
     if mode == "additive":
         return z0 + tb * eps
-    raise ValueError(f"Unknown corruption mode '{mode}'; expected 'flow' or 'additive'")
+    if mode == "dropout":
+        if drop_unit not in DROP_UNITS:
+            raise ValueError(f"Unknown drop_unit '{drop_unit}'; expected one of {DROP_UNITS}")
+        u = eps[:, :1] if drop_unit == "token" else eps
+        return (u >= tb).to(z0.dtype) * z0
+    raise ValueError(f"Unknown corruption mode '{mode}'; expected 'flow', 'additive' "
+                     "or 'dropout'")
+
+
+def sample_dropout_time(
+    noise_cfg: Dict[str, Any],
+    z0: torch.Tensor,
+    generator: Optional[torch.Generator] = None,
+) -> torch.Tensor:
+    """Per-sample ``t`` for ``corruption: dropout``.
+
+    Drawn here, not by the official transport: its ``uniform`` applies the
+    ``time_dist_shift`` warp, and the keep probability ``1 - t`` should be uniform.
+    """
+    kind = str(noise_cfg.get("time_dist", "uniform"))
+    if kind == "uniform":
+        return torch.rand((z0.shape[0],), device=z0.device, dtype=z0.dtype, generator=generator)
+    if kind in ("range", "fixed"):
+        return sample_time(noise_cfg, None, z0, generator)[0]
+    raise ValueError(f"corruption='dropout' needs noise.time_dist 'uniform' (or range/fixed), "
+                     f"got '{kind}'")
 
 
 def conditioning_time(t: torch.Tensor, corruption: str) -> torch.Tensor:
     """Time actually fed to the DiT for a given corruption mode.
 
-    ``flow``: the path time itself.  ``additive``: the flow-equivalent noise
-    fraction ``sigma / (1 + sigma)`` (so ``h`` below stays meaningful).
+    ``flow`` / ``dropout``: the path time itself.  ``additive``: the flow-equivalent
+    noise fraction ``sigma / (1 + sigma)`` (so ``h`` below stays meaningful).
     """
-    if corruption == "flow":
+    if corruption in ("flow", "dropout"):
         return t
     if corruption in ("additive", "simplenet"):
         return t / (1.0 + t)
@@ -161,7 +199,11 @@ def prediction_to_clean_latent(
 
     ``additive``: same formula with the flow-equivalent conditioning time;
     exactness is not claimed — this mode exists for noise ablations.
+
+    ``dropout``: the DiT already outputs the clean latent (x0-prediction).
     """
+    if corruption == "dropout":
+        return velocity
     tc = conditioning_time(t, corruption).view(-1, *([1] * (zt.dim() - 1)))
     return zt - tc * velocity
 
@@ -746,6 +788,22 @@ def compute_losses(
                 raise ValueError("discriminator.pixel needs image-space anomalies: "
                                  "noise.kind dtd, or mix with dtd in noise.kinds")
             aux = {}
+
+    if corruption == "dropout":
+        # x0-prediction on the dropout path: the DiT output is z_hat, graded by the
+        # plain MSE (reported as `fm` so best_metric: fm and validation work unchanged)
+        if loss_type != "flow_matching":
+            raise ValueError("corruption='dropout' needs loss='flow_matching' "
+                             "(its x0-prediction MSE)")
+        t = sample_dropout_time(noise_cfg, z0, generator)
+        u = torch.rand(z0.shape, device=z0.device, dtype=z0.dtype, generator=generator)
+        zt = corrupt_latent(z0, u, t, mode="dropout",
+                            drop_unit=str(noise_cfg.get("drop_unit", "element")))
+        out = dit(zt, conditioning_time(t, corruption), y=y)
+        zhat = prediction_to_clean_latent(zt, out, t, corruption=corruption)
+        loss = mean_flat((zhat - z0) ** 2).mean()
+        terms["fm"] = terms["total"] = float(loss.detach())
+        return loss, terms, zt, zhat
 
     if loss_type == "flow_matching":
         # Untouched official objective; it draws its own (t, eps) internally.

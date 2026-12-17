@@ -613,6 +613,12 @@ def train(
     lambda_fm = float(exp.get("lambda_fm", 0.0))
     if loss_type == "hybrid" and corruption != "flow":
         raise ValueError("hybrid loss requires corruption='flow'")
+    if corruption == "dropout":
+        if loss_type != "flow_matching":
+            raise ValueError("corruption='dropout' needs loss='flow_matching' "
+                             "(the x0-prediction MSE; best_metric 'fm' reads it)")
+        if cfg["noise"].get("drop_unit", "element") not in core.DROP_UNITS:
+            raise ValueError(f"noise.drop_unit must be one of {core.DROP_UNITS}")
     if corruption == "simplenet":
         if loss_type not in ("image_l1", "latent", "draem"):
             raise ValueError("corruption='simplenet' needs loss='image_l1', 'latent' or 'draem' "
