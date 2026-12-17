@@ -1,0 +1,94 @@
+conda env 'rae' ready
+RAE weights ready under /home/rakhimov/rae_industrial/rae_dit_iad/../rae_fidelity/RAE/models
+checkpoints: /po1/rakhimov/training/rae_dit_iad_closing (KEEP_CKPT=0: deleted after each evaluation)
+DTD ready under /po1/rakhimov/training/dtd: 5640 images
+job 214507 on yagi38.vision.is.tohoku.ac.jp  env=rae  out=/home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing  seeds=0  cats=bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper
+index, name, memory.total [MiB]
+0, NVIDIA RTX A6000, 49140 MiB
+1, NVIDIA RTX A6000, 49140 MiB
+2, NVIDIA RTX A6000, 49140 MiB
+3, NVIDIA RTX A6000, 49140 MiB
+........................................................................ [ 87%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+tests/test_iad.py::test_a_shapes
+  /home/rakhimov/rae_industrial/rae_dit_iad/tests/test_iad.py:163: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+    assert total.ndim == 0 and math.isfinite(float(total))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+82 passed, 1 warning in 13.18s
+worker 0 -> GPU 0: A_guard:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut A_scratch_lr1e4:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/logs/gpu0_214507.log)
+worker 1 -> GPU 1: A_guard:pill,screw,tile,toothbrush,transistor,wood,zipper A_scratch_lr1e4:pill,screw,tile,toothbrush,transistor,wood,zipper  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/logs/gpu1_214507.log)
+worker 2 -> GPU 2: J5_scratch:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut J5_scratch_lr1e4:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/logs/gpu2_214507.log)
+worker 3 -> GPU 3: J5_scratch:pill,screw,tile,toothbrush,transistor,wood,zipper J5_scratch_lr1e4:pill,screw,tile,toothbrush,transistor,wood,zipper  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/logs/gpu3_214507.log)
+=== summary ===
+[iad/bottle] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.0845170944929123
+[iad/cable] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.20459873974323273
+[iad/capsule] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1287163659930229
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.19335431456565857
+[iad/grid] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.16427404806017876
+[iad/hazelnut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.17511831670999528
+[iad/leather] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.18929728046059607
+[iad/metal_nut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.14457419291138648
+[gpu 0] done  A_guard:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut 11:14:27
+[iad/bottle] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.09374524429440498
+[iad/cable] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.24018273800611495
+[iad/capsule] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1265436477959156
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.20776651203632354
+[iad/grid] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.17108302265405656
+[iad/hazelnut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.20864880681037903
+[iad/leather] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.19890756532549858
+[iad/metal_nut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.15403181910514832
+[gpu 0] done  A_scratch_lr1e4:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut 00:58:08
+[iad/pill] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.17330000475049018
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.11232780814170837
+[iad/tile] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.2185554638504982
+[iad/toothbrush] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.14962373897433281
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.18081145808100701
+[iad/wood] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.24753021597862243
+[iad/zipper] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.13988282158970833
+[gpu 1] done  A_guard:pill,screw,tile,toothbrush,transistor,wood,zipper 09:30:07
+[iad/pill] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1795172616839409
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1289912849664688
+[iad/tile] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.24136507213115693
+[iad/toothbrush] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.17515712678432466
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.1935217171907425
+[iad/wood] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.29529455602169036
+[iad/zipper] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.15587655007839202
+[gpu 1] done  A_scratch_lr1e4:pill,screw,tile,toothbrush,transistor,wood,zipper 22:05:16
+[iad/bottle] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.031714657740667465
+[iad/cable] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.06037511182948947
+[iad/capsule] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.0460753008723259
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.05723215425387025
+[iad/grid] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.057660152204334736
+[iad/hazelnut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.05668019480071962
+[iad/leather] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.06498954049311578
+[iad/metal_nut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04516213275492191
+[gpu 2] done  J5_scratch:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut 09:31:02
+[iad/bottle] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.022249023313634098
+[iad/cable] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04962491961196065
+[iad/capsule] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.03529010443016887
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.048281546542420985
+[iad/grid] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04658054537139833
+[iad/hazelnut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04582980473060161
+[iad/leather] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.056482012616470456
+[iad/metal_nut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.03322392851114273
+[gpu 2] done  J5_scratch_lr1e4:bottle,cable,capsule,carpet,grid,hazelnut,leather,metal_nut 22:00:13
+[iad/pill] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.06051916228607297
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04113321960903704
+[iad/tile] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.07178372293710708
+[iad/toothbrush] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.05112520498223603
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.050167272333055735
+[iad/wood] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.08382812323980034
+[iad/zipper] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.050851880386471746
+[gpu 3] done  J5_scratch:pill,screw,tile,toothbrush,transistor,wood,zipper 07:53:54
+[iad/pill] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04929264339152724
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.030904243933036923
+[iad/tile] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.061277208686806264
+[iad/toothbrush] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04333948472049087
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.039066292648203674
+[iad/wood] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.0748317753430456
+[iad/zipper] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.04007247372064739
+[gpu 3] done  J5_scratch_lr1e4:pill,screw,tile,toothbrush,transistor,wood,zipper 19:06:49
+reports: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/per_category/seed*/<exp_id>/report.md (joint: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_closing/seed*/)
