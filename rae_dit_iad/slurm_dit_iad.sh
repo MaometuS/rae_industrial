@@ -25,6 +25,7 @@
 #   PLAN=confirm sbatch slurm_dit_iad.sh              # closing-test confirmation: A_scratch seeds 1-2, A_pretrained_lr1e4
 #   PLAN=multiclass sbatch slurm_dit_iad.sh           # unified (one model, 15 categories): joint A, J5 + unified kNN
 #   PLAN=dropflow sbatch slurm_dit_iad.sh             # dropout flow (A_dropflow_scratch), 5 categories x seeds 0, 1
+#   PLAN=mcrerun sbatch slurm_dit_iad.sh              # rerun of the runs jobs 232898 / 232899 lost to a full disk
 #   PLAN=stab sbatch slurm_dit_iad.sh                 # spike guard / lr 1e-5 on the diverged runs
 #   PLAN=full15 sbatch slurm_dit_iad.sh               # J5_grid32_guard + kNN, 15 MVTec AD cats
 #   SEEDS="1 2" PLAN=full15 sbatch slurm_dit_iad.sh   # the same at seeds 1 and 2 (no kNN)
@@ -125,6 +126,17 @@ export STEPS=${STEPS:-""}                        # empty = config default (4000)
 #               (DROP_UNITS="element token"; the token pass adds single and multi rows with
 #               whole-token masks). Results in results_dit_iad_dropflow/, checkpoints in
 #               CKPT_ROOT/../rae_dit_iad_dropflow.
+#   PLAN=mcrerun  rerun of what the disk-full failures of jobs 232898 (PLAN=multiclass) and
+#               232899 (PLAN=dropflow) lost: /po1 filled up while writing ~9 GB joint
+#               checkpoints (one slim checkpoint was even written truncated, without an error).
+#               GPU 0: A_scratch_joint seed 0; GPU 1: seed 1; GPU 2: A_scratch_joint_long;
+#               GPU 3: the 4 missing A_dropflow_scratch runs (seed 0 on carpet, grid, hazelnut,
+#               seed 1 on transistor). The recipe is unchanged; the joint configs now keep only
+#               the eval-only best checkpoint (not resumable) and every checkpoint write is
+#               verified. A_scratch_joint_long (100000 steps) is reported "not obtained" if it
+#               hits the time limit. A queues are evaluated as in PLAN=multiclass, GPU 3 as in
+#               PLAN=dropflow; results join results_dit_iad_multiclass/ and, for GPU 3,
+#               results_dit_iad_dropflow/ (per-queue QENV).
 #   PLAN=stab   training stability on the two runs that diverged around step 750: AD 2
 #               fruit_jelly (J5_grid32, job 184312) and MVTec transistor (DR_draem, job
 #               184325). Arms: J5_grid32_guard and DR_draem_guard (loss-spike guard:
@@ -259,6 +271,22 @@ case "$PLAN" in
               export OUT=${OUT_LOC:-$HERE/results_dit_iad_loc}
               CATS="transistor cable"
               export KEEP_RESULTS=1 ;;
+  mcrerun)    # PLAN=multiclass's A queues + the 4 missing PLAN=dropflow runs. The plan-level OUT /
+              # CKPT_ROOT are the multiclass ones; GPU 3 overrides them (and its eval settings) per
+              # worker. FM_T is not set anywhere (the dropflow eval has no fm score, empty = skipped).
+              QUEUES=("A_scratch_joint@0" "A_scratch_joint@1" "A_scratch_joint_long@0"
+                      "A_dropflow_scratch@0:carpet,grid,hazelnut A_dropflow_scratch@1:transistor")
+              AENV="SCORES=$CONFIRM_SCORES MODES=$CONFIRM_MODES T_VALUES=$CONFIRM_T"
+              AENV="$AENV FM_T=$CONFIRM_FM_T REPEATS=$CONFIRM_REPEATS BLUR_SWEEP=$CONFIRM_BLURS"
+              DFENV="SCORES=latent_cos MODES=single,multi,clean T_VALUES=0.2,0.5,0.7,0.9"
+              DFENV="$DFENV REPEATS=4 BLUR_SWEEP=0,2,4,8 DROP_UNITS=element,token"
+              DFENV="$DFENV OUT=${OUT_DROPFLOW:-$HERE/results_dit_iad_dropflow}"
+              DFENV="$DFENV CKPT_ROOT=${CKPT_ROOT_DROPFLOW:-/po1/rakhimov/training/rae_dit_iad_dropflow}"
+              QENV=("$AENV" "$AENV" "$AENV" "$DFENV")
+              export OUT=${OUT_MULTICLASS:-$HERE/results_dit_iad_multiclass}
+              export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_multiclass}
+              CATS="bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper"
+              export KEEP_RESULTS=1 ;;
   full15)     ARM=${FULL15_ARM:-J5_grid32_guard}
               KNN=""; [[ " $SEEDS " == *" 0 "* ]] && KNN=" knn"  # kNN has no seed
               QUEUES=("$ARM:bottle,cable,capsule,carpet" "$ARM:grid,hazelnut,leather,metal_nut"
@@ -313,7 +341,7 @@ case "$PLAN" in
                       "A_dropflow_scratch@1:grid,hazelnut"
                       "A_dropflow_scratch@1:screw,transistor")
               export SCORES=latent_cos MODES=single,multi,clean T_VALUES=0.2,0.5,0.7,0.9
-              export REPEATS=4 BLUR_SWEEP=0,2,4,8 DROP_UNITS="element token"
+              export REPEATS=4 BLUR_SWEEP=0,2,4,8 DROP_UNITS=element,token
               export OUT=${OUT_DROPFLOW:-$HERE/results_dit_iad_dropflow}
               export CKPT_ROOT=${CKPT_ROOT:-/po1/rakhimov/training/rae_dit_iad_dropflow}
               CATS="carpet grid hazelnut screw transistor"
@@ -327,7 +355,7 @@ case "$PLAN" in
   structured) QUEUES=("J3 A" "J4 J2" "J5" "K5") ;;
   next)       QUEUES=("J2" "K2" "A@1" "A@2") ;;
   matrix)     QUEUES=("A B noise_sigma005" "C D noise_sigma02" "E F noise_mask_all" "G J K") ;;
-  *) echo "unknown PLAN '$PLAN' (ad2 | closing | confirm | multiclass | dropflow | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
+  *) echo "unknown PLAN '$PLAN' (ad2 | closing | confirm | multiclass | mcrerun | dropflow | stab | full15 | draem | draemdec | locpx | loc | loco | full | seeds | samelr | retry | all | structured | next | matrix)"; exit 1 ;;
 esac
 
 # ---- conda env: use it if complete, otherwise create / complete it -----------
@@ -482,6 +510,25 @@ mkdir -p "$CKPT_ROOT" && [ -w "$CKPT_ROOT" ] \
   || { echo "cannot write checkpoints to $CKPT_ROOT (set CKPT_ROOT)"; exit 1; }
 echo "checkpoints: $CKPT_ROOT (KEEP_CKPT=$KEEP_CKPT: $([ "$KEEP_CKPT" = 0 ] \
   && echo 'deleted after each evaluation' || echo kept))"
+
+# A full disk can truncate a checkpoint silently, hours into a run: refuse to start without room
+# for the biggest checkpoint writes. Per-worker QENV entries may set their own CKPT_ROOT.
+MIN_FREE_GB=${MIN_FREE_GB:-60}
+ROOTS=("$CKPT_ROOT")
+for q in "${QENV[@]:-}"; do
+  for kv in $q; do
+    [[ "$kv" == CKPT_ROOT=* && " ${ROOTS[*]} " != *" ${kv#CKPT_ROOT=} "* ]] && ROOTS+=("${kv#CKPT_ROOT=}")
+  done
+done
+for r in "${ROOTS[@]}"; do
+  mkdir -p "$r" || { echo "cannot create checkpoint root $r"; exit 1; }
+  FREE_GB=$(df -Pk "$r" | awk 'NR==2 {printf "%d", $4 / 1048576}')
+  if [ -z "$FREE_GB" ] || [ "$FREE_GB" -lt "$MIN_FREE_GB" ]; then
+    echo "only ${FREE_GB:-?} GB free under $r, need at least $MIN_FREE_GB GB (MIN_FREE_GB); nothing was run"
+    exit 1
+  fi
+  echo "free space under $r: $FREE_GB GB (need $MIN_FREE_GB GB)"
+done
 
 # ---- DTD textures (noise.kind dtd / mix: J4, J5, K5) ------------------------------
 # latent_draem's download folder by default (already there if latent_draem ran).

@@ -79,7 +79,8 @@ SCORES=${SCORES:-"pixel latent_cos disc"}  # each arm scored with each: pixel | 
 # MODES x T_VALUES setting from shared passes; fm adds the density scores (flow-matching
 # error of the fine-tuned DiT, and minus the released DiT's) at the FM_T noise levels.
 BLUR_SWEEP=${BLUR_SWEEP:-""}      # e.g. "0,2,4,8": one row per blur sigma
-DROP_UNITS=${DROP_UNITS:-""}      # dropout arm: "element token" evals every checkpoint once per mask unit
+DROP_UNITS=${DROP_UNITS:-""}      # dropout arm: "element token" or element,token evals every checkpoint once per mask unit
+                                  # (the comma form passes through slurm_dit_iad.sh QENV, whose entries have no spaces)
 FM_T=${FM_T:-""}                  # noise levels of score fm (empty = T_VALUES), REPEATS draws each
 
 # letter -> config file
@@ -199,7 +200,8 @@ for exp in $EXPT; do
       fi
       # one eval per drop unit (dropout arm), all on the one checkpoint trained above;
       # without DROP_UNITS a single eval and no --drop-unit
-      for DU in ${DROP_UNITS:-_}; do
+      DU_LIST=${DROP_UNITS//,/ }
+      for DU in ${DU_LIST:-_}; do
       DU_ARG=""; [ "$DU" = _ ] || DU_ARG="--drop-unit $DU"
       for SC in $SCORES; do
         echo "=== eval exp=$exp seed=$SEED (mode=$MODES t=$T_SHOW score=$SC${DU_ARG:+ $DU_ARG}) ==="

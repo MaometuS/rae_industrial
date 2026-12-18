@@ -29,6 +29,7 @@ import json
 import math
 import random
 import time
+import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -150,6 +151,29 @@ def _load_rng_states(states: Dict[str, Any]) -> None:
     random.setstate(states["python"])
 
 
+def _save_verified(state: Dict[str, Any], path: Path, tmp_suffix: str) -> None:
+    """torch.save to a tmp file, check it is a readable archive, then rename.
+
+    A full disk can truncate the file without any error from torch.save (seen once: it
+    surfaced only at eval as a missing zip central directory), so read the directory back
+    before the file replaces a good checkpoint."""
+    tmp = path.with_suffix(tmp_suffix)
+    try:
+        torch.save(state, tmp)
+        try:
+            with zipfile.ZipFile(tmp) as z:   # reads the central directory at the file's end
+                ok = bool(z.namelist())
+        except zipfile.BadZipFile:
+            ok = False
+        if not ok:
+            raise RuntimeError(f"checkpoint {tmp} is truncated or unreadable "
+                               f"({tmp.stat().st_size} bytes); disk full?")
+    except BaseException:
+        tmp.unlink(missing_ok=True)   # never leave a multi-GB partial file behind
+        raise
+    tmp.replace(path)
+
+
 def save_checkpoint(
     path: Path,
     step: int,
@@ -187,9 +211,7 @@ def save_checkpoint(
         "slim": bool(eval_only),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    torch.save(state, tmp)
-    tmp.replace(path)
+    _save_verified(state, path, path.suffix + ".tmp")
 
 
 def slim_checkpoint(path: Path) -> Tuple[float, float]:
@@ -198,17 +220,14 @@ def slim_checkpoint(path: Path) -> Tuple[float, float]:
     Evaluation never reads them (and they are ~2/3 of an 840M-DiT file); a
     slimmed checkpoint can no longer be resumed.  Returns sizes in GB
     (before, after)."""
-    import os
     path = Path(path)
     before = path.stat().st_size / 1e9
     state = load_checkpoint(path, mmap=True)
     state.pop("optimizer", None)
     state.pop("scheduler", None)
     state["slim"] = True
-    tmp = path.with_suffix(".slim.tmp")
-    torch.save(state, tmp)
+    _save_verified(state, path, ".slim.tmp")
     del state
-    os.replace(tmp, path)
     return before, path.stat().st_size / 1e9
 
 

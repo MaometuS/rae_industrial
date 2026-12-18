@@ -69,6 +69,10 @@ training:
   log_every: 50
   val_every: 2000
   save_every: 2000
+  # Eval-only best checkpoint (EMA, no optimizer) whenever validation improves, no periodic resumable
+  # `last`: a full joint checkpoint is ~9 GB and filled the checkpoint disk. The run is not resumable;
+  # acceptable, since 60k steps take ~21 h.
+  slim_checkpoints: true
   n_val: 20
   use_ema: true
   ema_decay: 0.9995

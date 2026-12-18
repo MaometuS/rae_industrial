@@ -1446,3 +1446,91 @@ PLAN=dropflow sbatch --exclude=yagi39 slurm_dit_iad.sh
 About 5–6 h; GPUs 0 and 1 have three runs each. Results go to `results_dit_iad_dropflow/`.
 Checkpoints go under `/po1/rakhimov/training/rae_dit_iad_dropflow` and are deleted after
 evaluation.
+
+**Jobs 232898 (`PLAN=multiclass`) and 232899 (`PLAN=dropflow`): partial.** The two jobs ran
+at the same time and filled the checkpoint disk (`/po1`). Every failure is a checkpoint
+write. Training was stable everywhere: 0 rollbacks, 0 skipped steps, about 1 s/step. One
+slim checkpoint (dropout flow, seed 1 transistor) was written truncated without an error
+and failed only when loaded at eval.
+
+*Multi-class (interim):*
+* **Unified kNN:** 0.9788 / 0.9556 / 0.8787, against per-category 0.9791 / 0.9557 /
+  0.8788. A test token's nearest neighbour comes from another category 0.0% of the time
+  on good images, and 0.5% on anomalous ones (at most 1.6%, tile). DINOv2 last-layer
+  tokens separate the categories, so a memory bank loses nothing in the unified setting.
+  Criterion (b) becomes: mean AUPRO ≥ 0.889, each seed ≥ 0.884, image AUROC ≥ 0.974.
+  Criterion (a) is unchanged (0.971 / 0.896).
+* **J5 joint (exploratory, seed 0, 60k steps):**
+  * `latent_cos` 0.957 / 0.877 / 0.716, against per-category 0.985 / 0.952 / 0.863;
+  * `fuse_disc` 0.947 / 0.899 / 0.743, against 0.989 / 0.969 / 0.882.
+  * AUPRO drops by 0.14–0.15: the restorer does not transfer to one label-free model at
+    60k steps. It is a different arm and changes nothing in the G-scratch readout.
+* **Joint G-scratch (primary):** no data. All three runs died at step 4000 on the full
+  disk, and their partial logs are discarded. They are rerun with slim checkpoints and the
+  recipe unchanged. The long run is diagnostic: if it hits the time limit it is reported
+  "not obtained", with no shortened rerun.
+
+*Dropout flow (provisional until 10/10): not promoted.* Four runs were lost to the disk
+before any evaluation and are being rerun with the same seeds: seed 0 carpet, grid and
+hazelnut, and seed 1 transistor. Primary readout (`multi`, t = 0.7, element masks,
+blur 4), against G-scratch on the same (category, seed):
+
+| Category, seed | Dropout flow | G-scratch |
+|---|---|---|
+| carpet, 1 | 0.999 / 0.980 / 0.912 | 0.999 / 0.982 / 0.922 |
+| grid, 1 | 1.000 / 0.986 / 0.946 | 1.000 / 0.986 / 0.946 |
+| hazelnut, 1 | 0.985 / 0.993 / 0.948 | 0.988 / 0.993 / 0.952 |
+| screw, 0 | 0.919 / 0.956 / 0.839 | 0.918 / 0.945 / 0.826 |
+| screw, 1 | 0.924 / 0.955 / 0.840 | 0.905 / 0.942 / 0.823 |
+| transistor, 0 | 0.993 / 0.956 / 0.833 | 0.997 / 0.955 / 0.914 |
+| **mean of 6** | **0.970 / 0.971 / 0.886** | **0.968 / 0.967 / 0.897** |
+
+* **Against the bar:** image AUROC matches. AUPRO is −0.011 against a bar of −0.005, and
+  the whole deficit is transistor; without it, 0.897 vs 0.894. To reach the bar, the 4
+  missing runs would need a summed AUPRO gain of +0.015. Their seed-1 counterparts were
+  at −0.014 in total, and transistor seed 0 at −0.081.
+* **Secondary readouts (mean of the same 6 runs, blur 4):**
+
+| Readout | Result |
+|---|---|
+| `clean` (no mask, conditioned at t) | 0.972 / 0.973 / 0.880 at every t ∈ {0.2, 0.5, 0.7, 0.9} |
+| element-mask `multi` | AUPRO 0.880 / 0.883 / 0.886 / 0.887 at the same t |
+| whole-token masks | AUPRO 0.60–0.80, image AUROC about 0.8 |
+
+* **Reading (interpretation, not tested):** the model behaves as a restorer, not a
+  generative process. The time conditioning is ignored, and masking adds only +0.006
+  AUPRO. Element dropout leaves each 768-d token recoverable from its own surviving
+  elements, so context is likely not needed. When context is needed (whole-token masks),
+  it collapses. Expected verdict: Dinomaly's noise does not transfer to last-layer RAE
+  latents.
+
+**`PLAN=mcrerun`: the rerun after the full disk** (recipe unchanged). Old checkpoints were
+cleared from `/po1` (about 185 GB). The discarded step-4000 logs of the three dead joint
+runs are in `results_dit_iad_multiclass/discarded_job232898/`.
+
+| GPU | Run |
+|---|---|
+| 0 | `A_scratch_joint` seed 0 |
+| 1 | `A_scratch_joint` seed 1 |
+| 2 | `A_scratch_joint_long` seed 0 |
+| 3 | The 4 missing `A_dropflow_scratch` runs: seed 0 carpet, grid, hazelnut; seed 1 transistor |
+
+GPUs 0–2 use the multiclass evaluation and GPU 3 the dropflow evaluation, with results in
+the same folders as before.
+
+* **Slim joint checkpoints:** `training.slim_checkpoints: true` saves the best checkpoint
+  without optimizer state (about 3.4 GB instead of 9 GB) and keeps no resumable `last`.
+  60k steps take about 21 h, so no resume is needed. If the 100k run hits the time limit,
+  it is reported "not obtained", with no shortened rerun.
+* **Checked writes:** every checkpoint is read back (its zip directory) before it replaces
+  the previous one, and a failed write removes its tmp file.
+* **Free-space check:** the job refuses to start with less than `MIN_FREE_GB` (60) free
+  under any checkpoint root. Peak use is about 25 GB.
+* Run nothing else on `/po1` at the same time.
+
+```bash
+PLAN=mcrerun sbatch --exclude=yagi39 slurm_dit_iad.sh
+```
+
+About 35 h plus evaluation (the 100k run); the joint runs at 60k about 21 h plus
+evaluation; GPU 3 about 6 h.

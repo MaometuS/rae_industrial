@@ -2249,6 +2249,8 @@ def test_joint_configs_differ_from_their_bases_only_in_the_intended_keys():
         t, s = b["training"], b["training"]["scheduler"]
         assert (t["steps"], s["decay_end_steps"], s["warmup_steps"]) == (steps, steps, 2000)
         assert (t["val_every"], t["save_every"]) == (2000, 2000) and s["warmup_from_zero"] is True
+        # joint checkpoints are ~9 GB: eval-only best, no resumable `last` (they filled the disk)
+        assert b["training"].pop("slim_checkpoints") is True
         b["experiment"]["id"], b["scope"] = a["experiment"]["id"], a["scope"]
         a["training"].update(steps=steps, val_every=2000, save_every=2000)
         a["training"]["scheduler"].update(decay_end_steps=steps, warmup_steps=2000)
@@ -2444,7 +2446,7 @@ def test_plan_dropflow_names_the_arm_categories_and_eval_settings():
     for tok in ("A_dropflow_scratch@0:carpet,grid,hazelnut",
                 "A_dropflow_scratch@0:screw,transistor A_dropflow_scratch@1:carpet",
                 "A_dropflow_scratch@1:grid,hazelnut", "A_dropflow_scratch@1:screw,transistor",
-                'DROP_UNITS="element token"', "SCORES=latent_cos", "MODES=single,multi,clean",
+                "DROP_UNITS=element,token", "SCORES=latent_cos", "MODES=single,multi,clean",
                 "T_VALUES=0.2,0.5,0.7,0.9", "REPEATS=4", "BLUR_SWEEP=0,2,4,8",
                 "OUT_DROPFLOW", "results_dit_iad_dropflow", "rae_dit_iad_dropflow",
                 "KEEP_RESULTS=1", 'CATS="carpet grid hazelnut screw transistor"'):
@@ -2452,5 +2454,52 @@ def test_plan_dropflow_names_the_arm_categories_and_eval_settings():
     assert "FM_T" not in block and block.count("QUEUES=(") == 1
     assert "dropflow |" in sl and "PLAN=dropflow sbatch" in sl
     run = (here / "run_dit_iad.sh").read_text()
-    assert "DROP_UNITS" in run and '--drop-unit $DU' in run
+    assert "DROP_UNITS" in run and '--drop-unit $DU' in run and "${DROP_UNITS//,/ }" in run
     assert (here / "configs" / "A_dropflow_scratch.yaml").exists()
+
+
+def test_plan_mcrerun_reruns_the_joint_a_runs_and_the_missing_dropflow_runs():
+    here = Path(__file__).resolve().parents[1]
+    sl = (here / "slurm_dit_iad.sh").read_text()
+    block = sl[sl.index("  mcrerun)"):sl.index("  full15)     ARM")]
+    for tok in ("A_scratch_joint@0", "A_scratch_joint@1", "A_scratch_joint_long@0",
+                "A_dropflow_scratch@0:carpet,grid,hazelnut A_dropflow_scratch@1:transistor",
+                "OUT_MULTICLASS", "rae_dit_iad_multiclass", "CONFIRM_SCORES", "CONFIRM_FM_T",
+                "SCORES=latent_cos", "MODES=single,multi,clean", "T_VALUES=0.2,0.5,0.7,0.9",
+                "REPEATS=4", "BLUR_SWEEP=0,2,4,8", "DROP_UNITS=element,token",
+                "OUT=${OUT_DROPFLOW", "results_dit_iad_dropflow", "CKPT_ROOT=${CKPT_ROOT_DROPFLOW",
+                "rae_dit_iad_dropflow", "KEEP_RESULTS=1", "QENV=("):
+        assert tok in block
+    assert 'FM_T=$CONFIRM_FM_T' in block and "FM_T=$CONFIRM" not in block.split("DFENV=")[1].split("QENV=")[0]
+    assert block.count("QUEUES=(") == 1 and "mcrerun |" in sl and "PLAN=mcrerun sbatch" in sl
+    assert "MIN_FREE_GB=${MIN_FREE_GB:-60}" in sl and "df -Pk" in sl
+
+
+def test_checkpoint_write_is_verified_and_leaves_no_tmp(tmp_path, monkeypatch):
+    from iad import train as T
+    ok = tmp_path / "ok.pt"
+    T._save_verified({"w": torch.randn(4, 4), "step": 1}, ok, ".pt.tmp")
+    assert T.load_checkpoint(ok)["step"] == 1 and not list(tmp_path.glob("*.tmp"))
+
+    # a write that "succeeds" but is cut short (full disk) must not replace the good file
+    real_save = torch.save
+
+    def truncating_save(obj, f):
+        real_save(obj, f)
+        data = Path(f).read_bytes()
+        Path(f).write_bytes(data[: len(data) // 2])
+
+    monkeypatch.setattr(torch, "save", truncating_save)
+    with pytest.raises(RuntimeError, match="truncated"):
+        T._save_verified({"w": torch.randn(64, 64), "step": 2}, ok, ".pt.tmp")
+    assert T.load_checkpoint(ok)["step"] == 1 and not list(tmp_path.glob("*.tmp"))
+
+    # torch.save itself failing: the partial tmp file is removed too
+    def failing_save(obj, f):
+        Path(f).write_bytes(b"partial")
+        raise RuntimeError("file write failed")
+
+    monkeypatch.setattr(torch, "save", failing_save)
+    with pytest.raises(RuntimeError, match="file write failed"):
+        T._save_verified({"step": 3}, ok, ".pt.tmp")
+    assert not list(tmp_path.glob("*.tmp"))
