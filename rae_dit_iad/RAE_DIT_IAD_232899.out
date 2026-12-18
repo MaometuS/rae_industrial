@@ -1,0 +1,56 @@
+conda env 'rae' ready
+RAE weights ready under /home/rakhimov/rae_industrial/rae_dit_iad/../rae_fidelity/RAE/models
+checkpoints: /po1/rakhimov/training/rae_dit_iad_dropflow (KEEP_CKPT=0: deleted after each evaluation)
+job 232899 on yagi36  env=rae  out=/home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow  seeds=0  cats=carpet grid hazelnut screw transistor
+index, name, memory.total [MiB]
+0, NVIDIA RTX A6000, 49140 MiB
+1, NVIDIA RTX A6000, 49140 MiB
+2, NVIDIA RTX A6000, 49140 MiB
+3, NVIDIA RTX A6000, 49140 MiB
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/test_iad.py::test_a_shapes
+  /home/rakhimov/rae_industrial/rae_dit_iad/tests/test_iad.py:163: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+    assert total.ndim == 0 and math.isfinite(float(total))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 1 warning in 11.40s
+worker 0 -> GPU 0: A_dropflow_scratch@0:carpet,grid,hazelnut  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/logs/gpu0_232899.log)
+worker 1 -> GPU 1: A_dropflow_scratch@0:screw,transistor A_dropflow_scratch@1:carpet  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/logs/gpu1_232899.log)
+worker 2 -> GPU 2: A_dropflow_scratch@1:grid,hazelnut  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/logs/gpu2_232899.log)
+worker 3 -> GPU 3: A_dropflow_scratch@1:screw,transistor  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/logs/gpu3_232899.log)
+=== summary ===
+[gpu 0] FAILED A_dropflow_scratch@0:carpet,grid,hazelnut 12:42:05
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.02997348327189684
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.05184244550764561
+[gpu 1] done  A_dropflow_scratch@0:screw,transistor 15:44:35
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.029918092675507067
+[gpu 1] done  A_dropflow_scratch@1:carpet 17:03:16
+[iad/grid] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.03847432974725962
+[iad/hazelnut] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.03812361415475607
+[gpu 2] done  A_dropflow_scratch@1:grid,hazelnut 15:45:30
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.02164162416011095
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.03876698072999716
+[gpu 3] FAILED A_dropflow_scratch@1:screw,transistor 15:07:29
+=== last lines before each failure ===
+    save_checkpoint(best_path, step, dit, ema, rae, optimizer,
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 191, in save_checkpoint
+    torch.save(state, tmp)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 798, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:664] . unexpected pos 2907650688 vs 2907650616
+[gpu 0] FAILED A_dropflow_scratch@0:carpet,grid,hazelnut 12:42:05
+    state = T.load_checkpoint(ckpt_path, mmap=True)
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 226, in load_checkpoint
+    return torch.load(path, map_location=map_location, weights_only=False)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 1491, in load
+    with _open_zipfile_reader(opened_file) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 771, in __init__
+    super().__init__(torch._C.PyTorchFileReader(name_or_buffer))
+RuntimeError: PytorchStreamReader failed reading zip archive: failed finding central directory
+[gpu 3] FAILED A_dropflow_scratch@1:screw,transistor 15:07:29
+reports: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/<exp_id>/report.md (joint: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/seed*/)

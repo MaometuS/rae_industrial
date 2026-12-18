@@ -1,0 +1,60 @@
+conda env 'rae' ready
+RAE weights ready under /home/rakhimov/rae_industrial/rae_dit_iad/../rae_fidelity/RAE/models
+checkpoints: /po1/rakhimov/training/rae_dit_iad_multiclass (KEEP_CKPT=0: deleted after each evaluation)
+DTD ready under /po1/rakhimov/training/dtd: 5640 images
+job 232898 on yagi35  env=rae  out=/home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass  seeds=0  cats=bottle cable capsule carpet grid hazelnut leather metal_nut pill screw tile toothbrush transistor wood zipper
+index, name, memory.total [MiB]
+0, NVIDIA RTX A6000, 49140 MiB
+1, NVIDIA RTX A6000, 49140 MiB
+2, NVIDIA RTX A6000, 49140 MiB
+3, NVIDIA RTX A6000, 49140 MiB
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/test_iad.py::test_a_shapes
+  /home/rakhimov/rae_industrial/rae_dit_iad/tests/test_iad.py:163: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+    assert total.ndim == 0 and math.isfinite(float(total))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 1 warning in 11.65s
+worker 0 -> GPU 0: A_scratch_joint@0  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/logs/gpu0_232898.log)
+worker 1 -> GPU 1: A_scratch_joint@1  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/logs/gpu1_232898.log)
+worker 2 -> GPU 2: A_scratch_joint_long@0  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/logs/gpu2_232898.log)
+worker 3 -> GPU 3: knn_unified J5_scratch_joint@0  (log: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/logs/gpu3_232898.log)
+=== summary ===
+[gpu 0] FAILED A_scratch_joint@0 21:40:02
+[gpu 1] FAILED A_scratch_joint@1 21:40:48
+[gpu 2] FAILED A_scratch_joint_long@0 21:39:14
+[gpu 3] done  knn_unified 18:22:07
+[iad/joint] done at step 60000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_lat=0.0336301223163385
+[gpu 3] done  J5_scratch_joint@0 15:42:50
+=== last lines before each failure ===
+    save_checkpoint(best_path, step, dit, ema, rae, optimizer,
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 191, in save_checkpoint
+    torch.save(state, tmp)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 798, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:664] . unexpected pos 8957550720 vs 8957550620
+[gpu 0] FAILED A_scratch_joint@0 21:40:02
+    save_checkpoint(last_path, step, dit, ema, rae, optimizer,
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 191, in save_checkpoint
+    torch.save(state, tmp)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 798, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:664] . unexpected pos 9722656960 vs 9722656860
+[gpu 1] FAILED A_scratch_joint@1 21:40:48
+    save_checkpoint(best_path, step, dit, ema, rae, optimizer,
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 191, in save_checkpoint
+    torch.save(state, tmp)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 798, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:664] . unexpected pos 8114502656 vs 8114502552
+[gpu 2] FAILED A_scratch_joint_long@0 21:39:14
+reports: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/per_category/seed*/<exp_id>/report.md (joint: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/seed*/)

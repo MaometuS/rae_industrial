@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "scope": "carpet",
+      "steps": 4000,
+      "best_val": 0.029918092675507067,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt"
+    }
+  ]
+}

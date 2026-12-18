@@ -1,0 +1,133 @@
+[gpu 0] start A_dropflow_scratch@0:carpet,grid,hazelnut 09:55:38
+torch 2.8.0+cu128 NVIDIA RTX A6000
+scope: per_category
+memory preset: MEM=full (grad_checkpoint=off, ema_device=cuda)
+=== train exp=A_dropflow_scratch seed=0 cats=carpet ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/carpet] 260 train / 20 val normal images (cats: carpet)
+[iad/carpet] batch 2 x 4 accumulation = effective 8
+[iad/carpet] encoder offloaded to CPU (latents cached)
+[iad/carpet] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/carpet] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/carpet] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/carpet] step 50/4000 loss_fm=0.9200 loss_total=0.9200 lr_dit=0.0000 (1.01s/step)
+[iad/carpet] step 100/4000 loss_fm=0.3181 loss_total=0.3181 lr_dit=0.0000 (1.14s/step)
+[iad/carpet] step 150/4000 loss_fm=0.1913 loss_total=0.1913 lr_dit=0.0000 (0.96s/step)
+[iad/carpet] step 200/4000 loss_fm=0.1274 loss_total=0.1274 lr_dit=0.0001 (1.15s/step)
+[iad/carpet] step 250/4000 loss_fm=0.0955 loss_total=0.0955 lr_dit=0.0001 (0.88s/step)
+[iad/carpet] step 250 val_fm=0.0949 val_total=0.0949
+[iad/carpet] new best val_fm=0.0949 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 300/4000 loss_fm=0.0823 loss_total=0.0823 lr_dit=0.0001 (9.69s/step)
+[iad/carpet] step 350/4000 loss_fm=0.0769 loss_total=0.0769 lr_dit=0.0001 (0.98s/step)
+[iad/carpet] step 400/4000 loss_fm=0.0730 loss_total=0.0730 lr_dit=0.0001 (1.03s/step)
+[iad/carpet] step 450/4000 loss_fm=0.0671 loss_total=0.0671 lr_dit=0.0001 (0.97s/step)
+[iad/carpet] step 500/4000 loss_fm=0.0594 loss_total=0.0594 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 500 val_fm=0.0612 val_total=0.0612
+[iad/carpet] new best val_fm=0.0612 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 550/4000 loss_fm=0.0608 loss_total=0.0608 lr_dit=0.0001 (10.59s/step)
+[iad/carpet] step 600/4000 loss_fm=0.0557 loss_total=0.0557 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 650/4000 loss_fm=0.0526 loss_total=0.0526 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 700/4000 loss_fm=0.0540 loss_total=0.0540 lr_dit=0.0001 (1.10s/step)
+[iad/carpet] step 750/4000 loss_fm=0.0503 loss_total=0.0503 lr_dit=0.0001 (0.93s/step)
+[iad/carpet] step 750 val_fm=0.0527 val_total=0.0527
+[iad/carpet] new best val_fm=0.0527 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 800/4000 loss_fm=0.0502 loss_total=0.0502 lr_dit=0.0001 (14.93s/step)
+[iad/carpet] step 850/4000 loss_fm=0.0499 loss_total=0.0499 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 900/4000 loss_fm=0.0472 loss_total=0.0472 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 950/4000 loss_fm=0.0499 loss_total=0.0499 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 1000/4000 loss_fm=0.0437 loss_total=0.0437 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 1000 val_fm=0.0484 val_total=0.0484
+[iad/carpet] new best val_fm=0.0484 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1050/4000 loss_fm=0.0449 loss_total=0.0449 lr_dit=0.0001 (15.26s/step)
+[iad/carpet] step 1100/4000 loss_fm=0.0434 loss_total=0.0434 lr_dit=0.0001 (1.07s/step)
+[iad/carpet] step 1150/4000 loss_fm=0.0444 loss_total=0.0444 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 1200/4000 loss_fm=0.0419 loss_total=0.0419 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 1250/4000 loss_fm=0.0423 loss_total=0.0423 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1250 val_fm=0.0459 val_total=0.0459
+[iad/carpet] new best val_fm=0.0459 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1300/4000 loss_fm=0.0426 loss_total=0.0426 lr_dit=0.0001 (9.90s/step)
+[iad/carpet] step 1350/4000 loss_fm=0.0410 loss_total=0.0410 lr_dit=0.0001 (0.94s/step)
+[iad/carpet] step 1400/4000 loss_fm=0.0393 loss_total=0.0393 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 1450/4000 loss_fm=0.0424 loss_total=0.0424 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1500/4000 loss_fm=0.0393 loss_total=0.0393 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 1500 val_fm=0.0444 val_total=0.0444
+[iad/carpet] new best val_fm=0.0444 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1550/4000 loss_fm=0.0374 loss_total=0.0374 lr_dit=0.0001 (9.91s/step)
+[iad/carpet] step 1600/4000 loss_fm=0.0404 loss_total=0.0404 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 1650/4000 loss_fm=0.0401 loss_total=0.0401 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1700/4000 loss_fm=0.0381 loss_total=0.0381 lr_dit=0.0001 (1.03s/step)
+[iad/carpet] step 1750/4000 loss_fm=0.0371 loss_total=0.0371 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1750 val_fm=0.0434 val_total=0.0434
+[iad/carpet] new best val_fm=0.0434 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1800/4000 loss_fm=0.0373 loss_total=0.0373 lr_dit=0.0001 (16.18s/step)
+[iad/carpet] step 1850/4000 loss_fm=0.0355 loss_total=0.0355 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1900/4000 loss_fm=0.0346 loss_total=0.0346 lr_dit=0.0001 (1.01s/step)
+[iad/carpet] step 1950/4000 loss_fm=0.0372 loss_total=0.0372 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 2000/4000 loss_fm=0.0335 loss_total=0.0335 lr_dit=0.0001 (1.02s/step)
+[iad/carpet] step 2000 val_fm=0.0424 val_total=0.0424
+[iad/carpet] new best val_fm=0.0424 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2050/4000 loss_fm=0.0350 loss_total=0.0350 lr_dit=0.0001 (6.72s/step)
+[iad/carpet] step 2100/4000 loss_fm=0.0341 loss_total=0.0341 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 2150/4000 loss_fm=0.0339 loss_total=0.0339 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 2200/4000 loss_fm=0.0347 loss_total=0.0347 lr_dit=0.0001 (1.07s/step)
+[iad/carpet] step 2250/4000 loss_fm=0.0333 loss_total=0.0333 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 2250 val_fm=0.0416 val_total=0.0416
+[iad/carpet] new best val_fm=0.0416 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2300/4000 loss_fm=0.0332 loss_total=0.0332 lr_dit=0.0001 (5.95s/step)
+[iad/carpet] step 2350/4000 loss_fm=0.0367 loss_total=0.0367 lr_dit=0.0001 (0.90s/step)
+[iad/carpet] step 2400/4000 loss_fm=0.0341 loss_total=0.0341 lr_dit=0.0001 (0.99s/step)
+[iad/carpet] step 2450/4000 loss_fm=0.0312 loss_total=0.0312 lr_dit=0.0000 (0.94s/step)
+[iad/carpet] step 2500/4000 loss_fm=0.0313 loss_total=0.0313 lr_dit=0.0000 (1.05s/step)
+[iad/carpet] step 2500 val_fm=0.0411 val_total=0.0411
+[iad/carpet] new best val_fm=0.0411 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2550/4000 loss_fm=0.0306 loss_total=0.0306 lr_dit=0.0000 (6.08s/step)
+[iad/carpet] step 2600/4000 loss_fm=0.0330 loss_total=0.0330 lr_dit=0.0000 (1.00s/step)
+[iad/carpet] step 2650/4000 loss_fm=0.0326 loss_total=0.0326 lr_dit=0.0000 (0.89s/step)
+[iad/carpet] step 2700/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0000 (0.97s/step)
+[iad/carpet] step 2750/4000 loss_fm=0.0313 loss_total=0.0313 lr_dit=0.0000 (0.90s/step)
+[iad/carpet] step 2750 val_fm=0.0408 val_total=0.0408
+[iad/carpet] new best val_fm=0.0408 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2800/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (16.70s/step)
+[iad/carpet] step 2850/4000 loss_fm=0.0298 loss_total=0.0298 lr_dit=0.0000 (0.93s/step)
+[iad/carpet] step 2900/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0000 (1.06s/step)
+[iad/carpet] step 2950/4000 loss_fm=0.0331 loss_total=0.0331 lr_dit=0.0000 (0.97s/step)
+[iad/carpet] step 3000/4000 loss_fm=0.0296 loss_total=0.0296 lr_dit=0.0000 (1.02s/step)
+[iad/carpet] step 3000 val_fm=0.0405 val_total=0.0405
+[iad/carpet] new best val_fm=0.0405 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 3050/4000 loss_fm=0.0306 loss_total=0.0306 lr_dit=0.0000 (12.39s/step)
+[iad/carpet] step 3100/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (0.96s/step)
+[iad/carpet] step 3150/4000 loss_fm=0.0299 loss_total=0.0299 lr_dit=0.0000 (0.81s/step)
+[iad/carpet] step 3200/4000 loss_fm=0.0296 loss_total=0.0296 lr_dit=0.0000 (0.94s/step)
+[iad/carpet] step 3250/4000 loss_fm=0.0303 loss_total=0.0303 lr_dit=0.0000 (0.87s/step)
+[iad/carpet] step 3250 val_fm=0.0404 val_total=0.0404
+Traceback (most recent call last):
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 967, in save
+    _save(
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 1268, in _save
+    zip_file.write_record(name, storage, num_bytes)
+RuntimeError: [enforce fail at inline_container.cc:858] . PytorchStreamWriter failed writing file data/366: file write failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/rae_dit_iad.py", line 1374, in <module>
+    main()
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/rae_dit_iad.py", line 1366, in main
+    cmd_train(args)
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/rae_dit_iad.py", line 175, in cmd_train
+    summary = T.train(
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 705, in train
+    s = _train_scope(
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 1054, in _train_scope
+    save_checkpoint(best_path, step, dit, ema, rae, optimizer,
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 191, in save_checkpoint
+    torch.save(state, tmp)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 798, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:664] . unexpected pos 2907650688 vs 2907650616
+[gpu 0] FAILED A_dropflow_scratch@0:carpet,grid,hazelnut 12:42:05

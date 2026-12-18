@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "scope": "transistor",
+      "steps": 4000,
+      "best_val": 0.05184244550764561,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt"
+    }
+  ]
+}

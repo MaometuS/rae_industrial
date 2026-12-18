@@ -1,0 +1,21 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[knn/unified] bank 3629 images, 929024 tokens, 15 categories
+[knn/bottle] I-AUROC(max)=1.0000 P-AUROC=0.9859 AUPRO=0.9254 xcat good/bad=0.000/0.004
+[knn/cable] I-AUROC(max)=0.9665 P-AUROC=0.9415 AUPRO=0.8623 xcat good/bad=0.000/0.010
+[knn/capsule] I-AUROC(max)=0.9801 P-AUROC=0.9722 AUPRO=0.8938 xcat good/bad=0.000/0.000
+[knn/carpet] I-AUROC(max)=0.9944 P-AUROC=0.9810 AUPRO=0.9049 xcat good/bad=0.000/0.006
+[knn/grid] I-AUROC(max)=1.0000 P-AUROC=0.9854 AUPRO=0.9465 xcat good/bad=0.000/0.009
+[knn/hazelnut] I-AUROC(max)=0.9907 P-AUROC=0.9942 AUPRO=0.9510 xcat good/bad=0.000/0.006
+[knn/leather] I-AUROC(max)=1.0000 P-AUROC=0.9783 AUPRO=0.9248 xcat good/bad=0.000/0.006
+[knn/metal_nut] I-AUROC(max)=1.0000 P-AUROC=0.9777 AUPRO=0.9311 xcat good/bad=0.000/0.002
+[knn/pill] I-AUROC(max)=0.9812 P-AUROC=0.9497 AUPRO=0.9400 xcat good/bad=0.000/0.000
+[knn/screw] I-AUROC(max)=0.9022 P-AUROC=0.9019 AUPRO=0.7572 xcat good/bad=0.000/0.000
+[knn/tile] I-AUROC(max)=1.0000 P-AUROC=0.9270 AUPRO=0.7639 xcat good/bad=0.000/0.016
+[knn/toothbrush] I-AUROC(max)=0.9222 P-AUROC=0.9885 AUPRO=0.9090 xcat good/bad=0.000/0.000
+[knn/transistor] I-AUROC(max)=0.9583 P-AUROC=0.9180 AUPRO=0.7464 xcat good/bad=0.000/0.000
+[knn/wood] I-AUROC(max)=0.9877 P-AUROC=0.9017 AUPRO=0.8898 xcat good/bad=0.000/0.015
+[knn/zipper] I-AUROC(max)=0.9992 P-AUROC=0.9305 AUPRO=0.8339 xcat good/bad=0.000/0.001
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_multiclass/per_category/knn/knn_unified/results.csv (15 new rows)

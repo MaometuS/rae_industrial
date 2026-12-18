@@ -1,0 +1,714 @@
+[gpu 1] start A_dropflow_scratch@0:screw,transistor 09:55:38
+torch 2.8.0+cu128 NVIDIA RTX A6000
+scope: per_category
+memory preset: MEM=full (grad_checkpoint=off, ema_device=cuda)
+=== train exp=A_dropflow_scratch seed=0 cats=screw ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/screw] 300 train / 20 val normal images (cats: screw)
+[iad/screw] batch 2 x 4 accumulation = effective 8
+[iad/screw] encoder offloaded to CPU (latents cached)
+[iad/screw] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/screw] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/screw] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/screw] step 50/4000 loss_fm=1.0041 loss_total=1.0041 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 100/4000 loss_fm=0.3880 loss_total=0.3880 lr_dit=0.0000 (1.15s/step)
+[iad/screw] step 150/4000 loss_fm=0.2282 loss_total=0.2282 lr_dit=0.0000 (0.99s/step)
+[iad/screw] step 200/4000 loss_fm=0.1386 loss_total=0.1386 lr_dit=0.0001 (1.13s/step)
+[iad/screw] step 250/4000 loss_fm=0.1043 loss_total=0.1043 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 250 val_fm=0.1023 val_total=0.1023
+[iad/screw] new best val_fm=0.1023 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 300/4000 loss_fm=0.0857 loss_total=0.0857 lr_dit=0.0001 (9.84s/step)
+[iad/screw] step 350/4000 loss_fm=0.0796 loss_total=0.0796 lr_dit=0.0001 (0.97s/step)
+[iad/screw] step 400/4000 loss_fm=0.0744 loss_total=0.0744 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 450/4000 loss_fm=0.0657 loss_total=0.0657 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 500/4000 loss_fm=0.0576 loss_total=0.0576 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 500 val_fm=0.0613 val_total=0.0613
+[iad/screw] new best val_fm=0.0613 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 550/4000 loss_fm=0.0565 loss_total=0.0565 lr_dit=0.0001 (10.37s/step)
+[iad/screw] step 600/4000 loss_fm=0.0514 loss_total=0.0514 lr_dit=0.0001 (1.10s/step)
+[iad/screw] step 650/4000 loss_fm=0.0510 loss_total=0.0510 lr_dit=0.0001 (0.97s/step)
+[iad/screw] step 700/4000 loss_fm=0.0492 loss_total=0.0492 lr_dit=0.0001 (1.09s/step)
+[iad/screw] step 750/4000 loss_fm=0.0446 loss_total=0.0446 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 750 val_fm=0.0501 val_total=0.0501
+[iad/screw] new best val_fm=0.0501 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 800/4000 loss_fm=0.0459 loss_total=0.0459 lr_dit=0.0001 (15.23s/step)
+[iad/screw] step 850/4000 loss_fm=0.0434 loss_total=0.0434 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 900/4000 loss_fm=0.0409 loss_total=0.0409 lr_dit=0.0001 (1.10s/step)
+[iad/screw] step 950/4000 loss_fm=0.0433 loss_total=0.0433 lr_dit=0.0001 (1.00s/step)
+[iad/screw] step 1000/4000 loss_fm=0.0373 loss_total=0.0373 lr_dit=0.0001 (1.11s/step)
+[iad/screw] step 1000 val_fm=0.0415 val_total=0.0415
+[iad/screw] new best val_fm=0.0415 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 1050/4000 loss_fm=0.0392 loss_total=0.0392 lr_dit=0.0001 (15.14s/step)
+[iad/screw] step 1100/4000 loss_fm=0.0376 loss_total=0.0376 lr_dit=0.0001 (1.04s/step)
+[iad/screw] step 1150/4000 loss_fm=0.0392 loss_total=0.0392 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1200/4000 loss_fm=0.0357 loss_total=0.0357 lr_dit=0.0001 (1.09s/step)
+[iad/screw] step 1250/4000 loss_fm=0.0367 loss_total=0.0367 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1250 val_fm=0.0398 val_total=0.0398
+[iad/screw] new best val_fm=0.0398 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 1300/4000 loss_fm=0.0363 loss_total=0.0363 lr_dit=0.0001 (9.90s/step)
+[iad/screw] step 1350/4000 loss_fm=0.0344 loss_total=0.0344 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 1400/4000 loss_fm=0.0323 loss_total=0.0323 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 1450/4000 loss_fm=0.0359 loss_total=0.0359 lr_dit=0.0001 (1.00s/step)
+[iad/screw] step 1500/4000 loss_fm=0.0326 loss_total=0.0326 lr_dit=0.0001 (1.03s/step)
+[iad/screw] step 1500 val_fm=0.0368 val_total=0.0368
+[iad/screw] new best val_fm=0.0368 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 1550/4000 loss_fm=0.0310 loss_total=0.0310 lr_dit=0.0001 (9.84s/step)
+[iad/screw] step 1600/4000 loss_fm=0.0354 loss_total=0.0354 lr_dit=0.0001 (1.02s/step)
+[iad/screw] step 1650/4000 loss_fm=0.0335 loss_total=0.0335 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 1700/4000 loss_fm=0.0312 loss_total=0.0312 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 1750/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1750 val_fm=0.0349 val_total=0.0349
+[iad/screw] new best val_fm=0.0349 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 1800/4000 loss_fm=0.0308 loss_total=0.0308 lr_dit=0.0001 (16.24s/step)
+[iad/screw] step 1850/4000 loss_fm=0.0304 loss_total=0.0304 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 1900/4000 loss_fm=0.0286 loss_total=0.0286 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 1950/4000 loss_fm=0.0307 loss_total=0.0307 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 2000/4000 loss_fm=0.0274 loss_total=0.0274 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 2000 val_fm=0.0335 val_total=0.0335
+[iad/screw] new best val_fm=0.0335 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 2050/4000 loss_fm=0.0295 loss_total=0.0295 lr_dit=0.0001 (8.42s/step)
+[iad/screw] step 2100/4000 loss_fm=0.0271 loss_total=0.0271 lr_dit=0.0001 (1.03s/step)
+[iad/screw] step 2150/4000 loss_fm=0.0274 loss_total=0.0274 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 2200/4000 loss_fm=0.0290 loss_total=0.0290 lr_dit=0.0001 (0.93s/step)
+[iad/screw] step 2250/4000 loss_fm=0.0268 loss_total=0.0268 lr_dit=0.0001 (0.82s/step)
+[iad/screw] step 2250 val_fm=0.0332 val_total=0.0332
+[iad/screw] new best val_fm=0.0332 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 2300/4000 loss_fm=0.0266 loss_total=0.0266 lr_dit=0.0001 (7.23s/step)
+[iad/screw] step 2350/4000 loss_fm=0.0297 loss_total=0.0297 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 2400/4000 loss_fm=0.0271 loss_total=0.0271 lr_dit=0.0001 (0.91s/step)
+[iad/screw] step 2450/4000 loss_fm=0.0262 loss_total=0.0262 lr_dit=0.0000 (0.82s/step)
+[iad/screw] step 2500/4000 loss_fm=0.0251 loss_total=0.0251 lr_dit=0.0000 (0.87s/step)
+[iad/screw] step 2500 val_fm=0.0324 val_total=0.0324
+[iad/screw] new best val_fm=0.0324 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 2550/4000 loss_fm=0.0245 loss_total=0.0245 lr_dit=0.0000 (6.74s/step)
+[iad/screw] step 2600/4000 loss_fm=0.0266 loss_total=0.0266 lr_dit=0.0000 (1.01s/step)
+[iad/screw] step 2650/4000 loss_fm=0.0261 loss_total=0.0261 lr_dit=0.0000 (0.84s/step)
+[iad/screw] step 2700/4000 loss_fm=0.0244 loss_total=0.0244 lr_dit=0.0000 (0.91s/step)
+[iad/screw] step 2750/4000 loss_fm=0.0247 loss_total=0.0247 lr_dit=0.0000 (0.82s/step)
+[iad/screw] step 2750 val_fm=0.0319 val_total=0.0319
+[iad/screw] new best val_fm=0.0319 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 2800/4000 loss_fm=0.0241 loss_total=0.0241 lr_dit=0.0000 (14.65s/step)
+[iad/screw] step 2850/4000 loss_fm=0.0238 loss_total=0.0238 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 2900/4000 loss_fm=0.0244 loss_total=0.0244 lr_dit=0.0000 (1.07s/step)
+[iad/screw] step 2950/4000 loss_fm=0.0261 loss_total=0.0261 lr_dit=0.0000 (0.93s/step)
+[iad/screw] step 3000/4000 loss_fm=0.0228 loss_total=0.0228 lr_dit=0.0000 (0.95s/step)
+[iad/screw] step 3000 val_fm=0.0315 val_total=0.0315
+[iad/screw] new best val_fm=0.0315 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3050/4000 loss_fm=0.0240 loss_total=0.0240 lr_dit=0.0000 (14.19s/step)
+[iad/screw] step 3100/4000 loss_fm=0.0236 loss_total=0.0236 lr_dit=0.0000 (5.62s/step)
+[iad/screw] step 3150/4000 loss_fm=0.0231 loss_total=0.0231 lr_dit=0.0000 (0.89s/step)
+[iad/screw] step 3200/4000 loss_fm=0.0240 loss_total=0.0240 lr_dit=0.0000 (0.96s/step)
+[iad/screw] step 3250/4000 loss_fm=0.0233 loss_total=0.0233 lr_dit=0.0000 (0.91s/step)
+[iad/screw] step 3250 val_fm=0.0311 val_total=0.0311
+[iad/screw] new best val_fm=0.0311 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3300/4000 loss_fm=0.0225 loss_total=0.0225 lr_dit=0.0000 (2.37s/step)
+[iad/screw] step 3350/4000 loss_fm=0.0216 loss_total=0.0216 lr_dit=0.0000 (0.88s/step)
+[iad/screw] step 3400/4000 loss_fm=0.0223 loss_total=0.0223 lr_dit=0.0000 (0.92s/step)
+[iad/screw] step 3450/4000 loss_fm=0.0237 loss_total=0.0237 lr_dit=0.0000 (0.86s/step)
+[iad/screw] step 3500/4000 loss_fm=0.0219 loss_total=0.0219 lr_dit=0.0000 (0.88s/step)
+[iad/screw] step 3500 val_fm=0.0306 val_total=0.0306
+[iad/screw] new best val_fm=0.0306 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3550/4000 loss_fm=0.0218 loss_total=0.0218 lr_dit=0.0000 (17.29s/step)
+[iad/screw] step 3600/4000 loss_fm=0.0221 loss_total=0.0221 lr_dit=0.0000 (0.91s/step)
+[iad/screw] step 3650/4000 loss_fm=0.0216 loss_total=0.0216 lr_dit=0.0000 (0.87s/step)
+[iad/screw] step 3700/4000 loss_fm=0.0221 loss_total=0.0221 lr_dit=0.0000 (1.01s/step)
+[iad/screw] step 3750/4000 loss_fm=0.0219 loss_total=0.0219 lr_dit=0.0000 (0.86s/step)
+[iad/screw] step 3750 val_fm=0.0303 val_total=0.0303
+[iad/screw] new best val_fm=0.0303 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3800/4000 loss_fm=0.0232 loss_total=0.0232 lr_dit=0.0000 (5.91s/step)
+[iad/screw] step 3850/4000 loss_fm=0.0207 loss_total=0.0207 lr_dit=0.0000 (0.87s/step)
+[iad/screw] step 3900/4000 loss_fm=0.0215 loss_total=0.0215 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 3950/4000 loss_fm=0.0226 loss_total=0.0226 lr_dit=0.0000 (0.88s/step)
+[iad/screw] step 4000/4000 loss_fm=0.0205 loss_total=0.0205 lr_dit=0.0000 (0.96s/step)
+[iad/screw] step 4000 val_fm=0.0300 val_total=0.0300
+[iad/screw] new best val_fm=0.0300 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.02997348327189684
+[iad/screw] eval-only checkpoint screw_best.pt: 3.4 GB (not resumable)
+[iad/screw] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "screw",
+      "steps": 4000,
+      "best_val": 0.02997348327189684,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt"
+    }
+  ]
+}
+=== eval exp=A_dropflow_scratch seed=0 (mode=single,multi,clean t=0.2,0.5,0.7,0.9 score=latent_cos --drop-unit element) ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/screw] single t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.9311 P-AUROC=0.9628 AUPRO=0.8503 (0.076s/img)
+[eval/screw] single t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.9299 P-AUROC=0.9630 AUPRO=0.8498 (0.076s/img)
+[eval/screw] single t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.9229 P-AUROC=0.9630 AUPRO=0.8470 (0.076s/img)
+[eval/screw] single t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.9201 P-AUROC=0.9595 AUPRO=0.8313 (0.076s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9283 P-AUROC=0.9593 AUPRO=0.8434 (0.075s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9268 P-AUROC=0.9596 AUPRO=0.8424 (0.075s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9248 P-AUROC=0.9596 AUPRO=0.8400 (0.075s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9178 P-AUROC=0.9557 AUPRO=0.8251 (0.075s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9117 P-AUROC=0.9547 AUPRO=0.8367 (0.078s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9135 P-AUROC=0.9550 AUPRO=0.8365 (0.078s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9129 P-AUROC=0.9551 AUPRO=0.8336 (0.078s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9049 P-AUROC=0.9513 AUPRO=0.8181 (0.078s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.8981 P-AUROC=0.9415 AUPRO=0.8172 (0.073s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.8990 P-AUROC=0.9419 AUPRO=0.8171 (0.073s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.9008 P-AUROC=0.9422 AUPRO=0.8157 (0.073s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.8881 P-AUROC=0.9388 AUPRO=0.8017 (0.073s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=0    I-AUROC(max)=0.9301 P-AUROC=0.9635 AUPRO=0.8536 (0.198s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=2    I-AUROC(max)=0.9272 P-AUROC=0.9637 AUPRO=0.8531 (0.198s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=4    I-AUROC(max)=0.9233 P-AUROC=0.9637 AUPRO=0.8499 (0.198s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=8    I-AUROC(max)=0.9178 P-AUROC=0.9602 AUPRO=0.8342 (0.198s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9297 P-AUROC=0.9593 AUPRO=0.8464 (0.200s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9285 P-AUROC=0.9595 AUPRO=0.8459 (0.200s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9240 P-AUROC=0.9595 AUPRO=0.8431 (0.200s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9176 P-AUROC=0.9559 AUPRO=0.8278 (0.200s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9223 P-AUROC=0.9558 AUPRO=0.8423 (0.203s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9219 P-AUROC=0.9561 AUPRO=0.8418 (0.203s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9188 P-AUROC=0.9562 AUPRO=0.8389 (0.203s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9123 P-AUROC=0.9525 AUPRO=0.8234 (0.203s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=0    I-AUROC(max)=0.9074 P-AUROC=0.9433 AUPRO=0.8219 (0.202s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=2    I-AUROC(max)=0.9080 P-AUROC=0.9436 AUPRO=0.8215 (0.202s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=4    I-AUROC(max)=0.9057 P-AUROC=0.9435 AUPRO=0.8195 (0.202s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=8    I-AUROC(max)=0.8959 P-AUROC=0.9391 AUPRO=0.8054 (0.202s/img)
+[eval/screw] clean  t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.9283 P-AUROC=0.9667 AUPRO=0.8602 (0.073s/img)
+[eval/screw] clean  t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.9272 P-AUROC=0.9669 AUPRO=0.8593 (0.073s/img)
+[eval/screw] clean  t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.9219 P-AUROC=0.9668 AUPRO=0.8572 (0.073s/img)
+[eval/screw] clean  t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.9143 P-AUROC=0.9634 AUPRO=0.8419 (0.073s/img)
+[eval/screw] clean  t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9297 P-AUROC=0.9652 AUPRO=0.8578 (0.071s/img)
+[eval/screw] clean  t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9289 P-AUROC=0.9654 AUPRO=0.8571 (0.071s/img)
+[eval/screw] clean  t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9238 P-AUROC=0.9654 AUPRO=0.8544 (0.071s/img)
+[eval/screw] clean  t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9156 P-AUROC=0.9620 AUPRO=0.8382 (0.071s/img)
+[eval/screw] clean  t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9295 P-AUROC=0.9644 AUPRO=0.8554 (0.070s/img)
+[eval/screw] clean  t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9283 P-AUROC=0.9646 AUPRO=0.8550 (0.070s/img)
+[eval/screw] clean  t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9229 P-AUROC=0.9646 AUPRO=0.8521 (0.070s/img)
+[eval/screw] clean  t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9145 P-AUROC=0.9611 AUPRO=0.8355 (0.070s/img)
+[eval/screw] clean  t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.9279 P-AUROC=0.9655 AUPRO=0.8568 (0.071s/img)
+[eval/screw] clean  t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.9268 P-AUROC=0.9657 AUPRO=0.8564 (0.071s/img)
+[eval/screw] clean  t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.9217 P-AUROC=0.9657 AUPRO=0.8548 (0.071s/img)
+[eval/screw] clean  t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.9113 P-AUROC=0.9625 AUPRO=0.8396 (0.071s/img)
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/results.csv (48 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/report.md
+=== eval exp=A_dropflow_scratch seed=0 (mode=single,multi,clean t=0.2,0.5,0.7,0.9 score=latent_cos --drop-unit token) ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/screw] single t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.4064 P-AUROC=0.8103 AUPRO=0.4184 (0.072s/img)
+[eval/screw] single t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.4103 P-AUROC=0.8090 AUPRO=0.4199 (0.072s/img)
+[eval/screw] single t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.4196 P-AUROC=0.8042 AUPRO=0.4207 (0.072s/img)
+[eval/screw] single t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.4472 P-AUROC=0.7892 AUPRO=0.4155 (0.072s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.5030 P-AUROC=0.7222 AUPRO=0.3681 (0.076s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.4899 P-AUROC=0.7236 AUPRO=0.3706 (0.076s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.4776 P-AUROC=0.7258 AUPRO=0.3764 (0.076s/img)
+[eval/screw] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.4692 P-AUROC=0.7301 AUPRO=0.3879 (0.076s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.5374 P-AUROC=0.7300 AUPRO=0.4119 (0.075s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.5347 P-AUROC=0.7327 AUPRO=0.4146 (0.075s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.5347 P-AUROC=0.7386 AUPRO=0.4222 (0.075s/img)
+[eval/screw] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.5544 P-AUROC=0.7511 AUPRO=0.4418 (0.075s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.5698 P-AUROC=0.7758 AUPRO=0.5145 (0.072s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.5671 P-AUROC=0.7768 AUPRO=0.5149 (0.072s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.5667 P-AUROC=0.7788 AUPRO=0.5140 (0.072s/img)
+[eval/screw] single t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.5526 P-AUROC=0.7809 AUPRO=0.4994 (0.072s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=0    I-AUROC(max)=0.5804 P-AUROC=0.8522 AUPRO=0.5945 (0.445s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=2    I-AUROC(max)=0.5932 P-AUROC=0.8530 AUPRO=0.5971 (0.445s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=4    I-AUROC(max)=0.6036 P-AUROC=0.8535 AUPRO=0.6013 (0.445s/img)
+[eval/screw] multi  t=0.2  reps=4 latent_cos blur=8    I-AUROC(max)=0.6251 P-AUROC=0.8499 AUPRO=0.5984 (0.445s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.5735 P-AUROC=0.8082 AUPRO=0.5349 (0.383s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.5696 P-AUROC=0.8091 AUPRO=0.5372 (0.383s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.5628 P-AUROC=0.8107 AUPRO=0.5410 (0.383s/img)
+[eval/screw] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.5395 P-AUROC=0.8104 AUPRO=0.5367 (0.383s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.5411 P-AUROC=0.8164 AUPRO=0.5483 (0.195s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.5489 P-AUROC=0.8174 AUPRO=0.5501 (0.195s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.5509 P-AUROC=0.8191 AUPRO=0.5519 (0.195s/img)
+[eval/screw] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.5446 P-AUROC=0.8190 AUPRO=0.5415 (0.195s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=0    I-AUROC(max)=0.4960 P-AUROC=0.8279 AUPRO=0.5667 (0.195s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=2    I-AUROC(max)=0.4899 P-AUROC=0.8283 AUPRO=0.5670 (0.195s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=4    I-AUROC(max)=0.4788 P-AUROC=0.8285 AUPRO=0.5652 (0.195s/img)
+[eval/screw] multi  t=0.9  reps=4 latent_cos blur=8    I-AUROC(max)=0.4698 P-AUROC=0.8246 AUPRO=0.5470 (0.195s/img)
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/report.md
+=== deleted checkpoints of exp=A_dropflow_scratch seed=0 cats=screw (KEEP_CKPT=0) ===
+=== train exp=A_dropflow_scratch seed=0 cats=transistor ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/transistor] 193 train / 20 val normal images (cats: transistor)
+[iad/transistor] batch 2 x 4 accumulation = effective 8
+[iad/transistor] encoder offloaded to CPU (latents cached)
+[iad/transistor] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/transistor] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/transistor] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/transistor] step 50/4000 loss_fm=0.9692 loss_total=0.9692 lr_dit=0.0000 (0.90s/step)
+[iad/transistor] step 100/4000 loss_fm=0.4393 loss_total=0.4393 lr_dit=0.0000 (1.00s/step)
+[iad/transistor] step 150/4000 loss_fm=0.2357 loss_total=0.2357 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 200/4000 loss_fm=0.1601 loss_total=0.1601 lr_dit=0.0001 (1.03s/step)
+[iad/transistor] step 250/4000 loss_fm=0.1256 loss_total=0.1256 lr_dit=0.0001 (0.82s/step)
+[iad/transistor] step 250 val_fm=0.1233 val_total=0.1233
+[iad/transistor] new best val_fm=0.1233 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 300/4000 loss_fm=0.1065 loss_total=0.1065 lr_dit=0.0001 (6.23s/step)
+[iad/transistor] step 350/4000 loss_fm=0.0990 loss_total=0.0990 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 400/4000 loss_fm=0.0958 loss_total=0.0958 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 450/4000 loss_fm=0.0837 loss_total=0.0837 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 500/4000 loss_fm=0.0762 loss_total=0.0762 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 500 val_fm=0.0792 val_total=0.0792
+[iad/transistor] new best val_fm=0.0792 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 550/4000 loss_fm=0.0741 loss_total=0.0741 lr_dit=0.0001 (5.98s/step)
+[iad/transistor] step 600/4000 loss_fm=0.0686 loss_total=0.0686 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 650/4000 loss_fm=0.0649 loss_total=0.0649 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 700/4000 loss_fm=0.0657 loss_total=0.0657 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 750/4000 loss_fm=0.0599 loss_total=0.0599 lr_dit=0.0001 (0.89s/step)
+[iad/transistor] step 750 val_fm=0.0664 val_total=0.0664
+[iad/transistor] new best val_fm=0.0664 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 800/4000 loss_fm=0.0602 loss_total=0.0602 lr_dit=0.0001 (6.17s/step)
+[iad/transistor] step 850/4000 loss_fm=0.0589 loss_total=0.0589 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 900/4000 loss_fm=0.0566 loss_total=0.0566 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 950/4000 loss_fm=0.0577 loss_total=0.0577 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 1000/4000 loss_fm=0.0506 loss_total=0.0506 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1000 val_fm=0.0607 val_total=0.0607
+[iad/transistor] new best val_fm=0.0607 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1050/4000 loss_fm=0.0529 loss_total=0.0529 lr_dit=0.0001 (5.91s/step)
+[iad/transistor] step 1100/4000 loss_fm=0.0510 loss_total=0.0510 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1150/4000 loss_fm=0.0522 loss_total=0.0522 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 1200/4000 loss_fm=0.0478 loss_total=0.0478 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1250/4000 loss_fm=0.0487 loss_total=0.0487 lr_dit=0.0001 (0.91s/step)
+[iad/transistor] step 1250 val_fm=0.0572 val_total=0.0572
+[iad/transistor] new best val_fm=0.0572 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1300/4000 loss_fm=0.0479 loss_total=0.0479 lr_dit=0.0001 (6.63s/step)
+[iad/transistor] step 1350/4000 loss_fm=0.0462 loss_total=0.0462 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 1400/4000 loss_fm=0.0446 loss_total=0.0446 lr_dit=0.0001 (0.98s/step)
+[iad/transistor] step 1450/4000 loss_fm=0.0471 loss_total=0.0471 lr_dit=0.0001 (0.90s/step)
+[iad/transistor] step 1500/4000 loss_fm=0.0440 loss_total=0.0440 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 1500 val_fm=0.0558 val_total=0.0558
+[iad/transistor] new best val_fm=0.0558 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1550/4000 loss_fm=0.0423 loss_total=0.0423 lr_dit=0.0001 (6.27s/step)
+[iad/transistor] step 1600/4000 loss_fm=0.0444 loss_total=0.0444 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 1650/4000 loss_fm=0.0440 loss_total=0.0440 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 1700/4000 loss_fm=0.0426 loss_total=0.0426 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1750/4000 loss_fm=0.0411 loss_total=0.0411 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 1750 val_fm=0.0545 val_total=0.0545
+[iad/transistor] new best val_fm=0.0545 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1800/4000 loss_fm=0.0413 loss_total=0.0413 lr_dit=0.0001 (6.14s/step)
+[iad/transistor] step 1850/4000 loss_fm=0.0401 loss_total=0.0401 lr_dit=0.0001 (0.86s/step)
+[iad/transistor] step 1900/4000 loss_fm=0.0381 loss_total=0.0381 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1950/4000 loss_fm=0.0405 loss_total=0.0405 lr_dit=0.0001 (0.82s/step)
+[iad/transistor] step 2000/4000 loss_fm=0.0364 loss_total=0.0364 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 2000 val_fm=0.0532 val_total=0.0532
+[iad/transistor] new best val_fm=0.0532 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2050/4000 loss_fm=0.0378 loss_total=0.0378 lr_dit=0.0001 (4.83s/step)
+[iad/transistor] step 2100/4000 loss_fm=0.0363 loss_total=0.0363 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 2150/4000 loss_fm=0.0363 loss_total=0.0363 lr_dit=0.0001 (0.86s/step)
+[iad/transistor] step 2200/4000 loss_fm=0.0374 loss_total=0.0374 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 2250/4000 loss_fm=0.0354 loss_total=0.0354 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 2250 val_fm=0.0529 val_total=0.0529
+[iad/transistor] new best val_fm=0.0529 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2300/4000 loss_fm=0.0353 loss_total=0.0353 lr_dit=0.0001 (6.58s/step)
+[iad/transistor] step 2350/4000 loss_fm=0.0383 loss_total=0.0383 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 2400/4000 loss_fm=0.0356 loss_total=0.0356 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 2450/4000 loss_fm=0.0330 loss_total=0.0330 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 2500/4000 loss_fm=0.0326 loss_total=0.0326 lr_dit=0.0000 (0.92s/step)
+[iad/transistor] step 2500 val_fm=0.0527 val_total=0.0527
+[iad/transistor] new best val_fm=0.0527 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2550/4000 loss_fm=0.0320 loss_total=0.0320 lr_dit=0.0000 (5.97s/step)
+[iad/transistor] step 2600/4000 loss_fm=0.0346 loss_total=0.0346 lr_dit=0.0000 (0.92s/step)
+[iad/transistor] step 2650/4000 loss_fm=0.0331 loss_total=0.0331 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 2700/4000 loss_fm=0.0320 loss_total=0.0320 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 2750/4000 loss_fm=0.0318 loss_total=0.0318 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 2750 val_fm=0.0518 val_total=0.0518
+[iad/transistor] new best val_fm=0.0518 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2800/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0000 (6.60s/step)
+[iad/transistor] step 2850/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 2900/4000 loss_fm=0.0315 loss_total=0.0315 lr_dit=0.0000 (0.91s/step)
+[iad/transistor] step 2950/4000 loss_fm=0.0328 loss_total=0.0328 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 3000/4000 loss_fm=0.0295 loss_total=0.0295 lr_dit=0.0000 (0.91s/step)
+[iad/transistor] step 3000 val_fm=0.0522 val_total=0.0522
+[iad/transistor] step 3050/4000 loss_fm=0.0309 loss_total=0.0309 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3100/4000 loss_fm=0.0309 loss_total=0.0309 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3150/4000 loss_fm=0.0297 loss_total=0.0297 lr_dit=0.0000 (0.88s/step)
+[iad/transistor] step 3200/4000 loss_fm=0.0302 loss_total=0.0302 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3250/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3250 val_fm=0.0522 val_total=0.0522
+[iad/transistor] step 3300/4000 loss_fm=0.0286 loss_total=0.0286 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 3350/4000 loss_fm=0.0272 loss_total=0.0272 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 3400/4000 loss_fm=0.0285 loss_total=0.0285 lr_dit=0.0000 (0.91s/step)
+[iad/transistor] step 3450/4000 loss_fm=0.0300 loss_total=0.0300 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 3500/4000 loss_fm=0.0283 loss_total=0.0283 lr_dit=0.0000 (0.90s/step)
+[iad/transistor] step 3500 val_fm=0.0525 val_total=0.0525
+[iad/transistor] step 3550/4000 loss_fm=0.0277 loss_total=0.0277 lr_dit=0.0000 (0.83s/step)
+[iad/transistor] step 3600/4000 loss_fm=0.0279 loss_total=0.0279 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3650/4000 loss_fm=0.0269 loss_total=0.0269 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3700/4000 loss_fm=0.0275 loss_total=0.0275 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 3750/4000 loss_fm=0.0270 loss_total=0.0270 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3750 val_fm=0.0526 val_total=0.0526
+[iad/transistor] step 3800/4000 loss_fm=0.0289 loss_total=0.0289 lr_dit=0.0000 (0.98s/step)
+[iad/transistor] step 3850/4000 loss_fm=0.0263 loss_total=0.0263 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3900/4000 loss_fm=0.0266 loss_total=0.0266 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3950/4000 loss_fm=0.0277 loss_total=0.0277 lr_dit=0.0000 (0.86s/step)
+[iad/transistor] step 4000/4000 loss_fm=0.0257 loss_total=0.0257 lr_dit=0.0000 (0.92s/step)
+[iad/transistor] step 4000 val_fm=0.0530 val_total=0.0530
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.05184244550764561
+[iad/transistor] eval-only checkpoint transistor_best.pt: 3.4 GB (not resumable)
+[iad/transistor] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "transistor",
+      "steps": 4000,
+      "best_val": 0.05184244550764561,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt"
+    }
+  ]
+}
+=== eval exp=A_dropflow_scratch seed=0 (mode=single,multi,clean t=0.2,0.5,0.7,0.9 score=latent_cos --drop-unit element) ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.9946 P-AUROC=0.9484 AUPRO=0.7683 (0.106s/img)
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.9937 P-AUROC=0.9494 AUPRO=0.7716 (0.106s/img)
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.9946 P-AUROC=0.9518 AUPRO=0.7791 (0.106s/img)
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.9933 P-AUROC=0.9564 AUPRO=0.7951 (0.106s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9946 P-AUROC=0.9497 AUPRO=0.7927 (0.095s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9958 P-AUROC=0.9509 AUPRO=0.7964 (0.095s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9958 P-AUROC=0.9534 AUPRO=0.8046 (0.095s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9929 P-AUROC=0.9585 AUPRO=0.8208 (0.095s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9871 P-AUROC=0.9508 AUPRO=0.8139 (0.095s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9867 P-AUROC=0.9521 AUPRO=0.8176 (0.095s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9888 P-AUROC=0.9548 AUPRO=0.8262 (0.095s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9875 P-AUROC=0.9601 AUPRO=0.8409 (0.095s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.9742 P-AUROC=0.9516 AUPRO=0.8519 (0.095s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.9792 P-AUROC=0.9531 AUPRO=0.8552 (0.095s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.9754 P-AUROC=0.9564 AUPRO=0.8621 (0.095s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.9758 P-AUROC=0.9632 AUPRO=0.8738 (0.095s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=0    I-AUROC(max)=0.9921 P-AUROC=0.9487 AUPRO=0.7689 (0.221s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=2    I-AUROC(max)=0.9917 P-AUROC=0.9497 AUPRO=0.7721 (0.221s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=4    I-AUROC(max)=0.9929 P-AUROC=0.9521 AUPRO=0.7796 (0.221s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=8    I-AUROC(max)=0.9929 P-AUROC=0.9567 AUPRO=0.7951 (0.221s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9942 P-AUROC=0.9501 AUPRO=0.7951 (0.222s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9937 P-AUROC=0.9513 AUPRO=0.7987 (0.222s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9946 P-AUROC=0.9538 AUPRO=0.8068 (0.222s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9937 P-AUROC=0.9588 AUPRO=0.8222 (0.222s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9946 P-AUROC=0.9519 AUPRO=0.8210 (0.223s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9946 P-AUROC=0.9531 AUPRO=0.8247 (0.223s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9933 P-AUROC=0.9556 AUPRO=0.8328 (0.223s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9896 P-AUROC=0.9608 AUPRO=0.8461 (0.223s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=0    I-AUROC(max)=0.9883 P-AUROC=0.9539 AUPRO=0.8631 (0.222s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=2    I-AUROC(max)=0.9879 P-AUROC=0.9552 AUPRO=0.8661 (0.222s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=4    I-AUROC(max)=0.9867 P-AUROC=0.9582 AUPRO=0.8720 (0.222s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=8    I-AUROC(max)=0.9800 P-AUROC=0.9643 AUPRO=0.8806 (0.222s/img)
+[eval/transistor] clean  t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.9904 P-AUROC=0.9500 AUPRO=0.7604 (0.093s/img)
+[eval/transistor] clean  t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.9917 P-AUROC=0.9509 AUPRO=0.7631 (0.093s/img)
+[eval/transistor] clean  t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.9925 P-AUROC=0.9528 AUPRO=0.7696 (0.093s/img)
+[eval/transistor] clean  t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.9933 P-AUROC=0.9567 AUPRO=0.7836 (0.093s/img)
+[eval/transistor] clean  t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9917 P-AUROC=0.9501 AUPRO=0.7658 (0.093s/img)
+[eval/transistor] clean  t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9917 P-AUROC=0.9510 AUPRO=0.7687 (0.093s/img)
+[eval/transistor] clean  t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9942 P-AUROC=0.9530 AUPRO=0.7755 (0.093s/img)
+[eval/transistor] clean  t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9942 P-AUROC=0.9569 AUPRO=0.7901 (0.093s/img)
+[eval/transistor] clean  t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9912 P-AUROC=0.9495 AUPRO=0.7648 (0.094s/img)
+[eval/transistor] clean  t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9908 P-AUROC=0.9505 AUPRO=0.7676 (0.094s/img)
+[eval/transistor] clean  t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9925 P-AUROC=0.9525 AUPRO=0.7744 (0.094s/img)
+[eval/transistor] clean  t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9929 P-AUROC=0.9566 AUPRO=0.7893 (0.094s/img)
+[eval/transistor] clean  t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.9892 P-AUROC=0.9484 AUPRO=0.7613 (0.093s/img)
+[eval/transistor] clean  t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.9900 P-AUROC=0.9494 AUPRO=0.7641 (0.093s/img)
+[eval/transistor] clean  t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.9917 P-AUROC=0.9516 AUPRO=0.7710 (0.093s/img)
+[eval/transistor] clean  t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.9921 P-AUROC=0.9560 AUPRO=0.7859 (0.093s/img)
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/results.csv (48 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/report.md
+=== eval exp=A_dropflow_scratch seed=0 (mode=single,multi,clean t=0.2,0.5,0.7,0.9 score=latent_cos --drop-unit token) ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.7475 P-AUROC=0.7700 AUPRO=0.3170 (0.096s/img)
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.7621 P-AUROC=0.7728 AUPRO=0.3227 (0.096s/img)
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.7738 P-AUROC=0.7796 AUPRO=0.3412 (0.096s/img)
+[eval/transistor] single t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.7633 P-AUROC=0.8081 AUPRO=0.4014 (0.096s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.7871 P-AUROC=0.7852 AUPRO=0.5398 (0.093s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.8058 P-AUROC=0.7930 AUPRO=0.5477 (0.093s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.8146 P-AUROC=0.8125 AUPRO=0.5724 (0.093s/img)
+[eval/transistor] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.8029 P-AUROC=0.8615 AUPRO=0.6396 (0.093s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.7992 P-AUROC=0.8427 AUPRO=0.6529 (0.093s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.8137 P-AUROC=0.8499 AUPRO=0.6594 (0.093s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.8229 P-AUROC=0.8678 AUPRO=0.6796 (0.093s/img)
+[eval/transistor] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.8283 P-AUROC=0.9072 AUPRO=0.7363 (0.093s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.7829 P-AUROC=0.9140 AUPRO=0.7826 (0.094s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.8154 P-AUROC=0.9184 AUPRO=0.7890 (0.094s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.8471 P-AUROC=0.9282 AUPRO=0.8053 (0.094s/img)
+[eval/transistor] single t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.8608 P-AUROC=0.9488 AUPRO=0.8404 (0.094s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=0    I-AUROC(max)=0.8208 P-AUROC=0.8332 AUPRO=0.5899 (0.217s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=2    I-AUROC(max)=0.8096 P-AUROC=0.8388 AUPRO=0.5959 (0.217s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=4    I-AUROC(max)=0.7963 P-AUROC=0.8523 AUPRO=0.6124 (0.217s/img)
+[eval/transistor] multi  t=0.2  reps=4 latent_cos blur=8    I-AUROC(max)=0.7979 P-AUROC=0.8842 AUPRO=0.6520 (0.217s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.8621 P-AUROC=0.8985 AUPRO=0.7257 (0.218s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.8729 P-AUROC=0.9033 AUPRO=0.7336 (0.218s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.8804 P-AUROC=0.9145 AUPRO=0.7539 (0.218s/img)
+[eval/transistor] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.8804 P-AUROC=0.9391 AUPRO=0.7972 (0.218s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.8187 P-AUROC=0.9244 AUPRO=0.7878 (0.218s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.8263 P-AUROC=0.9279 AUPRO=0.7941 (0.218s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.8363 P-AUROC=0.9359 AUPRO=0.8095 (0.218s/img)
+[eval/transistor] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.8583 P-AUROC=0.9532 AUPRO=0.8411 (0.218s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=0    I-AUROC(max)=0.7929 P-AUROC=0.9321 AUPRO=0.8058 (0.217s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=2    I-AUROC(max)=0.8192 P-AUROC=0.9350 AUPRO=0.8119 (0.217s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=4    I-AUROC(max)=0.8375 P-AUROC=0.9416 AUPRO=0.8269 (0.217s/img)
+[eval/transistor] multi  t=0.9  reps=4 latent_cos blur=8    I-AUROC(max)=0.8721 P-AUROC=0.9569 AUPRO=0.8580 (0.217s/img)
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/report.md
+=== deleted checkpoints of exp=A_dropflow_scratch seed=0 cats=transistor (KEEP_CKPT=0) ===
+Reports: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/**/report.md   CSVs: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/**/results.csv   Grids: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/**/viz/
+[gpu 1] done  A_dropflow_scratch@0:screw,transistor 15:44:35
+[gpu 1] start A_dropflow_scratch@1:carpet 15:44:35
+torch 2.8.0+cu128 NVIDIA RTX A6000
+scope: per_category
+memory preset: MEM=full (grad_checkpoint=off, ema_device=cuda)
+=== train exp=A_dropflow_scratch seed=1 cats=carpet ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/carpet] 260 train / 20 val normal images (cats: carpet)
+[iad/carpet] batch 2 x 4 accumulation = effective 8
+[iad/carpet] encoder offloaded to CPU (latents cached)
+[iad/carpet] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/carpet] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/carpet] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/carpet] step 50/4000 loss_fm=0.9200 loss_total=0.9200 lr_dit=0.0000 (0.86s/step)
+[iad/carpet] step 100/4000 loss_fm=0.3175 loss_total=0.3175 lr_dit=0.0000 (0.96s/step)
+[iad/carpet] step 150/4000 loss_fm=0.1942 loss_total=0.1942 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 200/4000 loss_fm=0.1313 loss_total=0.1313 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 250/4000 loss_fm=0.1012 loss_total=0.1012 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 250 val_fm=0.0857 val_total=0.0857
+[iad/carpet] new best val_fm=0.0857 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 300/4000 loss_fm=0.0836 loss_total=0.0836 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 350/4000 loss_fm=0.0772 loss_total=0.0772 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 400/4000 loss_fm=0.0674 loss_total=0.0674 lr_dit=0.0001 (0.92s/step)
+[iad/carpet] step 450/4000 loss_fm=0.0661 loss_total=0.0661 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 500/4000 loss_fm=0.0623 loss_total=0.0623 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 500 val_fm=0.0492 val_total=0.0492
+[iad/carpet] new best val_fm=0.0492 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 550/4000 loss_fm=0.0598 loss_total=0.0598 lr_dit=0.0001 (1.01s/step)
+[iad/carpet] step 600/4000 loss_fm=0.0559 loss_total=0.0559 lr_dit=0.0001 (0.88s/step)
+[iad/carpet] step 650/4000 loss_fm=0.0532 loss_total=0.0532 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 700/4000 loss_fm=0.0516 loss_total=0.0516 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 750/4000 loss_fm=0.0506 loss_total=0.0506 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 750 val_fm=0.0412 val_total=0.0412
+[iad/carpet] new best val_fm=0.0412 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 800/4000 loss_fm=0.0499 loss_total=0.0499 lr_dit=0.0001 (1.10s/step)
+[iad/carpet] step 850/4000 loss_fm=0.0493 loss_total=0.0493 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 900/4000 loss_fm=0.0478 loss_total=0.0478 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 950/4000 loss_fm=0.0444 loss_total=0.0444 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1000/4000 loss_fm=0.0457 loss_total=0.0457 lr_dit=0.0001 (0.90s/step)
+[iad/carpet] step 1000 val_fm=0.0372 val_total=0.0372
+[iad/carpet] new best val_fm=0.0372 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1050/4000 loss_fm=0.0453 loss_total=0.0453 lr_dit=0.0001 (1.01s/step)
+[iad/carpet] step 1100/4000 loss_fm=0.0447 loss_total=0.0447 lr_dit=0.0001 (0.88s/step)
+[iad/carpet] step 1150/4000 loss_fm=0.0406 loss_total=0.0406 lr_dit=0.0001 (0.83s/step)
+[iad/carpet] step 1200/4000 loss_fm=0.0417 loss_total=0.0417 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 1250/4000 loss_fm=0.0453 loss_total=0.0453 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1250 val_fm=0.0349 val_total=0.0349
+[iad/carpet] new best val_fm=0.0349 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1300/4000 loss_fm=0.0404 loss_total=0.0404 lr_dit=0.0001 (2.45s/step)
+[iad/carpet] step 1350/4000 loss_fm=0.0407 loss_total=0.0407 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1400/4000 loss_fm=0.0402 loss_total=0.0402 lr_dit=0.0001 (0.90s/step)
+[iad/carpet] step 1450/4000 loss_fm=0.0398 loss_total=0.0398 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1500/4000 loss_fm=0.0389 loss_total=0.0389 lr_dit=0.0001 (0.87s/step)
+[iad/carpet] step 1500 val_fm=0.0333 val_total=0.0333
+[iad/carpet] new best val_fm=0.0333 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1550/4000 loss_fm=0.0394 loss_total=0.0394 lr_dit=0.0001 (1.01s/step)
+[iad/carpet] step 1600/4000 loss_fm=0.0396 loss_total=0.0396 lr_dit=0.0001 (0.90s/step)
+[iad/carpet] step 1650/4000 loss_fm=0.0417 loss_total=0.0417 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1700/4000 loss_fm=0.0385 loss_total=0.0385 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 1750/4000 loss_fm=0.0355 loss_total=0.0355 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1750 val_fm=0.0323 val_total=0.0323
+[iad/carpet] new best val_fm=0.0323 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 1800/4000 loss_fm=0.0357 loss_total=0.0357 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 1850/4000 loss_fm=0.0388 loss_total=0.0388 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 1900/4000 loss_fm=0.0343 loss_total=0.0343 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 1950/4000 loss_fm=0.0360 loss_total=0.0360 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 2000/4000 loss_fm=0.0361 loss_total=0.0361 lr_dit=0.0001 (0.90s/step)
+[iad/carpet] step 2000 val_fm=0.0315 val_total=0.0315
+[iad/carpet] new best val_fm=0.0315 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2050/4000 loss_fm=0.0360 loss_total=0.0360 lr_dit=0.0001 (1.01s/step)
+[iad/carpet] step 2100/4000 loss_fm=0.0347 loss_total=0.0347 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 2150/4000 loss_fm=0.0364 loss_total=0.0364 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 2200/4000 loss_fm=0.0323 loss_total=0.0323 lr_dit=0.0001 (0.91s/step)
+[iad/carpet] step 2250/4000 loss_fm=0.0362 loss_total=0.0362 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 2250 val_fm=0.0310 val_total=0.0310
+[iad/carpet] new best val_fm=0.0310 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2300/4000 loss_fm=0.0340 loss_total=0.0340 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 2350/4000 loss_fm=0.0336 loss_total=0.0336 lr_dit=0.0001 (0.82s/step)
+[iad/carpet] step 2400/4000 loss_fm=0.0350 loss_total=0.0350 lr_dit=0.0001 (0.88s/step)
+[iad/carpet] step 2450/4000 loss_fm=0.0307 loss_total=0.0307 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 2500/4000 loss_fm=0.0335 loss_total=0.0335 lr_dit=0.0000 (0.87s/step)
+[iad/carpet] step 2500 val_fm=0.0306 val_total=0.0306
+[iad/carpet] new best val_fm=0.0306 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2550/4000 loss_fm=0.0320 loss_total=0.0320 lr_dit=0.0000 (1.01s/step)
+[iad/carpet] step 2600/4000 loss_fm=0.0322 loss_total=0.0322 lr_dit=0.0000 (0.88s/step)
+[iad/carpet] step 2650/4000 loss_fm=0.0314 loss_total=0.0314 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 2700/4000 loss_fm=0.0307 loss_total=0.0307 lr_dit=0.0000 (0.87s/step)
+[iad/carpet] step 2750/4000 loss_fm=0.0325 loss_total=0.0325 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 2750 val_fm=0.0303 val_total=0.0303
+[iad/carpet] new best val_fm=0.0303 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2800/4000 loss_fm=0.0313 loss_total=0.0313 lr_dit=0.0000 (1.06s/step)
+[iad/carpet] step 2850/4000 loss_fm=0.0335 loss_total=0.0335 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 2900/4000 loss_fm=0.0306 loss_total=0.0306 lr_dit=0.0000 (0.87s/step)
+[iad/carpet] step 2950/4000 loss_fm=0.0293 loss_total=0.0293 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3000/4000 loss_fm=0.0308 loss_total=0.0308 lr_dit=0.0000 (0.91s/step)
+[iad/carpet] step 3000 val_fm=0.0301 val_total=0.0301
+[iad/carpet] new best val_fm=0.0301 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 3050/4000 loss_fm=0.0304 loss_total=0.0304 lr_dit=0.0000 (1.01s/step)
+[iad/carpet] step 3100/4000 loss_fm=0.0294 loss_total=0.0294 lr_dit=0.0000 (0.91s/step)
+[iad/carpet] step 3150/4000 loss_fm=0.0274 loss_total=0.0274 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3200/4000 loss_fm=0.0293 loss_total=0.0293 lr_dit=0.0000 (0.91s/step)
+[iad/carpet] step 3250/4000 loss_fm=0.0298 loss_total=0.0298 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3250 val_fm=0.0300 val_total=0.0300
+[iad/carpet] new best val_fm=0.0300 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 3300/4000 loss_fm=0.0284 loss_total=0.0284 lr_dit=0.0000 (1.07s/step)
+[iad/carpet] step 3350/4000 loss_fm=0.0298 loss_total=0.0298 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3400/4000 loss_fm=0.0297 loss_total=0.0297 lr_dit=0.0000 (0.91s/step)
+[iad/carpet] step 3450/4000 loss_fm=0.0279 loss_total=0.0279 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3500/4000 loss_fm=0.0305 loss_total=0.0305 lr_dit=0.0000 (0.89s/step)
+[iad/carpet] step 3500 val_fm=0.0299 val_total=0.0299
+[iad/carpet] new best val_fm=0.0299 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 3550/4000 loss_fm=0.0290 loss_total=0.0290 lr_dit=0.0000 (1.01s/step)
+[iad/carpet] step 3600/4000 loss_fm=0.0280 loss_total=0.0280 lr_dit=0.0000 (0.88s/step)
+[iad/carpet] step 3650/4000 loss_fm=0.0286 loss_total=0.0286 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3700/4000 loss_fm=0.0305 loss_total=0.0305 lr_dit=0.0000 (0.91s/step)
+[iad/carpet] step 3750/4000 loss_fm=0.0283 loss_total=0.0283 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3750 val_fm=0.0299 val_total=0.0299
+[iad/carpet] new best val_fm=0.0299 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 3800/4000 loss_fm=0.0274 loss_total=0.0274 lr_dit=0.0000 (1.10s/step)
+[iad/carpet] step 3850/4000 loss_fm=0.0289 loss_total=0.0289 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 3900/4000 loss_fm=0.0269 loss_total=0.0269 lr_dit=0.0000 (0.91s/step)
+[iad/carpet] step 3950/4000 loss_fm=0.0276 loss_total=0.0276 lr_dit=0.0000 (0.82s/step)
+[iad/carpet] step 4000/4000 loss_fm=0.0284 loss_total=0.0284 lr_dit=0.0000 (0.88s/step)
+[iad/carpet] step 4000 val_fm=0.0299 val_total=0.0299
+[iad/carpet] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.029918092675507067
+[iad/carpet] eval-only checkpoint carpet_best.pt: 3.4 GB (not resumable)
+[iad/carpet] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "carpet",
+      "steps": 4000,
+      "best_val": 0.029918092675507067,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/carpet_best.pt"
+    }
+  ]
+}
+=== eval exp=A_dropflow_scratch seed=1 (mode=single,multi,clean t=0.2,0.5,0.7,0.9 score=latent_cos --drop-unit element) ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9758 AUPRO=0.9050 (0.096s/img)
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9766 AUPRO=0.9063 (0.096s/img)
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9782 AUPRO=0.9085 (0.096s/img)
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9803 AUPRO=0.9041 (0.096s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9996 P-AUROC=0.9769 AUPRO=0.9068 (0.085s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9996 P-AUROC=0.9777 AUPRO=0.9082 (0.085s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9996 P-AUROC=0.9792 AUPRO=0.9105 (0.085s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9813 AUPRO=0.9075 (0.085s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9774 AUPRO=0.9078 (0.086s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9782 AUPRO=0.9093 (0.086s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9797 AUPRO=0.9118 (0.086s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9992 P-AUROC=0.9819 AUPRO=0.9096 (0.086s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.9988 P-AUROC=0.9776 AUPRO=0.9074 (0.085s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.9984 P-AUROC=0.9785 AUPRO=0.9090 (0.085s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.9984 P-AUROC=0.9800 AUPRO=0.9119 (0.085s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.9968 P-AUROC=0.9824 AUPRO=0.9117 (0.085s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9758 AUPRO=0.9051 (0.211s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9766 AUPRO=0.9065 (0.211s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9782 AUPRO=0.9086 (0.211s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9803 AUPRO=0.9044 (0.211s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9996 P-AUROC=0.9769 AUPRO=0.9073 (0.211s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9996 P-AUROC=0.9777 AUPRO=0.9087 (0.211s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9996 P-AUROC=0.9793 AUPRO=0.9110 (0.211s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9988 P-AUROC=0.9813 AUPRO=0.9080 (0.211s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9992 P-AUROC=0.9776 AUPRO=0.9080 (0.212s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9988 P-AUROC=0.9784 AUPRO=0.9094 (0.212s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9988 P-AUROC=0.9799 AUPRO=0.9119 (0.212s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9988 P-AUROC=0.9820 AUPRO=0.9097 (0.212s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=0    I-AUROC(max)=0.9980 P-AUROC=0.9781 AUPRO=0.9091 (0.212s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=2    I-AUROC(max)=0.9980 P-AUROC=0.9789 AUPRO=0.9106 (0.212s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=4    I-AUROC(max)=0.9968 P-AUROC=0.9804 AUPRO=0.9133 (0.212s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=8    I-AUROC(max)=0.9968 P-AUROC=0.9827 AUPRO=0.9124 (0.212s/img)
+[eval/carpet] clean  t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9753 AUPRO=0.9038 (0.084s/img)
+[eval/carpet] clean  t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9762 AUPRO=0.9051 (0.084s/img)
+[eval/carpet] clean  t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9778 AUPRO=0.9070 (0.084s/img)
+[eval/carpet] clean  t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9798 AUPRO=0.9017 (0.084s/img)
+[eval/carpet] clean  t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9755 AUPRO=0.9040 (0.083s/img)
+[eval/carpet] clean  t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9763 AUPRO=0.9052 (0.083s/img)
+[eval/carpet] clean  t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9779 AUPRO=0.9071 (0.083s/img)
+[eval/carpet] clean  t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9799 AUPRO=0.9019 (0.083s/img)
+[eval/carpet] clean  t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9754 AUPRO=0.9035 (0.084s/img)
+[eval/carpet] clean  t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9763 AUPRO=0.9048 (0.084s/img)
+[eval/carpet] clean  t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9779 AUPRO=0.9067 (0.084s/img)
+[eval/carpet] clean  t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9799 AUPRO=0.9017 (0.084s/img)
+[eval/carpet] clean  t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=1.0000 P-AUROC=0.9753 AUPRO=0.9037 (0.083s/img)
+[eval/carpet] clean  t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=1.0000 P-AUROC=0.9762 AUPRO=0.9050 (0.083s/img)
+[eval/carpet] clean  t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=1.0000 P-AUROC=0.9778 AUPRO=0.9070 (0.083s/img)
+[eval/carpet] clean  t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=1.0000 P-AUROC=0.9797 AUPRO=0.9021 (0.083s/img)
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/results.csv (48 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/report.md
+=== eval exp=A_dropflow_scratch seed=1 (mode=single,multi,clean t=0.2,0.5,0.7,0.9 score=latent_cos --drop-unit token) ===
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=0    I-AUROC(max)=0.8479 P-AUROC=0.9397 AUPRO=0.7944 (0.086s/img)
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=2    I-AUROC(max)=0.8688 P-AUROC=0.9429 AUPRO=0.8023 (0.086s/img)
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=4    I-AUROC(max)=0.9049 P-AUROC=0.9504 AUPRO=0.8216 (0.086s/img)
+[eval/carpet] single t=0.2  reps=1 latent_cos blur=8    I-AUROC(max)=0.9442 P-AUROC=0.9653 AUPRO=0.8572 (0.086s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=0    I-AUROC(max)=0.9338 P-AUROC=0.9357 AUPRO=0.7953 (0.084s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=2    I-AUROC(max)=0.9426 P-AUROC=0.9396 AUPRO=0.8048 (0.084s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=4    I-AUROC(max)=0.9410 P-AUROC=0.9483 AUPRO=0.8269 (0.084s/img)
+[eval/carpet] single t=0.5  reps=1 latent_cos blur=8    I-AUROC(max)=0.9378 P-AUROC=0.9643 AUPRO=0.8644 (0.084s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=0    I-AUROC(max)=0.9715 P-AUROC=0.9549 AUPRO=0.8562 (0.085s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=2    I-AUROC(max)=0.9831 P-AUROC=0.9578 AUPRO=0.8625 (0.085s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=4    I-AUROC(max)=0.9835 P-AUROC=0.9640 AUPRO=0.8768 (0.085s/img)
+[eval/carpet] single t=0.7  reps=1 latent_cos blur=8    I-AUROC(max)=0.9835 P-AUROC=0.9742 AUPRO=0.8985 (0.085s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=0    I-AUROC(max)=0.9936 P-AUROC=0.9770 AUPRO=0.9185 (0.084s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=2    I-AUROC(max)=0.9948 P-AUROC=0.9782 AUPRO=0.9213 (0.084s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=4    I-AUROC(max)=0.9952 P-AUROC=0.9805 AUPRO=0.9277 (0.084s/img)
+[eval/carpet] single t=0.9  reps=1 latent_cos blur=8    I-AUROC(max)=0.9976 P-AUROC=0.9836 AUPRO=0.9364 (0.084s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=0    I-AUROC(max)=0.9125 P-AUROC=0.9729 AUPRO=0.8953 (0.207s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=2    I-AUROC(max)=0.9310 P-AUROC=0.9740 AUPRO=0.8979 (0.207s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=4    I-AUROC(max)=0.9478 P-AUROC=0.9763 AUPRO=0.9025 (0.207s/img)
+[eval/carpet] multi  t=0.2  reps=4 latent_cos blur=8    I-AUROC(max)=0.9675 P-AUROC=0.9792 AUPRO=0.9024 (0.207s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=0    I-AUROC(max)=0.9089 P-AUROC=0.9735 AUPRO=0.8987 (0.207s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=2    I-AUROC(max)=0.9270 P-AUROC=0.9747 AUPRO=0.9017 (0.207s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=4    I-AUROC(max)=0.9418 P-AUROC=0.9769 AUPRO=0.9072 (0.207s/img)
+[eval/carpet] multi  t=0.5  reps=4 latent_cos blur=8    I-AUROC(max)=0.9735 P-AUROC=0.9798 AUPRO=0.9080 (0.207s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=0    I-AUROC(max)=0.9699 P-AUROC=0.9782 AUPRO=0.9285 (0.208s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=2    I-AUROC(max)=0.9779 P-AUROC=0.9790 AUPRO=0.9304 (0.208s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=4    I-AUROC(max)=0.9848 P-AUROC=0.9806 AUPRO=0.9336 (0.208s/img)
+[eval/carpet] multi  t=0.7  reps=4 latent_cos blur=8    I-AUROC(max)=0.9940 P-AUROC=0.9830 AUPRO=0.9345 (0.208s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=0    I-AUROC(max)=0.9932 P-AUROC=0.9838 AUPRO=0.9497 (0.207s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=2    I-AUROC(max)=0.9944 P-AUROC=0.9843 AUPRO=0.9506 (0.207s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=4    I-AUROC(max)=0.9960 P-AUROC=0.9852 AUPRO=0.9519 (0.207s/img)
+[eval/carpet] multi  t=0.9  reps=4 latent_cos blur=8    I-AUROC(max)=0.9972 P-AUROC=0.9868 AUPRO=0.9509 (0.207s/img)
+wrote /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/results.csv (32 new rows), report -> /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed1/A_dropflow_scratch/report.md
+=== deleted checkpoints of exp=A_dropflow_scratch seed=1 cats=carpet (KEEP_CKPT=0) ===
+Reports: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/**/report.md   CSVs: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/**/results.csv   Grids: /home/rakhimov/rae_industrial/rae_dit_iad/results_dit_iad_dropflow/per_category/seed*/**/viz/
+[gpu 1] done  A_dropflow_scratch@1:carpet 17:03:16

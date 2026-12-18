@@ -1,0 +1,406 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/screw] 300 train / 20 val normal images (cats: screw)
+[iad/screw] batch 2 x 4 accumulation = effective 8
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/carpet] 260 train / 20 val normal images (cats: carpet)
+[iad/carpet] batch 2 x 4 accumulation = effective 8
+[iad/screw] encoder offloaded to CPU (latents cached)
+[iad/screw] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/screw] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/screw] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/carpet] encoder offloaded to CPU (latents cached)
+[iad/carpet] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/carpet] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/carpet] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/screw] step 50/4000 loss_fm=1.0041 loss_total=1.0041 lr_dit=0.0000 (0.97s/step)
+[iad/carpet] step 50/4000 loss_fm=0.9200 loss_total=0.9200 lr_dit=0.0000 (1.01s/step)
+[iad/screw] step 100/4000 loss_fm=0.3880 loss_total=0.3880 lr_dit=0.0000 (1.15s/step)
+[iad/carpet] step 100/4000 loss_fm=0.3181 loss_total=0.3181 lr_dit=0.0000 (1.14s/step)
+[iad/screw] step 150/4000 loss_fm=0.2282 loss_total=0.2282 lr_dit=0.0000 (0.99s/step)
+[iad/carpet] step 150/4000 loss_fm=0.1913 loss_total=0.1913 lr_dit=0.0000 (0.96s/step)
+[iad/screw] step 200/4000 loss_fm=0.1386 loss_total=0.1386 lr_dit=0.0001 (1.13s/step)
+[iad/carpet] step 200/4000 loss_fm=0.1274 loss_total=0.1274 lr_dit=0.0001 (1.15s/step)
+[iad/screw] step 250/4000 loss_fm=0.1043 loss_total=0.1043 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 250 val_fm=0.1023 val_total=0.1023
+[iad/carpet] step 250/4000 loss_fm=0.0955 loss_total=0.0955 lr_dit=0.0001 (0.88s/step)
+[iad/carpet] step 250 val_fm=0.0949 val_total=0.0949
+[iad/screw] new best val_fm=0.1023 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] new best val_fm=0.0949 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] step 300/4000 loss_fm=0.0857 loss_total=0.0857 lr_dit=0.0001 (9.84s/step)
+[iad/carpet] step 300/4000 loss_fm=0.0823 loss_total=0.0823 lr_dit=0.0001 (9.69s/step)
+[iad/screw] step 350/4000 loss_fm=0.0796 loss_total=0.0796 lr_dit=0.0001 (0.97s/step)
+[iad/carpet] step 350/4000 loss_fm=0.0769 loss_total=0.0769 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 400/4000 loss_fm=0.0744 loss_total=0.0744 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 400/4000 loss_fm=0.0730 loss_total=0.0730 lr_dit=0.0001 (1.03s/step)
+[iad/screw] step 450/4000 loss_fm=0.0657 loss_total=0.0657 lr_dit=0.0001 (0.99s/step)
+[iad/carpet] step 450/4000 loss_fm=0.0671 loss_total=0.0671 lr_dit=0.0001 (0.97s/step)
+[iad/screw] step 500/4000 loss_fm=0.0576 loss_total=0.0576 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 500 val_fm=0.0613 val_total=0.0613
+[iad/carpet] step 500/4000 loss_fm=0.0594 loss_total=0.0594 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 500 val_fm=0.0612 val_total=0.0612
+[iad/screw] new best val_fm=0.0613 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] new best val_fm=0.0612 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] step 550/4000 loss_fm=0.0565 loss_total=0.0565 lr_dit=0.0001 (10.37s/step)
+[iad/carpet] step 550/4000 loss_fm=0.0608 loss_total=0.0608 lr_dit=0.0001 (10.59s/step)
+[iad/screw] step 600/4000 loss_fm=0.0514 loss_total=0.0514 lr_dit=0.0001 (1.10s/step)
+[iad/carpet] step 600/4000 loss_fm=0.0557 loss_total=0.0557 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 650/4000 loss_fm=0.0510 loss_total=0.0510 lr_dit=0.0001 (0.97s/step)
+[iad/carpet] step 650/4000 loss_fm=0.0526 loss_total=0.0526 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 700/4000 loss_fm=0.0492 loss_total=0.0492 lr_dit=0.0001 (1.09s/step)
+[iad/carpet] step 700/4000 loss_fm=0.0540 loss_total=0.0540 lr_dit=0.0001 (1.10s/step)
+[iad/screw] step 750/4000 loss_fm=0.0446 loss_total=0.0446 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 750 val_fm=0.0501 val_total=0.0501
+[iad/carpet] step 750/4000 loss_fm=0.0503 loss_total=0.0503 lr_dit=0.0001 (0.93s/step)
+[iad/carpet] step 750 val_fm=0.0527 val_total=0.0527
+[iad/carpet] new best val_fm=0.0527 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] new best val_fm=0.0501 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 800/4000 loss_fm=0.0459 loss_total=0.0459 lr_dit=0.0001 (15.23s/step)
+[iad/carpet] step 800/4000 loss_fm=0.0502 loss_total=0.0502 lr_dit=0.0001 (14.93s/step)
+[iad/carpet] step 850/4000 loss_fm=0.0499 loss_total=0.0499 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 850/4000 loss_fm=0.0434 loss_total=0.0434 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 900/4000 loss_fm=0.0472 loss_total=0.0472 lr_dit=0.0001 (1.06s/step)
+[iad/screw] step 900/4000 loss_fm=0.0409 loss_total=0.0409 lr_dit=0.0001 (1.10s/step)
+[iad/carpet] step 950/4000 loss_fm=0.0499 loss_total=0.0499 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 950/4000 loss_fm=0.0433 loss_total=0.0433 lr_dit=0.0001 (1.00s/step)
+[iad/carpet] step 1000/4000 loss_fm=0.0437 loss_total=0.0437 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 1000 val_fm=0.0484 val_total=0.0484
+[iad/screw] step 1000/4000 loss_fm=0.0373 loss_total=0.0373 lr_dit=0.0001 (1.11s/step)
+[iad/screw] step 1000 val_fm=0.0415 val_total=0.0415
+[iad/screw] new best val_fm=0.0415 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] new best val_fm=0.0484 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] step 1050/4000 loss_fm=0.0392 loss_total=0.0392 lr_dit=0.0001 (15.14s/step)
+[iad/carpet] step 1050/4000 loss_fm=0.0449 loss_total=0.0449 lr_dit=0.0001 (15.26s/step)
+[iad/screw] step 1100/4000 loss_fm=0.0376 loss_total=0.0376 lr_dit=0.0001 (1.04s/step)
+[iad/carpet] step 1100/4000 loss_fm=0.0434 loss_total=0.0434 lr_dit=0.0001 (1.07s/step)
+[iad/screw] step 1150/4000 loss_fm=0.0392 loss_total=0.0392 lr_dit=0.0001 (0.98s/step)
+[iad/carpet] step 1150/4000 loss_fm=0.0444 loss_total=0.0444 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 1200/4000 loss_fm=0.0357 loss_total=0.0357 lr_dit=0.0001 (1.09s/step)
+[iad/carpet] step 1200/4000 loss_fm=0.0419 loss_total=0.0419 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 1250/4000 loss_fm=0.0423 loss_total=0.0423 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1250 val_fm=0.0459 val_total=0.0459
+[iad/screw] step 1250/4000 loss_fm=0.0367 loss_total=0.0367 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1250 val_fm=0.0398 val_total=0.0398
+[iad/carpet] new best val_fm=0.0459 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] new best val_fm=0.0398 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 1300/4000 loss_fm=0.0426 loss_total=0.0426 lr_dit=0.0001 (9.90s/step)
+[iad/screw] step 1300/4000 loss_fm=0.0363 loss_total=0.0363 lr_dit=0.0001 (9.90s/step)
+[iad/carpet] step 1350/4000 loss_fm=0.0410 loss_total=0.0410 lr_dit=0.0001 (0.94s/step)
+[iad/screw] step 1350/4000 loss_fm=0.0344 loss_total=0.0344 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 1400/4000 loss_fm=0.0393 loss_total=0.0393 lr_dit=0.0001 (1.06s/step)
+[iad/screw] step 1400/4000 loss_fm=0.0323 loss_total=0.0323 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 1450/4000 loss_fm=0.0424 loss_total=0.0424 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 1450/4000 loss_fm=0.0359 loss_total=0.0359 lr_dit=0.0001 (1.00s/step)
+[iad/carpet] step 1500/4000 loss_fm=0.0393 loss_total=0.0393 lr_dit=0.0001 (1.06s/step)
+[iad/carpet] step 1500 val_fm=0.0444 val_total=0.0444
+[iad/screw] step 1500/4000 loss_fm=0.0326 loss_total=0.0326 lr_dit=0.0001 (1.03s/step)
+[iad/screw] step 1500 val_fm=0.0368 val_total=0.0368
+[iad/screw] new best val_fm=0.0368 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] new best val_fm=0.0444 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] step 1550/4000 loss_fm=0.0310 loss_total=0.0310 lr_dit=0.0001 (9.84s/step)
+[iad/carpet] step 1550/4000 loss_fm=0.0374 loss_total=0.0374 lr_dit=0.0001 (9.91s/step)
+[iad/screw] step 1600/4000 loss_fm=0.0354 loss_total=0.0354 lr_dit=0.0001 (1.02s/step)
+[iad/carpet] step 1600/4000 loss_fm=0.0404 loss_total=0.0404 lr_dit=0.0001 (1.05s/step)
+[iad/screw] step 1650/4000 loss_fm=0.0335 loss_total=0.0335 lr_dit=0.0001 (0.99s/step)
+[iad/carpet] step 1650/4000 loss_fm=0.0401 loss_total=0.0401 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1700/4000 loss_fm=0.0381 loss_total=0.0381 lr_dit=0.0001 (1.03s/step)
+[iad/screw] step 1700/4000 loss_fm=0.0312 loss_total=0.0312 lr_dit=0.0001 (1.05s/step)
+[iad/carpet] step 1750/4000 loss_fm=0.0371 loss_total=0.0371 lr_dit=0.0001 (0.95s/step)
+[iad/carpet] step 1750 val_fm=0.0434 val_total=0.0434
+[iad/screw] step 1750/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0001 (0.98s/step)
+[iad/screw] step 1750 val_fm=0.0349 val_total=0.0349
+[iad/carpet] new best val_fm=0.0434 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/screw] new best val_fm=0.0349 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 1800/4000 loss_fm=0.0373 loss_total=0.0373 lr_dit=0.0001 (16.18s/step)
+[iad/screw] step 1800/4000 loss_fm=0.0308 loss_total=0.0308 lr_dit=0.0001 (16.24s/step)
+[iad/carpet] step 1850/4000 loss_fm=0.0355 loss_total=0.0355 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 1850/4000 loss_fm=0.0304 loss_total=0.0304 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 1900/4000 loss_fm=0.0346 loss_total=0.0346 lr_dit=0.0001 (1.01s/step)
+[iad/screw] step 1900/4000 loss_fm=0.0286 loss_total=0.0286 lr_dit=0.0001 (1.08s/step)
+[iad/carpet] step 1950/4000 loss_fm=0.0372 loss_total=0.0372 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 1950/4000 loss_fm=0.0307 loss_total=0.0307 lr_dit=0.0001 (0.98s/step)
+[iad/carpet] step 2000/4000 loss_fm=0.0335 loss_total=0.0335 lr_dit=0.0001 (1.02s/step)
+[iad/carpet] step 2000 val_fm=0.0424 val_total=0.0424
+[iad/screw] step 2000/4000 loss_fm=0.0274 loss_total=0.0274 lr_dit=0.0001 (1.08s/step)
+[iad/screw] step 2000 val_fm=0.0335 val_total=0.0335
+[iad/carpet] new best val_fm=0.0424 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2050/4000 loss_fm=0.0350 loss_total=0.0350 lr_dit=0.0001 (6.72s/step)
+[iad/carpet] step 2100/4000 loss_fm=0.0341 loss_total=0.0341 lr_dit=0.0001 (0.95s/step)
+[iad/screw] new best val_fm=0.0335 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 2150/4000 loss_fm=0.0339 loss_total=0.0339 lr_dit=0.0001 (0.95s/step)
+[iad/screw] step 2050/4000 loss_fm=0.0295 loss_total=0.0295 lr_dit=0.0001 (8.42s/step)
+[iad/carpet] step 2200/4000 loss_fm=0.0347 loss_total=0.0347 lr_dit=0.0001 (1.07s/step)
+[iad/screw] step 2100/4000 loss_fm=0.0271 loss_total=0.0271 lr_dit=0.0001 (1.03s/step)
+[iad/carpet] step 2250/4000 loss_fm=0.0333 loss_total=0.0333 lr_dit=0.0001 (0.96s/step)
+[iad/carpet] step 2250 val_fm=0.0416 val_total=0.0416
+[iad/screw] step 2150/4000 loss_fm=0.0274 loss_total=0.0274 lr_dit=0.0001 (0.99s/step)
+[iad/screw] step 2200/4000 loss_fm=0.0290 loss_total=0.0290 lr_dit=0.0001 (0.93s/step)
+[iad/screw] step 2250/4000 loss_fm=0.0268 loss_total=0.0268 lr_dit=0.0001 (0.82s/step)
+[iad/screw] step 2250 val_fm=0.0332 val_total=0.0332
+[iad/carpet] new best val_fm=0.0416 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2300/4000 loss_fm=0.0332 loss_total=0.0332 lr_dit=0.0001 (5.95s/step)
+[iad/carpet] step 2350/4000 loss_fm=0.0367 loss_total=0.0367 lr_dit=0.0001 (0.90s/step)
+[iad/carpet] step 2400/4000 loss_fm=0.0341 loss_total=0.0341 lr_dit=0.0001 (0.99s/step)
+[iad/screw] new best val_fm=0.0332 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 2450/4000 loss_fm=0.0312 loss_total=0.0312 lr_dit=0.0000 (0.94s/step)
+[iad/screw] step 2300/4000 loss_fm=0.0266 loss_total=0.0266 lr_dit=0.0001 (7.23s/step)
+[iad/carpet] step 2500/4000 loss_fm=0.0313 loss_total=0.0313 lr_dit=0.0000 (1.05s/step)
+[iad/carpet] step 2500 val_fm=0.0411 val_total=0.0411
+[iad/screw] step 2350/4000 loss_fm=0.0297 loss_total=0.0297 lr_dit=0.0001 (0.96s/step)
+[iad/screw] step 2400/4000 loss_fm=0.0271 loss_total=0.0271 lr_dit=0.0001 (0.91s/step)
+[iad/screw] step 2450/4000 loss_fm=0.0262 loss_total=0.0262 lr_dit=0.0000 (0.82s/step)
+[iad/screw] step 2500/4000 loss_fm=0.0251 loss_total=0.0251 lr_dit=0.0000 (0.87s/step)
+[iad/screw] step 2500 val_fm=0.0324 val_total=0.0324
+[iad/carpet] new best val_fm=0.0411 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2550/4000 loss_fm=0.0306 loss_total=0.0306 lr_dit=0.0000 (6.08s/step)
+[iad/carpet] step 2600/4000 loss_fm=0.0330 loss_total=0.0330 lr_dit=0.0000 (1.00s/step)
+[iad/carpet] step 2650/4000 loss_fm=0.0326 loss_total=0.0326 lr_dit=0.0000 (0.89s/step)
+[iad/screw] new best val_fm=0.0324 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 2700/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 2550/4000 loss_fm=0.0245 loss_total=0.0245 lr_dit=0.0000 (6.74s/step)
+[iad/carpet] step 2750/4000 loss_fm=0.0313 loss_total=0.0313 lr_dit=0.0000 (0.90s/step)
+[iad/carpet] step 2750 val_fm=0.0408 val_total=0.0408
+[iad/screw] step 2600/4000 loss_fm=0.0266 loss_total=0.0266 lr_dit=0.0000 (1.01s/step)
+[iad/screw] step 2650/4000 loss_fm=0.0261 loss_total=0.0261 lr_dit=0.0000 (0.84s/step)
+[iad/screw] step 2700/4000 loss_fm=0.0244 loss_total=0.0244 lr_dit=0.0000 (0.91s/step)
+[iad/screw] step 2750/4000 loss_fm=0.0247 loss_total=0.0247 lr_dit=0.0000 (0.82s/step)
+[iad/screw] step 2750 val_fm=0.0319 val_total=0.0319
+[iad/carpet] new best val_fm=0.0408 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 2800/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (16.70s/step)
+[iad/screw] new best val_fm=0.0319 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 2850/4000 loss_fm=0.0298 loss_total=0.0298 lr_dit=0.0000 (0.93s/step)
+[iad/screw] step 2800/4000 loss_fm=0.0241 loss_total=0.0241 lr_dit=0.0000 (14.65s/step)
+[iad/carpet] step 2900/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0000 (1.06s/step)
+[iad/screw] step 2850/4000 loss_fm=0.0238 loss_total=0.0238 lr_dit=0.0000 (0.97s/step)
+[iad/carpet] step 2950/4000 loss_fm=0.0331 loss_total=0.0331 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 2900/4000 loss_fm=0.0244 loss_total=0.0244 lr_dit=0.0000 (1.07s/step)
+[iad/carpet] step 3000/4000 loss_fm=0.0296 loss_total=0.0296 lr_dit=0.0000 (1.02s/step)
+[iad/carpet] step 3000 val_fm=0.0405 val_total=0.0405
+[iad/screw] step 2950/4000 loss_fm=0.0261 loss_total=0.0261 lr_dit=0.0000 (0.93s/step)
+[iad/screw] step 3000/4000 loss_fm=0.0228 loss_total=0.0228 lr_dit=0.0000 (0.95s/step)
+[iad/screw] step 3000 val_fm=0.0315 val_total=0.0315
+[iad/carpet] new best val_fm=0.0405 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/carpet_best.pt
+[iad/carpet] step 3050/4000 loss_fm=0.0306 loss_total=0.0306 lr_dit=0.0000 (12.39s/step)
+[iad/carpet] step 3100/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (0.96s/step)
+[iad/carpet] step 3150/4000 loss_fm=0.0299 loss_total=0.0299 lr_dit=0.0000 (0.81s/step)
+[iad/screw] new best val_fm=0.0315 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/carpet] step 3200/4000 loss_fm=0.0296 loss_total=0.0296 lr_dit=0.0000 (0.94s/step)
+[iad/screw] step 3050/4000 loss_fm=0.0240 loss_total=0.0240 lr_dit=0.0000 (14.19s/step)
+[iad/carpet] step 3250/4000 loss_fm=0.0303 loss_total=0.0303 lr_dit=0.0000 (0.87s/step)
+[iad/carpet] step 3250 val_fm=0.0404 val_total=0.0404
+[iad/screw] step 3100/4000 loss_fm=0.0236 loss_total=0.0236 lr_dit=0.0000 (5.62s/step)
+[iad/screw] step 3150/4000 loss_fm=0.0231 loss_total=0.0231 lr_dit=0.0000 (0.89s/step)
+[iad/screw] step 3200/4000 loss_fm=0.0240 loss_total=0.0240 lr_dit=0.0000 (0.96s/step)
+Traceback (most recent call last):
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 967, in save
+    _save(
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 1268, in _save
+    zip_file.write_record(name, storage, num_bytes)
+RuntimeError: [enforce fail at inline_container.cc:858] . PytorchStreamWriter failed writing file data/366: file write failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/rae_dit_iad.py", line 1374, in <module>
+    main()
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/rae_dit_iad.py", line 1366, in main
+    cmd_train(args)
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/rae_dit_iad.py", line 175, in cmd_train
+    summary = T.train(
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 705, in train
+    s = _train_scope(
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 1054, in _train_scope
+    save_checkpoint(best_path, step, dit, ema, rae, optimizer,
+  File "/home/rakhimov/rae_industrial/rae_dit_iad/iad/train.py", line 191, in save_checkpoint
+    torch.save(state, tmp)
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/rakhimov/anaconda3/envs/rae/lib/python3.10/site-packages/torch/serialization.py", line 798, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:664] . unexpected pos 2907650688 vs 2907650616
+[iad/screw] step 3250/4000 loss_fm=0.0233 loss_total=0.0233 lr_dit=0.0000 (0.91s/step)
+[iad/screw] step 3250 val_fm=0.0311 val_total=0.0311
+[iad/screw] new best val_fm=0.0311 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3300/4000 loss_fm=0.0225 loss_total=0.0225 lr_dit=0.0000 (2.37s/step)
+[iad/screw] step 3350/4000 loss_fm=0.0216 loss_total=0.0216 lr_dit=0.0000 (0.88s/step)
+[iad/screw] step 3400/4000 loss_fm=0.0223 loss_total=0.0223 lr_dit=0.0000 (0.92s/step)
+[iad/screw] step 3450/4000 loss_fm=0.0237 loss_total=0.0237 lr_dit=0.0000 (0.86s/step)
+[iad/screw] step 3500/4000 loss_fm=0.0219 loss_total=0.0219 lr_dit=0.0000 (0.88s/step)
+[iad/screw] step 3500 val_fm=0.0306 val_total=0.0306
+[iad/screw] new best val_fm=0.0306 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3550/4000 loss_fm=0.0218 loss_total=0.0218 lr_dit=0.0000 (17.29s/step)
+[iad/screw] step 3600/4000 loss_fm=0.0221 loss_total=0.0221 lr_dit=0.0000 (0.91s/step)
+[iad/screw] step 3650/4000 loss_fm=0.0216 loss_total=0.0216 lr_dit=0.0000 (0.87s/step)
+[iad/screw] step 3700/4000 loss_fm=0.0221 loss_total=0.0221 lr_dit=0.0000 (1.01s/step)
+[iad/screw] step 3750/4000 loss_fm=0.0219 loss_total=0.0219 lr_dit=0.0000 (0.86s/step)
+[iad/screw] step 3750 val_fm=0.0303 val_total=0.0303
+[iad/screw] new best val_fm=0.0303 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] step 3800/4000 loss_fm=0.0232 loss_total=0.0232 lr_dit=0.0000 (5.91s/step)
+[iad/screw] step 3850/4000 loss_fm=0.0207 loss_total=0.0207 lr_dit=0.0000 (0.87s/step)
+[iad/screw] step 3900/4000 loss_fm=0.0215 loss_total=0.0215 lr_dit=0.0000 (0.97s/step)
+[iad/screw] step 3950/4000 loss_fm=0.0226 loss_total=0.0226 lr_dit=0.0000 (0.88s/step)
+[iad/screw] step 4000/4000 loss_fm=0.0205 loss_total=0.0205 lr_dit=0.0000 (0.96s/step)
+[iad/screw] step 4000 val_fm=0.0300 val_total=0.0300
+[iad/screw] new best val_fm=0.0300 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt
+[iad/screw] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.02997348327189684
+[iad/screw] eval-only checkpoint screw_best.pt: 3.4 GB (not resumable)
+[iad/screw] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "screw",
+      "steps": 4000,
+      "best_val": 0.02997348327189684,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/screw_best.pt"
+    }
+  ]
+}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+encoder_config_path: facebook/dinov2-with-registers-base
+Loading pretrained decoder from models/decoders/dinov2/wReg_base/ViTXL_n08/model.pt
+Loaded normalization stats from models/stats/dinov2/wReg_base/imagenet1k/stat.pt
+[iad/transistor] 193 train / 20 val normal images (cats: transistor)
+[iad/transistor] batch 2 x 4 accumulation = effective 8
+[iad/transistor] encoder offloaded to CPU (latents cached)
+[iad/transistor] Scheduler: linear with warmup_steps=400, decay_end_steps=4000, final_lr=1e-05, base_lr=0.0001, warmup_from_zero=True
+[iad/transistor] Optimizer: AdamW with lr=0.0001, betas=(0.9, 0.95), weight_decay=0.0, eps=1e-08
+[iad/transistor] spike guard on: {'enabled': True, 'factor': 10.0, 'window': 50, 'snapshot_every': 100, 'patience': 3, 'lr_drop': 0.5, 'max_rollbacks': 5}
+[iad/transistor] step 50/4000 loss_fm=0.9692 loss_total=0.9692 lr_dit=0.0000 (0.90s/step)
+[iad/transistor] step 100/4000 loss_fm=0.4393 loss_total=0.4393 lr_dit=0.0000 (1.00s/step)
+[iad/transistor] step 150/4000 loss_fm=0.2357 loss_total=0.2357 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 200/4000 loss_fm=0.1601 loss_total=0.1601 lr_dit=0.0001 (1.03s/step)
+[iad/transistor] step 250/4000 loss_fm=0.1256 loss_total=0.1256 lr_dit=0.0001 (0.82s/step)
+[iad/transistor] step 250 val_fm=0.1233 val_total=0.1233
+[iad/transistor] new best val_fm=0.1233 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 300/4000 loss_fm=0.1065 loss_total=0.1065 lr_dit=0.0001 (6.23s/step)
+[iad/transistor] step 350/4000 loss_fm=0.0990 loss_total=0.0990 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 400/4000 loss_fm=0.0958 loss_total=0.0958 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 450/4000 loss_fm=0.0837 loss_total=0.0837 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 500/4000 loss_fm=0.0762 loss_total=0.0762 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 500 val_fm=0.0792 val_total=0.0792
+[iad/transistor] new best val_fm=0.0792 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 550/4000 loss_fm=0.0741 loss_total=0.0741 lr_dit=0.0001 (5.98s/step)
+[iad/transistor] step 600/4000 loss_fm=0.0686 loss_total=0.0686 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 650/4000 loss_fm=0.0649 loss_total=0.0649 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 700/4000 loss_fm=0.0657 loss_total=0.0657 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 750/4000 loss_fm=0.0599 loss_total=0.0599 lr_dit=0.0001 (0.89s/step)
+[iad/transistor] step 750 val_fm=0.0664 val_total=0.0664
+[iad/transistor] new best val_fm=0.0664 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 800/4000 loss_fm=0.0602 loss_total=0.0602 lr_dit=0.0001 (6.17s/step)
+[iad/transistor] step 850/4000 loss_fm=0.0589 loss_total=0.0589 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 900/4000 loss_fm=0.0566 loss_total=0.0566 lr_dit=0.0001 (0.93s/step)
+[iad/transistor] step 950/4000 loss_fm=0.0577 loss_total=0.0577 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 1000/4000 loss_fm=0.0506 loss_total=0.0506 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1000 val_fm=0.0607 val_total=0.0607
+[iad/transistor] new best val_fm=0.0607 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1050/4000 loss_fm=0.0529 loss_total=0.0529 lr_dit=0.0001 (5.91s/step)
+[iad/transistor] step 1100/4000 loss_fm=0.0510 loss_total=0.0510 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 1150/4000 loss_fm=0.0522 loss_total=0.0522 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 1200/4000 loss_fm=0.0478 loss_total=0.0478 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1250/4000 loss_fm=0.0487 loss_total=0.0487 lr_dit=0.0001 (0.91s/step)
+[iad/transistor] step 1250 val_fm=0.0572 val_total=0.0572
+[iad/transistor] new best val_fm=0.0572 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1300/4000 loss_fm=0.0479 loss_total=0.0479 lr_dit=0.0001 (6.63s/step)
+[iad/transistor] step 1350/4000 loss_fm=0.0462 loss_total=0.0462 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 1400/4000 loss_fm=0.0446 loss_total=0.0446 lr_dit=0.0001 (0.98s/step)
+[iad/transistor] step 1450/4000 loss_fm=0.0471 loss_total=0.0471 lr_dit=0.0001 (0.90s/step)
+[iad/transistor] step 1500/4000 loss_fm=0.0440 loss_total=0.0440 lr_dit=0.0001 (1.00s/step)
+[iad/transistor] step 1500 val_fm=0.0558 val_total=0.0558
+[iad/transistor] new best val_fm=0.0558 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1550/4000 loss_fm=0.0423 loss_total=0.0423 lr_dit=0.0001 (6.27s/step)
+[iad/transistor] step 1600/4000 loss_fm=0.0444 loss_total=0.0444 lr_dit=0.0001 (0.99s/step)
+[iad/transistor] step 1650/4000 loss_fm=0.0440 loss_total=0.0440 lr_dit=0.0001 (0.88s/step)
+[iad/transistor] step 1700/4000 loss_fm=0.0426 loss_total=0.0426 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1750/4000 loss_fm=0.0411 loss_total=0.0411 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 1750 val_fm=0.0545 val_total=0.0545
+[iad/transistor] new best val_fm=0.0545 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 1800/4000 loss_fm=0.0413 loss_total=0.0413 lr_dit=0.0001 (6.14s/step)
+[iad/transistor] step 1850/4000 loss_fm=0.0401 loss_total=0.0401 lr_dit=0.0001 (0.86s/step)
+[iad/transistor] step 1900/4000 loss_fm=0.0381 loss_total=0.0381 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 1950/4000 loss_fm=0.0405 loss_total=0.0405 lr_dit=0.0001 (0.82s/step)
+[iad/transistor] step 2000/4000 loss_fm=0.0364 loss_total=0.0364 lr_dit=0.0001 (0.94s/step)
+[iad/transistor] step 2000 val_fm=0.0532 val_total=0.0532
+[iad/transistor] new best val_fm=0.0532 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2050/4000 loss_fm=0.0378 loss_total=0.0378 lr_dit=0.0001 (4.83s/step)
+[iad/transistor] step 2100/4000 loss_fm=0.0363 loss_total=0.0363 lr_dit=0.0001 (0.95s/step)
+[iad/transistor] step 2150/4000 loss_fm=0.0363 loss_total=0.0363 lr_dit=0.0001 (0.86s/step)
+[iad/transistor] step 2200/4000 loss_fm=0.0374 loss_total=0.0374 lr_dit=0.0001 (0.96s/step)
+[iad/transistor] step 2250/4000 loss_fm=0.0354 loss_total=0.0354 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 2250 val_fm=0.0529 val_total=0.0529
+[iad/transistor] new best val_fm=0.0529 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2300/4000 loss_fm=0.0353 loss_total=0.0353 lr_dit=0.0001 (6.58s/step)
+[iad/transistor] step 2350/4000 loss_fm=0.0383 loss_total=0.0383 lr_dit=0.0001 (0.87s/step)
+[iad/transistor] step 2400/4000 loss_fm=0.0356 loss_total=0.0356 lr_dit=0.0001 (0.92s/step)
+[iad/transistor] step 2450/4000 loss_fm=0.0330 loss_total=0.0330 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 2500/4000 loss_fm=0.0326 loss_total=0.0326 lr_dit=0.0000 (0.92s/step)
+[iad/transistor] step 2500 val_fm=0.0527 val_total=0.0527
+[iad/transistor] new best val_fm=0.0527 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2550/4000 loss_fm=0.0320 loss_total=0.0320 lr_dit=0.0000 (5.97s/step)
+[iad/transistor] step 2600/4000 loss_fm=0.0346 loss_total=0.0346 lr_dit=0.0000 (0.92s/step)
+[iad/transistor] step 2650/4000 loss_fm=0.0331 loss_total=0.0331 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 2700/4000 loss_fm=0.0320 loss_total=0.0320 lr_dit=0.0000 (0.94s/step)
+[iad/transistor] step 2750/4000 loss_fm=0.0318 loss_total=0.0318 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 2750 val_fm=0.0518 val_total=0.0518
+[iad/transistor] new best val_fm=0.0518 -> /po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt
+[iad/transistor] step 2800/4000 loss_fm=0.0311 loss_total=0.0311 lr_dit=0.0000 (6.60s/step)
+[iad/transistor] step 2850/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 2900/4000 loss_fm=0.0315 loss_total=0.0315 lr_dit=0.0000 (0.91s/step)
+[iad/transistor] step 2950/4000 loss_fm=0.0328 loss_total=0.0328 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 3000/4000 loss_fm=0.0295 loss_total=0.0295 lr_dit=0.0000 (0.91s/step)
+[iad/transistor] step 3000 val_fm=0.0522 val_total=0.0522
+[iad/transistor] step 3050/4000 loss_fm=0.0309 loss_total=0.0309 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3100/4000 loss_fm=0.0309 loss_total=0.0309 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3150/4000 loss_fm=0.0297 loss_total=0.0297 lr_dit=0.0000 (0.88s/step)
+[iad/transistor] step 3200/4000 loss_fm=0.0302 loss_total=0.0302 lr_dit=0.0000 (0.96s/step)
+[iad/transistor] step 3250/4000 loss_fm=0.0301 loss_total=0.0301 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3250 val_fm=0.0522 val_total=0.0522
+[iad/transistor] step 3300/4000 loss_fm=0.0286 loss_total=0.0286 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 3350/4000 loss_fm=0.0272 loss_total=0.0272 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 3400/4000 loss_fm=0.0285 loss_total=0.0285 lr_dit=0.0000 (0.91s/step)
+[iad/transistor] step 3450/4000 loss_fm=0.0300 loss_total=0.0300 lr_dit=0.0000 (0.82s/step)
+[iad/transistor] step 3500/4000 loss_fm=0.0283 loss_total=0.0283 lr_dit=0.0000 (0.90s/step)
+[iad/transistor] step 3500 val_fm=0.0525 val_total=0.0525
+[iad/transistor] step 3550/4000 loss_fm=0.0277 loss_total=0.0277 lr_dit=0.0000 (0.83s/step)
+[iad/transistor] step 3600/4000 loss_fm=0.0279 loss_total=0.0279 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3650/4000 loss_fm=0.0269 loss_total=0.0269 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3700/4000 loss_fm=0.0275 loss_total=0.0275 lr_dit=0.0000 (0.93s/step)
+[iad/transistor] step 3750/4000 loss_fm=0.0270 loss_total=0.0270 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3750 val_fm=0.0526 val_total=0.0526
+[iad/transistor] step 3800/4000 loss_fm=0.0289 loss_total=0.0289 lr_dit=0.0000 (0.98s/step)
+[iad/transistor] step 3850/4000 loss_fm=0.0263 loss_total=0.0263 lr_dit=0.0000 (0.87s/step)
+[iad/transistor] step 3900/4000 loss_fm=0.0266 loss_total=0.0266 lr_dit=0.0000 (0.95s/step)
+[iad/transistor] step 3950/4000 loss_fm=0.0277 loss_total=0.0277 lr_dit=0.0000 (0.86s/step)
+[iad/transistor] step 4000/4000 loss_fm=0.0257 loss_total=0.0257 lr_dit=0.0000 (0.92s/step)
+[iad/transistor] step 4000 val_fm=0.0530 val_total=0.0530
+[iad/transistor] done at step 4000; encoder_frozen=True; decoder_finetune=False; adaptor=None; best_fm=0.05184244550764561
+[iad/transistor] eval-only checkpoint transistor_best.pt: 3.4 GB (not resumable)
+[iad/transistor] spike guard: 0 steps skipped, 0 rollbacks, final lr scale 1
+{
+  "runs": [
+    {
+      "scope": "transistor",
+      "steps": 4000,
+      "best_val": 0.05184244550764561,
+      "skipped_dit_steps": 0,
+      "skipped_head_steps": 0,
+      "spike_steps": 0,
+      "rollbacks": 0,
+      "lr_scale": 1.0,
+      "encoder_frozen": true,
+      "last_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_last.pt",
+      "best_ckpt": "/po1/rakhimov/training/rae_dit_iad_dropflow/per_category/seed0/A_dropflow_scratch/transistor_best.pt"
+    }
+  ]
+}
